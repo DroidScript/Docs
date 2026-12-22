@@ -26,6 +26,8 @@ setCookie("isDS", isDS);
 
 var isWebIDE = isDS && !isAndroid;
 var isMobileIDE = isDS && isAndroid;
+//Example code is set small for the phone; elsewhere (WiFi IDE, browsers) the CSS enlarges it.
+if (!isMobileIDE) document.documentElement.classList.add("large-code");
 var curPage = "";
 var serverAddress = "";
 
@@ -119,12 +121,22 @@ $(document).live('pageshow', function (event, ui) {
 		//Append popup div in plugin docs if not exists
 		if (!$(".androidPopup").parent().is(":visible"))
 			$(".ui-content").append($(".androidPopup:first").parent().clone());
-
+		$(".androidPopup").text("")
+      
 		initSequentialPopups();
 		highlightSearch();
 
 		$('.onlyinclude a:not(data-ajax)').attr("data-ajax", "false");
 		$("a#extLink").attr("onclick", "return OpenUrl(this.href);");
+		// The docs WebView can't load mailto: itself, so hand it to the email app.
+		$("a[href^='mailto:']").attr("onclick", "return OpenUrl(this.href);");
+
+		// Direct links resolve against the page's own url, not a <base> jQM may have reset to the docs root.
+		var pageUrl = $.mobile.path.makeUrlAbsolute($.mobile.activePage.jqmData("url") || "", location.href);
+		$.mobile.activePage.find("a[data-ajax=false][href]").each(function () {
+			var href = $(this).attr("href");
+			if (href && !/^([a-z]+:|#|\/)/i.test(href)) $(this).attr("href", $.mobile.path.makeUrlAbsolute(href, pageUrl));
+		});
 
 		//Ask parent for DS adddress
 		if (!isMobileIDE) {
@@ -145,7 +157,7 @@ function initSequentialPopups() {
 		// prevent default popup behaviour
 		.on("click", function (e) { e.stopPropagation(); e.preventDefault(); })
 		// trigger next popup after close
-		.on("popupafterclose", function () { if (updated > 0 && nextPop) nextPop.click(); });
+		//dh: .on("popupafterclose", function () { if (updated > 0 && nextPop) nextPop.click(); });
 }
 
 function highlightSearch() {
@@ -185,19 +197,19 @@ function OnAddress() {
 }
 
 
-function makeLink(name, path, ext) {
+function makeLink(name, path, ext, removeName) {
 	var btnRem = '<a href="#" data-icon="delete" data-iconpos="notext" onclick="Remove' + (ext ? 'Extension' : 'Plugin') + '(\'$1\')"></a>';
 	var link = '<a href="$1">$2</a>';
 	return "<li>" + link.replace("$2", name).replace("$1", ext ? "#" : path) +
-		btnRem.replace("$1", name) + "</li>\n"
+		btnRem.replace("$1", removeName || name) + "</li>\n"
 }
 
-function addList(parent, list, getPath) {
+function addList(parent, list, getPath, getRemoveName) {
 	var html = '<ul data-role="listview" data-inset="true" data-filter="false">\n';
 
 	for (var i in list)
 		if (list[i])
-			html += makeLink(list[i], getPath(list[i]), parent == '#divExts');
+			html += makeLink(list[i], getPath(list[i]), parent == '#divExts', getRemoveName && getRemoveName(list[i]));
 
 	html += "</ul>";
 	$(parent).html(html);
@@ -282,25 +294,42 @@ function addInternalPlugins(plugins, docsList = []) {
 	// else uiItem.attr('href', uiIndexes[1]);
 }
 
+//A plugin's main page is named after it, but its docs folder can differ in case and spaces
+//('MUI Docs' installs to 'mui docs' with MUIDocs.html), so match ignoring both.
+const plugKey = s => s.toLowerCase().replace(/\s+/g, "");
+const findPlugDoc = (files, name) => (files || []).find(f => /\.html$/i.test(f) && plugKey(f.slice(0, -5)) == plugKey(name));
+
 //Dynamically create plugins page.
 function ShowPluginsPage() {
-	const getPath = name => "plugins/" + name.toLowerCase() + "/" + name + ".html";
+	//Link to the page found; removal still goes by the folder/plugin name.
+	const paths = {}, removeNames = {};
+	const add = (fldr, files) => {
+		const f = findPlugDoc(files, fldr);
+		if (f) { paths[f.slice(0, -5)] = "plugins/" + fldr + "/" + f; removeNames[f.slice(0, -5)] = fldr; }
+	};
+	const show = () => addList('#divPlugs', Object.keys(paths).sort(), n => paths[n], n => removeNames[n]);
 	try {
 		if (isMobileIDE) {
 			const list = app.ListFolder(pluginFolder, null, null, "folders");
-
-			for (const i in list) {
-				//Get main docs file
-				const files = app.ListFolder(pluginFolder + list[i],
-					"(?i)" + list[i] + "\\.html", null, "RegExp");
-				list[i] = list[i] && files.length > 0 ? files[0].slice(0, -5) : false;
-			}
-			addList('#divPlugs', list, getPath);
+			for (const fldr of list) if (fldr) add(fldr, app.ListFolder(pluginFolder + fldr));
+			show();
 		}
 		else if (isWebIDE) {
-			getIdeList("getplugins", data =>
-				addList('#divPlugs', data.plugins.split(","), getPath)
-			);
+			getIdeList("getplugins", data => {
+				const names = data.plugins.split(",").filter(Boolean);
+				let left = names.length;
+				if (!left) return show();
+				for (const n of names) {
+					const fldr = n.toLowerCase();
+					const req = new XMLHttpRequest();
+					req.onloadend = () => {
+						try { add(fldr, JSON.parse(req.responseText).list); } catch (e) { }
+						if (--left == 0) show();
+					};
+					req.open("get", "/ide?cmd=list&dir=" + encodeURIComponent(".edit/docs/plugins/" + fldr), true);
+					req.send();
+				}
+			});
 		}
 	}
 	catch (e) { }
@@ -395,6 +424,8 @@ function tglMode() {
 
 //Set the current code mode "js" or "py"
 function setMode(mode) {
+    mode = "js" //<-- force js for v3.
+
 	setCookie("dsDocsMode", curMode = mode);
 
 	if (mode === "py") {
@@ -404,6 +435,10 @@ function setMode(mode) {
 		$('.code-js').show();
 		$('.code-py').hide();
 	}
+
+	//Hide Js/Py button in v3.
+	$('a.code-js').hide();
+	$('a.code-py').hide();
 }
 
 var indexContent = [];
@@ -439,7 +474,15 @@ function searchDocs(filterName, filterContent, fetched) {
 	else filterName = nameFilter.val();
 	if (filterContent) contentFilter.val(filterContent);
 	else filterContent = contentFilter.val();
-	if (!filterName && !filterContent) return;
+	// Empty boxes: drop the old results and saved search, whose links would keep highlighting it.
+	if (!filterName && !filterContent) {
+		localStorage.removeItem("searchName");
+		localStorage.removeItem("searchContent");
+		$("#listview").empty();
+		$(".search-results").text("Results:");
+		$(".search-page").hide();
+		return;
+	}
 
 	localStorage.setItem("searchName", filterName);
 	localStorage.setItem("searchContent", filterContent);

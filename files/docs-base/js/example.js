@@ -26,6 +26,8 @@ function demo(id) {
 		app.DeleteFolder(dir);
 		app.MakeFolder(dir);
 		var file = dir + "Example." + curMode;
+		// An html page (eg. the app.Start sample) runs as an html app beside an empty Example.js.
+		if (curMode != "py" && /^\s*</.test(code)) { app.WriteFile(dir + "Example.html", code); code = ""; }
 		app.WriteFile(file, code);
 		app.Execute("RunDemo( '" + file + "' );");
 		// app.Execute( "try { StartApp('" + file + "') } catch(e) { ShowPopup('Whoops! Something went wrong.'); }" );

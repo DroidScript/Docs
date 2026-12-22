@@ -60,22 +60,22 @@
 }
 
 .ui-body-a .ui-link {
-    color: orange;
+    color: #22c992;
     font-weight: 700;
     text-decoration: none;
 }
 
 .ui-body-a .ui-link:visited {
-    color: orange;
+    color: #22c992;
     text-decoration: none;
 }
 
 .ui-body-a .ui-link:hover {
-    color: #ecc071;
+    color: #4fd6a8;
 }
 
 .ui-body-a .ui-link:active {
-    color: #38c
+    color: #1aab7c
 }
 
 .ui-btn-up-a {
