@@ -1,4 +1,184 @@
-<!-- /([^\\])([_*])/$1\\$2/ /:/&colon;/ -->
+<!-- /([^\\])([\_\*])/$1\\$2/ /:/&colon;/ -->
+
+## DS 3.00.5
+- Added the real NPM tool (use "!npm install moment" in the debug window).
+- Added Native/Plugin template project.
+- Removed Cloud extension (hardly anyone using it).
+- Removed Premium+ option (hardly anyone using it).
+- NewApp extension now generates icon.png instead of Img/app-icon.png.
+- Filtered out Plugins and Extensions folders from wifi ide project list.
+- Fixed issue with last docs python sample running instead of demos.
+- Sorted out IDE layout issues on tablets and foldables.
+- Added material 'icons' option where 'fontAwesome' is supported, use [m-icon\_name].
+- Added new AI Code Assistant extension with knowledge of DS docs and APIs.
+- Added iPhone/IOS app export via the new 'Builder' extension.
+- Added new default "Node Server" demo.
+
+## DS 3.00.4
+- Fixed AndroidTV line 778 (LoadEditor) startup error
+- Fixed AndroidTV DocsTV.htm missing docs in wifi ide.
+- Added 'mirror' option to CameraView (mirrors preview).
+- Added 'service' option to app.SendIntent (starts a service instead of activity).
+- Modified manifest to support execution of Termux scripts via com.termux.RUN\_COMMAND.
+- Added app.StartTermux(), which starts a local instance of Termux as a background service.
+- Added app.CreateCommander() for controlling shell/terminal based services.
+- Demos executor now copes with non-ascii chars in sample code.
+- Fixed broken Share/SaveSPK menu.
+- Fixed onBack/onData/onConfig not firing in hybrid.
+- Fixed double error reporting in Node apps.
+- Upgraded to NodeJS v18.
+
+## DS 3.00.3
+- Improved 'New App' experience (uses an extension, so we can update it).
+- Added new Package Registry extension with a developer marketplace.
+- Added support for projects with main.js instead of [appname].js
+- Upgraded Editor and VLE to v0.33.
+- Added support for icon.png at the top level.
+- Fixed ext.appType for 'hybrid' app types.
+- Moved default ./Img/app-icon.png to ./icon.png
+- ext.productId now returns either "droidscript" or "nodestudio".
+- theme.SetHighlightColor now affects the progressbar color.
+- Added SetTextLinkColor method to text control (sets html link color).
+- Removed support cfg.Fast mode (libs are too old).
+- Removed support for GLView (too basic and confusing with two game engines)
+- The ProgressBar now picks up the app theme.
+- Added mainFile parameter to ext\_OnProject (eg. main.js, main.py, index.html).
+- Added optional support for lower case 'service.js' and 'job.js' files.
+- Fixed setDataDirectorySuffix issue with running service and job at same time
+- Made premium license checking more reliable.
+- Added app/web.SetCookie(url,val) and app/web.GetCookies(url) methods.
+- Fixed incorrect Drawer top margin when not using EdgeToEdge mode.
+
+## DS 2.81.1
+- Fixed app.CreateShortcut shortcuts in APKs crashing and not opening their file (new ApkBuilder needed).
+
+## DS 2.81.0
+- DroidScript is now 64-bit only (arm64-v8a); 32-bit devices should stay on 2.80.
+- Updated the Node plugin to Node 18 (16 KB page aligned, 64-bit only).
+- Fixed node module installs (eg. ide.AddModule) hanging; they now use npm.
+- Fixed Premium sometimes not being recognised by plugins (eg. 'Node not licensed').
+- Fixed GameView samples showing 'error OnLoad not defined'.
+- Fixed app.Animate() ignoring the fps value (use 'legacy' option for old behaviour).
+- Fixed "Orientation" sensor azimuth always 0 on phones without the legacy orientation sensor.
+- app.Path2Uri() now returns a SAF uri for paths in folders granted with app.GetPermission().
+- Fixed app.Path2Uri() returning empty for files in app.GetPrivateFolder() folders.
+- Fixed file functions (eg. app.ListFolder) failing on a folder granted with app.GetPermission() itself.
+- Fixed crash in WebViews when downloading a data: url (eg. &lt;a download&gt; with canvas.toDataURL()).
+- app.SetAppLanguage accepts a language code or name, and works without lang.json (#15).
+- app.WalkFolder 'Project' option walks only the app folders (#29).
+- app.SetWifiEnabled shows the Wi-Fi panel on Android 10+, which ignores setWifiEnabled (#35).
+- app.SetBluetoothEnabled asks the user on Android 13+, which ignores enable/disable (#63).
+- Fixed List button/gradient styles not showing their backgrounds (#40).
+- SetBackGradient accepts an empty third colour (#39).
+- Toggle 'NoPad' trims padding to just clear the indicator; 'Custom' copes with themes without a button style (#43).
+- app.AddTabs/CreateTabs work without options (#45).
+- Tabs.GetLayout gives a clear error for an unknown tab name (#77).
+- app.GetLastToggle returns a touched toggle that has no OnTouch handler (#51).
+- app.DiscoverBtDevices always calls OnComplete, even when discovery can't start (#59).
+- app.ShowTextDialog no longer needs a callback; its and CheckList's buttons use app.Translate text (#62).
+- APK builder prompt now says 'Install now?', as it doesn't run the app (#93).
+- app.IsDebugVisible returns false before the debug overlay exists (#95).
+- SetBackAlpha and Image.SetAlpha accept 0-1 or 0-255 (#96).
+- Plugins page no longer logs a ReadFile warning for Registry plugins (#98).
+- app.CreateFile works on content: uris, and app.ReadFile on FileProvider/MediaStore uris (#157).
+- Updated the Hybrid UI plugin (enjine-ui) from 0.31 to 0.33.3, fixing:
+&emsp;- border, borderColor and borderStyle getters work on every control (#46).
+&emsp;- Dropdown keeps its selection in step when items are removed or renamed (#55).
+&emsp;- Button 'Upload' opens the file picker without an onTouch handler (#56).
+&emsp;- CheckboxGroup/SwitchGroup addItem ticks the right row; SwitchGroup keeps item order (#64).
+&emsp;- options property for ActionSheet, BottomSheet, Dialog, Popup and ProgressDialog (#65).
+&emsp;- A disabled control never calls its onTouch (#67).
+&emsp;- Primary/Secondary for List and Accordion icons; Accordion backColor fills its panels (#68).
+&emsp;- BottomNavbar color property; activeColor reports the option's colour (#69).
+&emsp;- Button and Text 'KeepCase' option (#70); Text verticalAlignment getter (#71).
+&emsp;- BottomNavbar hideLabels, active colour and disabled look (#73, #75).
+&emsp;- Button 'Icon,Large' shows a large icon (#78).
+&emsp;- WebView reload(), stop() and print() work (#88).
+&emsp;- SwitchGroup edge and checked state; RadioGroup icons (#91, #92).
+&emsp;- ColorPicker/getPixelColor docs: #aarrggbb puts alpha first, unlike CSS (#96).
+&emsp;- Card textColor/textSize style its text, and Card can be disabled; numeric textSize is in px (#99).
+&emsp;- Drawer 'Permanent' and 'Persistent' options; open/close callbacks fire once per change (#106).
+&emsp;- Breadcrumbs docs (#108).
+&emsp;- ActionSheet list setter, getter without Cancel, plain onSelect text (#109).
+&emsp;- Tabs 'Standard' variant honoured, unknown names guarded (#110).
+&emsp;- List textPrimary/textSecondary on icon actions (#111).
+&emsp;- Chip image avatars (#112).
+&emsp;- AppBar disabled state (#114).
+&emsp;- TextField maxRows auto sizing, multiline Enter, colour style setters (#115).
+&emsp;- Dropdown and Table accept an empty list; Table keeps the caller's list (#116, #117).
+&emsp;- Missing and restricted routes show the app's 404/403 layouts (#118).
+&emsp;- itemPadding accepts a number, array, "l,t,r,b" or object on Accordion, RadioGroup, CheckboxGroup, List and Menu (#119, #140).
+&emsp;- Divider 'Inset' option; Checkbox 'Small' option (#121, #122).
+&emsp;- Accordion setTitleTextByIndex, getLayoutIndex(title), expand icon weight, Absolute layouts (#123, #139, #141, #142).
+&emsp;- removeItemByIndex ignores unknown names/indexes; Timeline removal without Custom no longer throws (#126).
+&emsp;- Select 'Disabled' with 'AutoFocus' no longer loops (#127).
+&emsp;- Switch edge setter takes effect (#128).
+&emsp;- Slider 'False' track and boolean valueLabelDisplay (#129).
+&emsp;- Select 'Radio' choices can be cleared by tapping again; 'Required' keeps one chosen (#130).
+&emsp;- Button, ButtonGroup and SpeedDial 'Default' option gives the default colour (#131).
+&emsp;- backColor for ActionSheet, BottomSheet, Popover, Popup, Dialog and the pickers (#132).
+&emsp;- HTMLElement textColor/textSize/disabled/options no longer throw (#134).
+&emsp;- SwitchGroup 'Left' option puts the switches first (#135).
+&emsp;- 'Edge' option lines Checkbox, CheckboxGroup and RadioGroup up with the layout edge (#136).
+&emsp;- Card setHeaderItems/setBodyItems (add\* kept as aliases) (#137).
+&emsp;- 'Html' option for Dialog, Popup, Alert, Card, List and Timeline (#138).
+&emsp;- getItem, getItemByIndex and getItemIndex on the list-based controls (#143).
+&emsp;- Dialog titleColor works (#144).
+&emsp;- TreeView options setter no longer throws; MultiSelect implemented; disabled works (#145, #153).
+&emsp;- Fixed-size controls' width/height are relative to the screen (#146).
+&emsp;- List and SwitchGroup list getter returns the documented order (#147, #148).
+&emsp;- RadioGroup value current in onTouch; css colours in setColor; setTextSizeByIndex (#149, #151).
+&emsp;- SpeedDial copies its actions list, guards unknown names, toolTipPosition alias (#152).
+&emsp;- Popup no longer closes on the tap that showed it from an onTouch (#154).
+&emsp;- ButtonGroup activeItems sets several items; only 'Radio' is limited to one (#155).
+&emsp;- Menu Primary/Secondary/Error colour the item text, not just the icons (#156).
+
+## DS 2.80.0
+- Fixed SAF file write truncation bug.
+- Fixed app.CreateShortcut bug in APKs.
+- Added new app.GetSafeArea() method with 'cutout' and 'system' option.
+- Fixed app.EnableBackKey(false) in Android 16 APKs.
+- Fixed Google Play warning about 16 KB memory page sizes.
+- Improved SAF support in all file handling functions.
+- app.ListPermissions( "all/storage/internal/external/usb" ) now returns use-able URIs.
+
+### DS 2.79.2b
+- Updated ApkBuilder to target API 36
+- Updated ApkBuilder to use Billing v8
+
+### DS 2.79.1b
+- Fixed missing ScratchPad extension on device IDE.
+- Fixed module/ESM based projects not working in APKs (new apkbuilder needed).
+- Fixed issue with app.SetScreenMode( "game" ) showing black bar at bottom.
+- Filtered .\*android\_webview/browser.\* errors in NodeJS apps.
+- Added 'AllFiles' permission to app.GetPermissions/CheckPermissions (for X version).
+- Fixed import statements not working for libs in sub-folders.
+- Fixed issue with wifi-ide not showing app-icon.png files.
+
+## DS 2.78.9
+- Fixed app icon and provider authority issue in APK/AAB builder.
+- Set AAB builder default to SDK level 35.
+
+### DS 2.78.8b
+- Added app.GetNavBarHeight method.
+- Updated nav bar detection/measuring to support runtime changes.
+
+### DS 2.78.7b
+- Enabled drawing over camera notch.
+- Changed internal method for calculating Navbar height.
+
+### DS 2.78.5b
+- Updated targetSdkVersion to SDK 35
+- Updated Google Play Billing Library to version 7.0.0
+- Added support for edge-to-edge mode on Android 15+.
+- Permission "Media" is now only added in 'X' version (due to GPlay restriction)
+- Fixed bug preventing spks/ppks/epks from being installed from file managers.
+- Fix docs open/close, unwanted refresh bug.
+- Added wbs.SetOnWsReceive, wbs.SetOnWsOpen, wbs.SetOnWsClose callbacks.
+- App name is now (space) trimmed when creating a new app on the device.
+- App now starts up faster (no orientation flips).
+- Added new cfg.EdgeToEdge mode to enable it if available on the device.
+- Added new app.IsEdgeToEdge() method.
 
 ### DS 2.76b2
 - 'Game' mode now fills the camera notch area too (if present).
@@ -25,7 +205,7 @@
 - Fixed atob bug breaking pre-encoded plugin strings sent with CallScript method.
 - Fixed automatic resize for Hybrid and Python apps on screen rotation.
 - Added ext.deviceName and ext.appType fields to extension object.
-- Added appType parameter to ext_OnProject callback.
+- Added appType parameter to ext\_OnProject callback.
 - Fixed using app.CreateNode method inside services.
 - Fixed PlayStore.GetPurchases() not returning 'IAP' types.
 - Updated docs theme to look more modern (and match v3 editor).
@@ -61,7 +241,7 @@
 ### DS 2.73b1 (17-Sep 2024)
 - Updated Microcontroller extension to support unix style commands: ls,cd,pwd,cat,cp,rm,mkdir,rmdir.
 - Added Servo-2040, Motor-2040, Tiny-FX samples to Microcontroller extension.
-- Added support for micro_main.py file in normal apps (runs it on microcontroller if connected)
+- Added support for micro\_main.py file in normal apps (runs it on microcontroller if connected)
 - Changed WebView.SetRedirect() method 'from' param to use regex match instead of includes match.
 - Fixed crash when hiding keyboard in remote terminal.
 - Fixed unreliability of Notification listener on some devices.
@@ -79,7 +259,7 @@
 - Enabled AndroidTV support.
 - Added !settings remote command to show settings dialog on TVs.
 - Enabled cam.SetDuplicateImage to be used with single image (allows flipping of preview).
-- Added __dirname and __filename support for DS extension server scripts.
+- Added \_\_dirname and \_\_filename support for DS extension server scripts.
 - Fixed Python/Hybrid template 'datetimepicker' error popup.
 - Fixed FileManager extension tilde filename issue + text searching.
 - Remove TV manifest entries unless cfg.TV is enabled.
@@ -187,7 +367,6 @@
 - Fixed issue with Hybrid UI docs not being available till app restart.
 - Fixed issue with landscape display height not taking account of status bar.
 - Add more app demos on fresh install (not just 'Hello World').
-- Removed MUI link from main docs page (deprecated).
 - Removed CreateCloudStore from Premium docs page (deprecated).
 
 ### DS 2.65b1 (27-Nov 2023)
@@ -430,7 +609,6 @@
 ### DS 2.53b1 (24-Aug-2022)
 - Added new app.eventSource property.
 - Fixed extraction issues with APK asset files containing 'dots'.
-- Fixed mui.js not found bug when building Node APKs.
 - Fixed build.json being ignored for AAB files.
 - Fixed debug messages from NodeJS apps not readable.
 - Improved !addmodule command to support versions (eg. mi...\@1.6.0)
@@ -478,7 +656,6 @@
 - Fixed 'Share SPK' for scoped storage devices.
 - Fixed app.SendFile, app.SendImage, app.SendMail for scoped storage devices.
 - Added QUERY\_ALL\_PACKAGES permission to X version.
-- Removed default params from edit/mui.js (older webviews don't not like it)
 - Added web.Func(name,args...) for easy calling of functions defined in a WebView.
 - Added app.Func(name,args...) for easy calling of main script functions from a WebView.
 - app.SimulateTouch() now copes with lower case keywords.
@@ -508,7 +685,6 @@
 - Added obj.Batch() for faster batched method calls (set ctrl props all at once).
 - Added ReadFile and WriteFile to extension.js.
 - Introduced new 'glob' object for storing global variables (shorter alternative to app.data)
-- Improved MUI code completion/help in wifi-ide.
 - Increased size of wifi-ide tooltip docs jump link, changed from '?' to '...'.
 - Improved ide.AddModule() method (now shows yes/no dialog)
 - Fixed zip path traversal vulnerability (causes Google Play warning)
@@ -533,25 +709,6 @@
 - Added app.ReadFileData(file,mode) method ('base64','hex','int','ascii').
 - Fixed music component so it works inside APKs.
 - DS and all exported APKs are both 64bit and 32bit compatible by default.
-- mui: Added Add\*\*\* methods to MUI.
-- mui: Added SetColor method to Buttons
-- mui: Added SetColor method to FABs
-- mui: Button padding is added to button with null width.
-- mui: Add SetText method to FAB
-- mui: Added Add\*\*\* method to each control.
-- mui: Pass TextEdit control as param to pickers.
-- mui: Added SetTextEdit method to pickers.
-- mui: Added touch discovery to TextEdits
-- mui: Added SetOnTouch method to TextEdits
-- mui: Added 1 Outlined Button. A true material outline button.
-- mui: Added SetOnClose to AddBanner.
-- mui: Added SetOnClose to AddDialog.
-- mui: Redesign Modal dialog control.
-- mui: Added SetOnClose to AddModal.
-- mui: Added 'Full' options to AddModal.
-- mui: Fixed minor glitches on CreateDialog.
-- mui: Added SetTextEdit method to ListDialogs.
-- mui: Added SetOnReady and SetOnProgress method on DataTable
 
 ### DS 2.13b1 (18-Nov-2021)
 - Fixed !addmodule command on slower devices.
@@ -562,7 +719,6 @@
 - Added 'Background Job' template to device IDE.
 - Fixed bug where version part of plugin names were not stripped off.
 - Blocked the use of 'Service' and 'Job' as app names.
-- MUI assets are now excluded from APKs if not used.
 - Changed camera profile for front camera recording.
 - Updated to newer APK/AAB v3 signature method.
 - Added RealPath() conversion to app.OpenDatabase() method.
@@ -581,13 +737,6 @@
 - Allowed use of lib sub folder in plugins (for .so files)
 - Old Plugin folders are deleted when re-installing plugins
 - app.CreateNode() now supports 'paths' parameter (same as nodejs NOD\_PATH env variable)
-- mui: Added ShowMenu() method to show menu on a given control
-- mui: Added SetList() method to all list control
-- mui: Added animation to spinner
-- mui: Added SetHint to Spinner
-- mui: Added SetList to Spinner
-- mui: Added SetList to Menu
-- mui: Added SetOnIconTouch to TextEdits with icons
 
 ### DS 2.11b2 (23-Jul-2021)
 - Fixed issues with Node on 64bit devices and scoped devices.
@@ -631,10 +780,6 @@
 - Added extra support for deep linking with 'urlScheme' tag in build.json.
 - Added default deep link scheme 'ds://\*' and 'http://ds/\*' for testing apps in IDE.
 - Fixed img.Play() method (should start animated gifs).
-- mui: Added new Spinner control.
-- mui: Added SetOnTouch method to DataTable.
-- mui: Added 'color' property on ListModern data for avatar color.
-- mui: To change badge color, set MUI.theme.badgeColor=color after initializing MUI.
 - Removed support for Admob (Google requirement).
 - Updated Chat component (now shows count of logged on users).
 
@@ -645,13 +790,10 @@
 
 ## DS 206 (04-Mar-2021)
 - Fix for new projects created in Wifi IDE having old 'holo' look.
-- mui: Fix for DataTable column sorting with duplicate vals.
 - Chat extension moved to 'experiments' mode.
 
 ## DS 205 (03-Mar-2021)
 - Default theme for wifi ide is now dark.
-- mui: SetOnSelectionStatus bug in CreateDataTable docs fixed.
-- mui: Icons in CreateDataTable headers now showing properly.
 - Fixed banner add clicks always going to Premium dialog.
 - Improved reliability of language extension.
 
@@ -696,8 +838,6 @@
 #### DS 201b1
 - Fixed imagegrid showing black squares after 200b1 scoped storage changes.
 - Added new app.Path2Uri method (gets a 'content:/\*' path for images and videos).
-- MUI: Fixed MenuWithIcon error.
-- MUI: Fixed DataTable selectable icons.
 
 #### DS 200b1
 - Fixed many file access issues on Android 10/11 with fresh DS installs.
@@ -715,20 +855,10 @@
 - Added new premium file differencing extension (thanks to Cemal)
 - Fixed assets not being added from phone Downloads folder.
 - Fixed issue with app.Execute obfuscation.
-- MUI: app.InitializeUIKit(color) to change color.
-- MUI: app.InitializeUIKit(color, theme) to force change the theme to dark or light.
-- MUI: Added new DataTable control.
-- MUI: Dialogs and pickers displayed on the center will now close when back key is click.
-- MUI: Added SetText,SetHtml,SetTextColor, SetTextSize method to banner.
-- MUI: Added SetTitle, SetTitleColor, SetText, SetHtml, SetTextColor, SetTextSize method to dialogs.
-- MUI: Added SetTitle, SetText, SetTextColor, SetHeaderColor to modal.
-- MUI: Added SetText, SetHtml, SetTextColor to AlertSimple.
-- MUI: Added SetHeight method to ListDialog and CheckList dialogs for long list.
 
 #### DS 194b1
 - Allowed 'app' query parameter on wifi IDE urls.
 - Added 'Launch in new tab' option to wifi IDE app icons.
-- Obfuscated MUI APKs now work.
 - Added new built-in Music Engine (thanks to Cemal)
 - Updated CloudStore component to use enjine.io
 - Fixed bug with installing spks over existing ones.
@@ -742,7 +872,6 @@
 - Extensions now show up in the docs too.
 - Added 'List Colors' sample.
 - List control can now cope with missing values between semi-colons in list.
-- Added basic intellisense for MUI controls.
 - Added intellisense for plugins to Wifi IDE.
 - Callbacks from BT,USB and Plugins now return source webview.
 - Wifi IDE now starts with code window expanded.
@@ -760,7 +889,7 @@
 - Added websocket buffer size options to WebServer (ws\_64k,ws\_128k,ws\_512k,ws\_1M,ws\_5M,ws\_10M)
 
 #### DS 1.92b1 (28-Sep-2020)
-- Added latest docs with MUI and GameView updates.
+- Added latest docs with GameView updates.
 - Add new 'Store' tab along side standard samples (soon to show DroidStore).
 - Speeded up/improved app launcher page.
 - Added new 'ScratchPad' extension.
@@ -785,8 +914,6 @@
 - Fixed issue with custom button colors in APKs for holo theme.
 
 #### DS 1.91b1 (16-Jul-2020)
-- Added new MUI\* material controls for premium users!
-- Added MUI controls demo app to docs.
 - Added new 'Class' file/template.
 - Upgraded obfuscator to support ES6 classes properly.
 - Added M(ctx,func) macro for using class methods as callbacks (maintains 'this' context)

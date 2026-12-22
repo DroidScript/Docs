@@ -63,3 +63,12 @@ Subscriptions can be cancelled in the Google Play App found on your device (they
  * @param {fnc_json} [callback] {"pNames":["prodId","orderId","purchToken","devToken","packageName"],"pTypes":["str","str","str","str","str"]}
  * @param {str} [options] SUBS
  */
+
+
+/** ### Consume ###
+ * @brief Consume a one-time purchase so it can be bought again
+ * Consume a one-time purchase so it can be bought again, such as coins or credits. Give the user the item first: once consumed it no longer shows in GetPurchases. Pass the purchase's token from the Purchase callback or GetPurchases. Google refunds a one-time purchase that is neither consumed nor acknowledged within 3 days.
+ * $$ pls.Consume(purchaseToken, callback?) $$
+ * @param {str} purchaseToken
+ * @param {fnc_json} [callback] {"pNames":["success","purchaseToken","responseCode"],"pTypes":["bin","str","num_int"]}
+ */
