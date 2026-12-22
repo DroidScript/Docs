@@ -7,7 +7,7 @@
  *
  * See Also: @SetOptions
  * $$ app.GetOptions() $$
- * @returns str_com-portrait,landscape,dark,light,holo,node,hybrid,mui,transparent,debug,remote,noswapify
+ * @returns str_com-portrait,landscape,dark,light,holo,node,hybrid,transparent,debug,remote,noswapify
 */
 
 
@@ -19,12 +19,11 @@
 
 /**
 @sample Show App Options
-cfg.No_Dom, cfg.Portrait;
+cfg.No_Dom, cfg.Portrait
 
-function OnStart()
-{
-	var opt = app.GetOptions();
-	app.Alert( opt );
+function OnStart() {
+    var opt = app.GetOptions()
+    app.Alert( opt )
 }
  */
 

@@ -79,13 +79,6 @@
  */
 
 
-/** ### MUI
- * @prop
- * Allow the use of MaterialUI contruls in your app
- * @returns nil
- */
-
-
 /** ### Node
  * @prop
  * Start the app as 'Node.js' process

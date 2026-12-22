@@ -3,7 +3,6 @@
 		"intro": "Introduction",
 		"app": "Native",
 		"gfx": "Game Engine",
-		"MUI": "Material UI",
 		"ui": "Hybrid UI",
 		"global": "Global Helpers"
 	},

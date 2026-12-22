@@ -15,10 +15,6 @@ Note that only Light and Dark theme can be exchanged securely, Holo might cause 
 #### cfg.Node
 Runs the app in NodeJS mode.
 
-#### cfg.MUI
-Enables builtin material component support through the MUI object.
-<premium>
-
 #### cfg.Game
 The `Game` configuration will let your app immediately run in [GameView](../app/CreateGameView.htm) mode. This way you can write your game code directly in the main script without bothering about creating the GameView container.
 
@@ -55,23 +51,20 @@ This will enable edge-to-edge feature when device supports edge-to-edge.
 ## app.eventSource
 In callback functions of controls you can use <js nobox>app.eventSource</js> to access the callee control object without having to assign the control to a specific variable. Previously this could be achieved by using the <js nobox>this</js> keyword. This allows you to create multiple controls with the same behaviour without having to redefine callback functions for different controls:
 <sample Use Case of this>
-function OnStart()
-{
-    lay = app.CreateLayout("Linear", "FillXY,VCenter");
-    lay.SetChildMargins(0, 0.03);
-
-    for(var i = 1; i <= 5; i++)
-    {
-        var btn = app.AddButton(lay, i, 0.6);
-        btn.SetOnTouch(btnN_OnTouch);
+function OnStart() {
+    lay = app.CreateLayout("Linear", "FillXY,VCenter")
+    lay.SetChildMargins(0, 0.03)
+    
+    for(var i = 1; i <= 5; i++) {
+        var btn = app.AddButton(lay, i, 0.6)
+        btn.SetOnTouch(btnN_OnTouch)
     }
-    app.AddLayout(lay);
+    app.AddLayout(lay)
 }
 
-function btnN_OnTouch()
-{
-	// app.eventSource == this
-    app.ShowPopup("Hello " + app.eventSource.GetText());
+function btnN_OnTouch() {
+    // app.eventSource == this
+    app.ShowPopup("Hello " + app.eventSource.GetText())
 }
 </sample>
 
@@ -118,41 +111,36 @@ Therefore you can wrap your callback functions in an I() clause to force DroidSc
 
 <sample Using I()>
 
-function OnStart()
-{
-	lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-	NewButton("Button 1", lay);
-	NewButton("Button 2", lay);
-
-	NewButton2("Button 1", lay);
-	NewButton2("Button 2", lay);
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    NewButton("Button 1", lay)
+    NewButton("Button 2", lay)
+    
+    NewButton2("Button 1", lay)
+    NewButton2("Button 2", lay)
+    
+    app.AddLayout( lay )
 }
 
-function NewButton(name, lay)
-{
-	var btn = app.AddButton( lay, name, 0.3, 0.1 );
-	btn.SetMargins( 0, 0, 0, 0.02 );
-	btn.SetTextColor( "red" );
-
-	btn.SetOnTouch( function()
-	{
-		app.ShowPopup(name);
-	});
+function NewButton(name, lay) {
+    var btn = app.AddButton( lay, name, 0.3, 0.1 )
+    btn.SetMargins( 0, 0, 0, 0.02 )
+    btn.SetTextColor( "red" )
+    
+    btn.SetOnTouch( function() {
+        app.ShowPopup(name);
+    })
 }
 
-function NewButton2(name, lay)
-{
-	var btn = app.AddButton( name, 0.3, 0.1 );
-	btn.SetTextColor( "green" );
-	btn.SetMargins( 0, 0.02 );
-
-	<b>btn.SetOnTouch( I(function()
-	{
-		app.ShowPopup(name);
-	}));</b>
+function NewButton2(name, lay) {
+    var btn = app.AddButton( name, 0.3, 0.1 )
+    btn.SetTextColor( "green" )
+    btn.SetMargins( 0, 0.02 )
+    
+    <b>btn.SetOnTouch( I(function() {
+        app.ShowPopup(name);
+    }))</b>
 }
 
 </sample Using I()>
@@ -201,28 +189,25 @@ This way you can assign variables to the object they belong to and you still mak
 
 <sample Using this.data>
 
-function OnStart()
-{
-	lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-	NewButton("Button 1", lay);
-	NewButton("Button 2", lay);
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    NewButton("Button 1", lay)
+    NewButton("Button 2", lay)
+    
+    app.AddLayout( lay )
 }
 
-function NewButton(name, lay)
-{
-	btn = app.AddButton( lay, name, 0.3, 0.1 );
-	btn.SetTextColor( "green" );
-	btn.SetMargins( 0, 0.02 );
-
-	<b>btn.data.name = name;
-
-	btn.SetOnTouch( function()
-	{
-		app.ShowPopup(this.data.name);
-	});</b>
+function NewButton(name, lay) {
+    btn = app.AddButton( lay, name, 0.3, 0.1 )
+    btn.SetTextColor( "green" )
+    btn.SetMargins( 0, 0.02 )
+    
+    <b>btn.data.name = name
+    
+    btn.SetOnTouch( function() {
+        app.ShowPopup(this.data.name);
+    })</b>
 }
 
 </sample Using this.data>
