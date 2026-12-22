@@ -37,38 +37,34 @@ When using _cfg.NoDom_; you cannot use JavaScripts _setInterval_ but only the _A
 
 /**
 @sample Multiple Animation loops
-function OnStart()
-{
-    lay = app.CreateLayout("Linear");
-
-    txt1 = app.CreateText("0");
-    lay.AddChild(txt1);
-
-    txt2 = app.CreateText("0");
-    lay.AddChild(txt2);
-
-    app.AddLayout(lay);
-
+function OnStart() {
+    lay = app.CreateLayout("Linear")
+    
+    txt1 = app.CreateText("0")
+    lay.AddChild(txt1)
+    
+    txt2 = app.CreateText("0")
+    lay.AddChild(txt2)
+    
+    app.AddLayout(lay)
+    
     // delay between calls: 1000ms / 10fps = 100 ms
     // for higher precision use higher fps
-    <b>app.Animate(loop, 10);</b>
+    <b>app.Animate(loop, 10)</b>
 }
 
-var t1 = 0, t2 = 0, n1 = 0, n2 = 0;
-function loop(t, dt)
-{
+var t1 = 0, t2 = 0, n1 = 0, n2 = 0
+function loop(t, dt) {
     // set txt1 every 500 ms
-    if(t - t1 >= 500)
-    {
-        txt1.SetText(++n1 + "\tdt: " + (t - t1));
-        t1 = t;
+    if(t - t1 >= 500) {
+        txt1.SetText(++n1 + "\tdt: " + (t - t1))
+        t1 = t
     }
-
+    
     // set txt2 every 300 ms
-    if(t - t2 >= 300)
-    {
-        txt2.SetText(++n2 + "\tdt: " + (t - t2));
-        t2 = t;
+    if(t - t2 >= 300) {
+        txt2.SetText(++n2 + "\tdt: " + (t - t2))
+        t2 = t
     }
 }
  */
@@ -77,25 +73,23 @@ function loop(t, dt)
 
 /**
 @sample Digital Clock
-function OnStart()
-{
-    app.SetOrientation( "Portrait" );
-    app.SetDebugEnabled( false );
-
-    lay = app.CreateLayout( "Linear", "FillXY,VCenter" );
-
-    txt = app.CreateText( "", -1, -1, "multiline" );
-    txt.SetTextSize( 30 );
-    lay.AddChild( txt );
-
-    app.AddLayout( lay );
-
-    <b>app.Animate( OnAnimate, 30 );</b>
+function OnStart() {
+    app.SetOrientation( "Portrait" )
+    app.SetDebugEnabled( false )
+    
+    lay = app.CreateLayout( "Linear", "FillXY,VCenter" )
+    
+    txt = app.CreateText( "", -1, -1, "multiline" )
+    txt.SetTextSize( 30 )
+    lay.AddChild( txt )
+    
+    app.AddLayout( lay )
+    
+    <b>app.Animate( OnAnimate, 30 )</b>
 }
 
-function OnAnimate( time, dtime )
-{
-    txt.SetText( new Date().toLocaleString() + "\n" + time );
+function OnAnimate( time, dtime ) {
+    txt.SetText( new Date().toLocaleString() + "\n" + time )
 }
  */
 
@@ -103,29 +97,27 @@ function OnAnimate( time, dtime )
 
 /**
 @sample SpeedTest
-cfg.No_Dom;
+cfg.No_Dom
 
-var ltime = Date.now(), c = 0;
+var ltime = Date.now(), c = 0
 
-function OnStart()
-{
-    lay = app.CreateLayout( "Linear", "FillXY,VCenter" );
-
-    txt = app.CreateText( "", .5, .1, "left" );
-    lay.AddChild( txt );
-
-    app.AddLayout( lay );
-
-    <b>app.Animate(OnAnimate, 1000);</b>
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "FillXY,VCenter" )
+    
+    txt = app.CreateText( "", .5, .1, "left" )
+    lay.AddChild( txt )
+    
+    app.AddLayout( lay )
+    
+    <b>app.Animate(OnAnimate, 1000)</b>
 }
 
-function OnAnimate( time, dtime )
-{
-    c++;
+function OnAnimate( time, dtime ) {
+    c++
     if( time - ltime >= 1000 ) {
-        txt.SetText( c + " cps" );
-        ltime = time;
-        c = 0;
+        txt.SetText( c + " cps" )
+        ltime = time
+        c = 0
     }
 }
  */

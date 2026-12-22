@@ -27,28 +27,24 @@
 
 /**
 @sample Basic
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Add a button to the main layout
         this.btn = ui.addButton(this.main, "Show Popup", "Primary")
-
+        
         // Add callback handler for `onTouch` event
         this.btn.setOnTouch( this.showColorPicker )
     }
-
-    showColorPicker()
-    {
+    
+    showColorPicker() {
         // Show color picker dialog
         ui.showColorPicker( this.onSelect )
     }
-
-    onSelect( clr )
-    {
+    
+    onSelect( clr ) {
         ui.showPopup( clr )
     }
 }
@@ -57,28 +53,24 @@ class Main extends App
 
 /**
 @sample Default value
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Add a button to the main layout
         this.btn = ui.addButton(this.main, "Show Popup", "Primary")
-
+        
         // Add callback handler for `onTouch` event
         this.btn.setOnTouch( this.showColorPicker )
     }
-
-    showColorPicker()
-    {
+    
+    showColorPicker() {
         // Show color picker dialog with default color
         ui.showColorPicker("#009688", this.onSelect)
     }
-
-    onSelect( clr )
-    {
+    
+    onSelect( clr ) {
         ui.showPopup( clr )
     }
 }

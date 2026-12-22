@@ -17,11 +17,10 @@
 
 /**
 @sample Filter Errors
-function OnStart()
-{
-    app.SetErrorFilter( "Uncaught Error: My Custom Error.*" );
-    throw Error( "My Custom Error" );
-    app.Alert( "Error was ignored" );
+function OnStart() {
+    app.SetErrorFilter( "Uncaught Error: My Custom Error.*" )
+    throw Error( "My Custom Error" )
+    app.Alert( "Error was ignored" )
 }
  */
 

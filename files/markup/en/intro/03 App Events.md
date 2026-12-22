@@ -5,8 +5,7 @@ This function will be called shortly after your app has initialized and is norma
 
 <sample OnStart>
 
-<b>function OnStart()
-{
+<b>function OnStart() {
     app.Alert( "App started!" )
 }</b>
 
@@ -28,24 +27,21 @@ In this case the OnBack event will be called instead of closing the app. This ca
 
 <sample Confirm Exit>
 
-function OnStart()
-{
-	app.EnableBackKey( false );
-
-	yndExit = app.CreateYesNoDialog("Exit App?");
-	yndExit.SetOnTouch( yndExit_OnTouch );
-
-	app.ShowPopup( "Press the back button" );
+function OnStart() {
+    app.EnableBackKey( false )
+    
+    yndExit = app.CreateYesNoDialog("Exit App?")
+    yndExit.SetOnTouch( yndExit_OnTouch )
+    
+    app.ShowPopup( "Press the back button" )
 }
 
-function yndExit_OnTouch(reply)
-{
-	if(reply == "Yes") app.Exit();
+function yndExit_OnTouch(reply) {
+    if(reply == "Yes") app.Exit()
 }
 
-<b>function OnBack()
-{
-	yndExit.Show();
+<b>function OnBack() {
+    yndExit.Show()
 }</b>
 
 </sample Confirm Exit>
@@ -78,9 +74,8 @@ The OnPause event will be called when the user sends the app to the background, 
 <sample Detect Pause>
 
 //Called when application is paused.
-function OnPause()
-{
-	app.ShowPopup( "OnPause" );
+function OnPause() {
+    app.ShowPopup( "OnPause" )
 }
 
 </sample Detect Pause>
@@ -100,9 +95,8 @@ The OnResume event will be called when the user returns to your app after sendin
 <sample Detect Resume>
 
 //Called when application is resumed.
-function OnResume()
-{
-	app.ShowPopup( "OnResume" );
+function OnResume() {
+    app.ShowPopup( "OnResume" )
 }
 
 </sample Detect Resume>
@@ -121,33 +115,31 @@ OnConfig is called when a device configuration changes, especially the screen or
 
 <sample Layout Orientation>
 
-function OnStart()
-{
-	lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-	txt1 = app.CreateText( "" );
-	txt1.SetTextSize( 64 );
-	lay.AddChild( txt1 );
-
-	txt2 = app.CreateText( "" );
-	txt2.SetTextSize( 64 );
-	lay.AddChild( txt2 );
-	OnConfig();
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    txt1 = app.CreateText( "" )
+    txt1.SetTextSize( 64 )
+    lay.AddChild( txt1 )
+    
+    txt2 = app.CreateText( "" )
+    txt2.SetTextSize( 64 )
+    lay.AddChild( txt2 )
+    OnConfig()
+    
+    app.AddLayout( lay )
 }
 
 <b>//Called when screen rotates
-function OnConfig()
-{
-	var orient = app.GetOrientation();
-	txt1.SetText(orient);
-
-	if(orient == "Portrait") orient = "Vertical";
-	else orient = "Horizontal";
-
-	lay.SetOrientation( orient );
-	txt2.SetText( orient );
+function OnConfig() {
+    var orient = app.GetOrientation()
+    txt1.SetText(orient)
+    
+    if(orient == "Portrait") orient = "Vertical"
+    else orient = "Horizontal"
+    
+    lay.SetOrientation( orient )
+    txt2.SetText( orient )
 }</b>
 
 </sample Layout Orientation>
@@ -194,19 +186,17 @@ If you have set up an app [Alarm](../app/SetAlarm.htm) and it is triggered it wi
 
 <sample OnAlarm>
 
-function OnStart()
-{
-	var now = Date.now();
-	app.SetAlarm( "Set", 1234, OnAlarm, Date.now() + 3000 );
-	// app.ToBack();
-	// app.Exit();
+function OnStart() {
+    var now = Date.now()
+    app.SetAlarm( "Set", 1234, OnAlarm, Date.now() + 3000 )
+    // app.ToBack();
+    // app.Exit();
 }
 
 //Called when alarm is triggered.
 //(Even if your app is closed)
-<b>function OnAlarm( id )
-{
-	app.ShowPopup( "Got Alarm: id = " + id );
+<b>function OnAlarm( id ) {
+    app.ShowPopup( "Got Alarm: id = " + id )
 }</b>
 
 </sample OnAlarm>
@@ -234,24 +224,22 @@ When an other app has sent an intent to your app you will get notified by the On
 <sample Received Intent Data>
 
 //Handle data sent from other apps.
-function OnData( isStartUp )
-{
-	//Display intent data.
-	var intent = app.GetIntent();
-	if( intent )
-	{
-		//Extract main data.
-		var s = "action: " + intent.action + "\n";
-		s += "type: " + intent.type + "\n";
-		s += "data: " + intent.data + "\n\n";
-
-		//Extract extras.
-		s += "extras:\n";
-		for( var key in intent.extras )
-			s += key+": "+intent.extras[key] + "\n";
-
-		app.Alert( s, "OnData" );
-	}
+function OnData( isStartUp ) {
+    //Display intent data.
+    var intent = app.GetIntent()
+    if( intent ) {
+        //Extract main data.
+        var s = "action: " + intent.action + "\n"
+        s += "type: " + intent.type + "\n"
+        s += "data: " + intent.data + "\n\n"
+        
+        //Extract extras.
+        s += "extras:\n"
+        for( var key in intent.extras )
+            s += key+": "+intent.extras[key] + "\n"
+        
+        app.Alert( s, "OnData" )
+    }
 }
 
 </sample Received Intent Data>

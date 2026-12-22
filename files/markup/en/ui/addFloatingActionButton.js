@@ -174,7 +174,7 @@
 
 
     /** ### setOnTouch
-     * Adds a callback handler when the FAB is touch.
+     * Adds a callback handler when the FAB is touched.
      * $$ fab.setOnTouch( callback ) $$
      * @param {Function} callback The callback function to be called. ---> @arg {Object} pos The position of the touch event.
      */
@@ -199,24 +199,21 @@
 
 /**
 @sample Basic FAB
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen linear layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Add a floating action button to the main layout.
         // By default, FAB is positioned fix at the bottom right corner
         this.fab = ui.addFAB(this.main, "add")
-
+        
         // Add a callback handler for `onTouch` event on the FAB
         this.fab.setOnTouch( this.onTouch )
     }
-
-    onTouch()
-    {
-        ui.showPopup( "You click me!" )
+    
+    onTouch() {
+        ui.showPopup( "You touched me!" )
     }
 }
  */
@@ -224,25 +221,22 @@ class Main extends App
 
 /**
 @sample Primary static FAB
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen linear layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Add a primary floating action button to the main layout.
         // Passing `Static` will ignore fixed positioning
         // and will follow the flow of the parent layout
         this.fab = ui.addFAB( this.main, "add", "Primary,Static" )
-
+        
         // Add a callback handler for `onTouch` event on the FAB
         this.fab.setOnTouch( this.onTouch )
     }
-
-    onTouch()
-    {
-        ui.showPopup( "You click me!" )
+    
+    onTouch() {
+        ui.showPopup( "You touched me!" )
     }
 }
  */
@@ -250,24 +244,21 @@ class Main extends App
 
 /**
 @sample Extended FAB
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen linear layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Add a secondary floating action button to the main layout.
         // Passing `Extended` enables to add more text on the FAB
         this.fab = ui.addFAB(this.main, "add", "Secondary,Extended", "New message")
-
+        
         // Add a callback handler for `onTouch` event on the FAB
         this.fab.setOnTouch( this.onTouch )
     }
-
-    onTouch()
-    {
-        ui.showPopup( "You click me!" )
+    
+    onTouch() {
+        ui.showPopup( "You touched me!" )
     }
 }
  */
@@ -275,24 +266,21 @@ class Main extends App
 
 /**
 @sample Secondary,Extended,Left
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen linear layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Add a secondary floating action button to the main layout.
         // Passing `Left` option will position the FAB on the bottom left corner
         this.fab = ui.addFAB(this.main, "add", "Secondary,Extended,Left", "New message")
-
+        
         // Add a callback handler for `onTouch` event on the FAB
         this.fab.setOnTouch( this.onTouch )
     }
-
-    onTouch()
-    {
-        ui.showPopup( "You click me!" )
+    
+    onTouch() {
+        ui.showPopup( "You touched me!" )
     }
 }
  */
@@ -305,16 +293,16 @@ from hybrid import ui
 def OnStart():
     # Create a fullscreen linear layout with objects vertically centered
     main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+    
     # Add a floating action button to the main layout.
     # By default, FAB is positioned fix at the bottom right corner
     fab = ui.addFAB(main, "add")
-
+    
     # Add a callback handler for `onTouch` event on the FAB
     fab.setOnTouch(onTouch)
 
 def onTouch(event):
-    ui.showPopup("You clicked me!")
+    ui.showPopup("You touched me!")
  */
 
 
@@ -325,17 +313,17 @@ from hybrid import ui
 def OnStart():
     # Create a fullscreen linear layout with objects vertically centered
     main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+    
     # Add a primary floating action button to the main layout.
     # Passing `Static` will ignore fixed positioning
     # and will follow the flow of the parent layout
     fab = ui.addFAB(main, "add", "Primary,Static")
-
+    
     # Add a callback handler for `onTouch` event on the FAB
     fab.setOnTouch(onTouch)
 
 def onTouch(event):
-    ui.showPopup("You clicked me!")
+    ui.showPopup("You touched me!")
  */
 
 
@@ -346,16 +334,16 @@ from hybrid import ui
 def OnStart():
     # Create a fullscreen linear layout with objects vertically centered
     main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+    
     # Add a secondary floating action button to the main layout.
     # Passing `Extended` enables to add more text on the FAB
     fab = ui.addFAB(main, "add", "Secondary,Extended", "New message")
-
+    
     # Add a callback handler for `onTouch` event on the FAB
     fab.setOnTouch(onTouch)
 
 def onTouch(event):
-    ui.showPopup("You clicked me!")
+    ui.showPopup("You touched me!")
  */
 
 
@@ -366,16 +354,16 @@ from hybrid import ui
 def OnStart():
     # Create a fullscreen linear layout with objects vertically centered
     main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+    
     # Add a secondary floating action button to the main layout.
     # Passing `Left` option will position the FAB on the bottom left corner
     fab = ui.addFAB(main, "add", "Secondary,Extended,Left", "New message")
-
+    
     # Add a callback handler for `onTouch` event on the FAB
     fab.setOnTouch(onTouch)
 
 def onTouch(event):
-    ui.showPopup("You clicked me!")
+    ui.showPopup("You touched me!")
  */
 
 

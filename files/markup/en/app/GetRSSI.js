@@ -69,15 +69,13 @@ See Also: @SetWifiEnabled, @IsWifiEnabled
 
 /**
 @sample Show RSSI
-function OnStart()
-{
-    app.Animate( ShowRSSI, 1);
+function OnStart() {
+    app.Animate( ShowRSSI, 1)
 }
 
-function ShowRSSI()
-{
-    var rssi = app.GetRSSI();
-    app.ShowPopup( rssi );
+function ShowRSSI() {
+    var rssi = app.GetRSSI()
+    app.ShowPopup( rssi )
 }
  */
 

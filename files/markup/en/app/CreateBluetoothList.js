@@ -42,15 +42,13 @@
 
 /**
 @sample Basic
-function OnStart()
-{
-    lst = app.CreateBluetoothList();
-    lst.SetOnTouch( OnBtList );
+function OnStart() {
+    lst = app.CreateBluetoothList()
+    lst.SetOnTouch( OnBtList )
 }
 
-function OnBtList(name, address)
-{
-    app.Alert("Name: " + name + "\nAddress: " + address, "Result");
+function OnBtList(name, address) {
+    app.Alert("Name: " + name + "\nAddress: " + address, "Result")
 }
  */
 

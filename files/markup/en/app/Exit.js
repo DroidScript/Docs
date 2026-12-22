@@ -17,22 +17,19 @@
 
 /**
 @sample Exit dialog
-function OnStart()
-{
-    app.EnableBackKey( false );
-    app.ShowPopup( "Press the back key" );
+function OnStart() {
+    app.EnableBackKey( false )
+    app.ShowPopup( "Press the back key" )
 }
 
-function OnBack()
-{
-    var yesNo = app.CreateYesNoDialog( "Exit App?" );
-    yesNo.SetOnTouch( yesNo_OnTouch );
+function OnBack() {
+    var yesNo = app.CreateYesNoDialog( "Exit App?" )
+    yesNo.SetOnTouch( yesNo_OnTouch )
     yesNo.Show()
 }
 
-function yesNo_OnTouch( result )
-{
-    if( result == "Yes" ) <b>app.Exit();</b>
+function yesNo_OnTouch( result ) {
+    if( result == "Yes" ) <b>app.Exit()</b>
 }
  */
 

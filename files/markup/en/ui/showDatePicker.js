@@ -32,26 +32,22 @@
 
 /**
 @sample Default
-class Main extends App 
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
-        // Add a button to the main layout to show date picker when click
+        
+        // Add a button to the main layout to show date picker when touched
         this.btn = ui.addButton(this.main, "Show Date Picker")
         this.btn.setOnTouch( this.showDatePicker )
     }
-
-    showDatePicker()
-    {
+    
+    showDatePicker() {
         // Display the date picker dialog
         ui.showDatePicker( this.onSelect )
     }
-
-    onSelect( value )
-    {
+    
+    onSelect( value ) {
         ui.showPopup( value )
     }
 }
@@ -60,31 +56,27 @@ class Main extends App
 
 /**
 @sample With initial value and options object
-class Main extends App 
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
-        // Add a button to the main layout to show date picker when click
+        
+        // Add a button to the main layout to show date picker when touched
         this.btn = ui.addButton(this.main, "Show Date Picker")
         this.btn.setOnTouch( this.showDatePicker )
     }
-
-    showDatePicker()
-    {
+    
+    showDatePicker() {
         // Display the date picker dialog
         var opt = {
             portrait: true,
             format: "YYYY Do MMM"
         }
-        ui.showDatePicker("2022-12-25", opt, this.onSelect);
+        ui.showDatePicker("2022-12-25", opt, this.onSelect)
     }
-
-    onSelect( value )
-    {
-        ui.showPopup( value );
+    
+    onSelect( value ) {
+        ui.showPopup( value )
     }
 }
  */

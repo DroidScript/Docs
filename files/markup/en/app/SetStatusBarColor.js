@@ -20,7 +20,7 @@
 /**
 @sample Set StatusBar Color
 function OnStart() {
-    <b>app.SetStatusBarColor("green");</b>
+    <b>app.SetStatusBarColor("green")</b>
 }
  */
 

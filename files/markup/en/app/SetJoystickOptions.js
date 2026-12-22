@@ -25,9 +25,8 @@ See Also: @GetJoystickName, @GetJoystickState
 
 /**
 @sample ForwardKeys
-function OnStart()
-{
-    app.SetJoystickOptions( "ForwardKeys" );
+function OnStart() {
+    app.SetJoystickOptions( "ForwardKeys" )
 }
  */
 

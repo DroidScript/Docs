@@ -17,10 +17,9 @@
 
 /**
 @sample Show DroidScript Version
-function OnStart()
-{
-    <b>var ver = app.GetDSVersion();</b>
-    app.Alert( ver );
+function OnStart() {
+    <b>var ver = app.GetDSVersion()</b>
+    app.Alert( ver )
 }
  */
 

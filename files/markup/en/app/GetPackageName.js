@@ -17,10 +17,9 @@
 
 /**
 @sample Show Package Name
-function OnStart()
-{
-    <b>var pkg = app.GetPackageName();</b>
-    app.Alert( pkg );
+function OnStart() {
+    <b>var pkg = app.GetPackageName()</b>
+    app.Alert( pkg )
 }
  */
 

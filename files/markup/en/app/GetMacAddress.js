@@ -17,10 +17,9 @@
 
 /**
 @sample Show MAC Address
-function OnStart()
-{
-    <b>var mac = app.GetMacAddress();</b>
-    app.ShowPopup( mac );
+function OnStart() {
+    <b>var mac = app.GetMacAddress()</b>
+    app.ShowPopup( mac )
 }
  */
 

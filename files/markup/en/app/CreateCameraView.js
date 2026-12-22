@@ -438,19 +438,18 @@ More samples can be found in the samples section of DroidScript.
 
 /**
 @sample Show Camera Preview
-function OnStart()
-{
-    lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
-
-    <b>cam = app.CreateCameraView( 0.8, 0.4 );
-    cam.SetOnReady( cam_OnReady );
-    lay.AddChild( cam );</b>
-
-    app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
+    
+    <b>cam = app.CreateCameraView( 0.8, 0.4 )
+    cam.SetOnReady( cam_OnReady )
+    lay.AddChild( cam )</b>
+    
+    app.AddLayout( lay )
 }
 
 function cam_OnReady() {
-  cam.StartPreview();
+  cam.StartPreview()
 }
  */
 
@@ -458,30 +457,28 @@ function cam_OnReady() {
 
 /**
 @sample Take pictures
-function OnStart()
-{
-    lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
-
-    <b>cam = app.CreateCameraView( 0.8, 0.4 );
-    cam.SetOnReady( cam_OnReady );
-    lay.AddChild( cam );</b>
-
-    btn = app.CreateButton( "Snap", 0.3, -1 );
-    btn.SetOnTouch( Snap );
-    lay.AddChild( btn );
-
-    app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
+    
+    <b>cam = app.CreateCameraView( 0.8, 0.4 )
+    cam.SetOnReady( cam_OnReady )
+    lay.AddChild( cam )</b>
+    
+    btn = app.CreateButton( "Snap", 0.3, -1 )
+    btn.SetOnTouch( Snap )
+    lay.AddChild( btn )
+    
+    app.AddLayout( lay )
 }
 
 function cam_OnReady() {
-    cam.SetPictureSize( 1024, 768 );
-    cam.StartPreview();
+    cam.SetPictureSize( 1024, 768 )
+    cam.StartPreview()
 }
 
-function Snap()
-{
-    cam.TakePicture( "/sdcard/MyPic.jpg" );
-    app.ShowPopup("Picture saved");
+function Snap() {
+    cam.TakePicture( "/sdcard/MyPic.jpg" )
+    app.ShowPopup("Picture saved")
 }
  */
 
@@ -489,43 +486,37 @@ function Snap()
 
 /**
 @sample Record Video
-function OnStart()
-{
-    app.SetOrientation("Landscape");
-
-    lay = app.CreateLayout( "Linear", "Horizontal,FillXY,VCenter" );
-
-    cam = app.CreateCameraView( .9, 1 );
-    cam.SetOnReady( cam_OnReady );
-    lay.AddChild( cam );
-
-    tgl = app.CreateToggle( "Rec", 0.1 );
-    tgl.SetOnTouch( Record );
-    lay.AddChild( tgl );
-
-    app.AddLayout( lay );
-
-    recFolder = "/sdcard/Videos";
-    app.MakeFolder( recFolder );
+function OnStart() {
+    app.SetOrientation("Landscape")
+    
+    lay = app.CreateLayout( "Linear", "Horizontal,FillXY,VCenter" )
+    
+    cam = app.CreateCameraView( .9, 1 )
+    cam.SetOnReady( cam_OnReady )
+    lay.AddChild( cam )
+    
+    tgl = app.CreateToggle( "Rec", 0.1 )
+    tgl.SetOnTouch( Record )
+    lay.AddChild( tgl )
+    
+    app.AddLayout( lay )
+    
+    recFolder = "/sdcard/Videos"
+    app.MakeFolder( recFolder )
 }
 
-function cam_OnReady()
-{
-    cam.SetFocusMode( "Video" );
-    cam.StartPreview();
+function cam_OnReady() {
+    cam.SetFocusMode( "Video" )
+    cam.StartPreview()
 }
 
-function Record( start )
-{
-    if( start )
-    {
-        cam.Record( recFolder + "/test.mp4" );
-        app.ShowPopup("Recording");
-    }
-    else
-    {
-        cam.Stop();
-        app.ShowPopup("Saved to " + recFolder + "/test.mp4");
+function Record( start ) {
+    if( start ) {
+        cam.Record( recFolder + "/test.mp4" )
+        app.ShowPopup("Recording")
+    } else {
+        cam.Stop()
+        app.ShowPopup("Saved to " + recFolder + "/test.mp4")
     }
 }
  */
@@ -534,37 +525,35 @@ function Record( start )
 
 /**
 @sample Motion Detector
-var sensitivity = 10; // motion threshold
-var minPeriod = 500;  // millisecs
-var snapFolder = "/sdcard/Snaps";
+var sensitivity = 10 // motion threshold
+var minPeriod = 500  // millisecs
+var snapFolder = "/sdcard/Snaps"
 
-function OnStart()
-{
-    app.SetOrientation( "Landscape" );
-
-    lay = app.CreateLayout( "linear", "fillxy,VCenter" );
-
-    layCam = app.CreateLayout( "Frame" );
-    lay.AddChild( layCam );
-
-    cam = app.CreateCameraView( 1, 1, "front" );
-    cam.SetOnReady( StartDetection );
-    layCam.AddChild( cam );
-
-    app.AddLayout( lay );
+function OnStart() {
+    app.SetOrientation( "Landscape" )
+    
+    lay = app.CreateLayout( "linear", "fillxy,VCenter" )
+    
+    layCam = app.CreateLayout( "Frame" )
+    lay.AddChild( layCam )
+    
+    cam = app.CreateCameraView( 1, 1, "front" )
+    cam.SetOnReady( StartDetection )
+    layCam.AddChild( cam )
+    
+    app.AddLayout( lay )
 }
 
-function StartDetection()
-{
-    var w = cam.GetImageWidth();
-    var h = cam.GetImageHeight();
-
-    img = app.CreateImage( null, 1, 1, "Fix", w, h );
-    img.SetAlpha( 0.5 );
-    layCam.AddChild( img );
-
-    cam.MotionMosaic( 3, 3, sensitivity, minPeriod, img );
-    cam.StartPreview();
+function StartDetection() {
+    var w = cam.GetImageWidth()
+    var h = cam.GetImageHeight()
+    
+    img = app.CreateImage( null, 1, 1, "Fix", w, h )
+    img.SetAlpha( 0.5 )
+    layCam.AddChild( img )
+    
+    cam.MotionMosaic( 3, 3, sensitivity, minPeriod, img )
+    cam.StartPreview()
 }
  */
 

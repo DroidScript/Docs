@@ -120,7 +120,7 @@ You can get the state of the switch at any time using the **GetChecked** method.
 
 /** ### SetOnTouch ###
  * @brief Called when user touched the control
- * Called when the control has been clicked by the user.
+ * Called when the control has been touched by the user.
  * $$ swi.SetOnTouch(callback) $$
  * @param {fnc_json} callback {"pNames":["value"],"pTypes":["bin"]}
  */

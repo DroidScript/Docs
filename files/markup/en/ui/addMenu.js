@@ -7,7 +7,7 @@
  * $$ men = ui.addMenu(parent, list, options, width, height) $$
  * @param {uio} parent The component where to anchor the Menu.
  * @param {Array} [list] A list of items to be shown in the pop-up menu. You can also pass a comma separated string. For menu with icon the format is “icon:title” \n Add a “colon” before an item to display it as the label text.
- * @param {String} [options] A comma separated options.\nTheme Color: “Primary”, “Secondary”, “Error”\nUtils: “Dense”, “Icon”
+ * @param {String} [options] Comma separated options.\nTheme Color: “Primary”, “Secondary”, “Error”\nUtils: “Dense”, “Icon”
  * @param {Number} [width] Fraction of the parent width “[0-1]”.
  * @param {Number} [height] Fraction of the parent height “[0-1]”.
  * @returns uio-Menu
@@ -38,7 +38,7 @@
 
 
     /** ### setOnTouch
-     * Adds a callback handler when the menu is touch.
+     * Adds a callback handler when the menu is touched.
      * $$ men.setOnTouch(callback) $$
      * @param {Function} callback The callback function to be called. ---> @arg {String} item The menu item text. @arg {String} icon The menu item icon. @arg {Number} index The menu item index.
      */
@@ -199,35 +199,31 @@
 
 /**
 @sample Basic menu
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Adds a button control to the layout
         this.btn = ui.addButton(this.main, "Show Menu", "Primary")
         this.btn.setOnTouch( this.onTouch )
-
+        
         // Menu items to display in the popup
         var items = ["Item 1", "Item 2", "Item 3"]
-
+        
         // Adds a menu passing the button control as anchor
         this.menu = ui.addMenu(this.btn, items)
-
+        
         // Add a callback handler when a menu is touched
         this.menu.setOnTouch( this.menuTouch )
     }
-
-    onTouch()
-    {
+    
+    onTouch() {
         // show the menu
         this.menu.show()
     }
-
-    menuTouch( item )
-    {
+    
+    menuTouch( item ) {
         ui.showPopup( item )
     }
 }
@@ -236,46 +232,41 @@ class Main extends App
 
 /**
 @sample Changing anchor component
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-        this.main.childSpacing = "Even";
-
+        this.main.childSpacing = "Even"
+        
         // Add a first button control to the layout
         this.btn1 = ui.addButton(this.main, "Button 1", "Primary")
         this.btn1.setOnTouch( this.onTouch1 )
-
+        
         // Add a second button control to the layout
         this.btn2 = ui.addButton(this.main, "Button 2", "Secondary")
         this.btn2.setOnTouch( this.onTouch2 )
-
+        
         // Menu items to display the menu popup
         var items = ["Item 1", "Item 2", "Item 3"]
-
+        
         // Adds a menu without anchor component
         this.menu = ui.addMenu(null, items)
-
+        
         // Add a callback handler when a menu is touched
         this.menu.setOnTouch( this.menuTouch )
     }
-
-    onTouch1()
-    {
+    
+    onTouch1() {
         // Show the menu on button 1
         this.menu.show( this.btn1 )
     }
-
-    onTouch2()
-    {
+    
+    onTouch2() {
         // Show the menu on button 2
         this.menu.show( this.btn2 )
     }
-
-    menuTouch( item )
-    {
+    
+    menuTouch( item ) {
         ui.showPopup( item )
     }
 }
@@ -284,38 +275,34 @@ class Main extends App
 
 /**
 @sample With icons and disabled items
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Add a button control to the main layout
         this.btn = ui.addButton(this.main, "Show Menu", "Primary")
         this.btn.setOnTouch( this.onTouch )
-
+        
         // List items with icons
         var items = ["person:Item 1", "delete:Item 2", "favorite:Item 3"]
-
+        
         // Add a menu passing the btn as anchor component
         this.menu = ui.addMenu(this.btn, items, "Icons,Primary,Dense")
-
+        
         // Disable the second menu item
         this.menu.setEnabled(1, false)
-
+        
         // Add a callback handler when a menu is touched
         this.menu.setOnTouch( this.menuTouch )
     }
-
-    onTouch()
-    {
+    
+    onTouch() {
         // show the menu
         this.menu.show()
     }
-
-    menuTouch( item )
-    {
+    
+    menuTouch( item ) {
         // display the selected item
         ui.showPopup( item )
     }
@@ -325,35 +312,31 @@ class Main extends App
 
 /**
 @sample Anchor position on mouse / touch
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
         this.main.setOnContextMenu( this.onMenu )
-
+        
         // Add a text control to the layout
-        this.txt = ui.addText(this.main, "Right click anywhere on the screen.\n(Long press if your on mobile phone)", "Multiline")
-
+        this.txt = ui.addText(this.main, "Long press anywhere on the screen.\n(Or right click with a mouse)", "Multiline")
+        
         // List items with icons
         var items = ["person:Item 1", "delete:Item 2", "favorite:Item 3"]
-
+        
         // Add menu passing the btn as anchor component
         this.menu = ui.addMenu(null, items, "Icons,Dense")
-
+        
         // Add a callback handler when a menu is touched
         this.menu.setOnTouch( this.menuTouch )
     }
-
-    onMenu( pos )
-    {
+    
+    onMenu( pos ) {
         // show the menu on the position of the mouse
         this.menu.show(pos.x, pos.y)
     }
-
-    menuTouch( item )
-    {
+    
+    menuTouch( item ) {
         // display the selected item
         ui.showPopup( item )
     }

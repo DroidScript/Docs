@@ -19,15 +19,13 @@
 
 /**
 @sample Repeatedly Show Rotation
-function OnStart()
-{
-    app.Animate( ShowRotation, 2 );
+function OnStart() {
+    app.Animate( ShowRotation, 2 )
 }
 
-function ShowRotation()
-{
-    <b>var mode = app.GetRotation();</b>
-    app.ShowPopup( mode );
+function ShowRotation() {
+    <b>var mode = app.GetRotation()</b>
+    app.ShowPopup( mode )
 }
  */
 
@@ -35,18 +33,16 @@ function ShowRotation()
 
 /**
 @sample Show Rotation and switch Orientation
-cfg.Portrait;
+cfg.Portrait
 
-function OnStart()
-{
-    app.Animate( ShowRotation, 2 );
-    setTimeout( 'app.SetOrientation("landscape")', 5000 );
+function OnStart() {
+    app.Animate( ShowRotation, 2 )
+    setTimeout( 'app.SetOrientation("landscape")', 5000 )
 }
 
-function ShowRotation()
-{
-    <b>var mode = app.GetRotation();</b>
-    app.ShowPopup( mode );
+function ShowRotation() {
+    <b>var mode = app.GetRotation()</b>
+    app.ShowPopup( mode )
 }
  */
 

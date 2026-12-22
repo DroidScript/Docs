@@ -183,22 +183,19 @@ The SeekTo method can be used to adjust the playback position by passing in the 
 
 /**
 @sample Playing Audio
-function OnStart()
-{
-    <b>player = app.CreateMediaPlayer();
-    player.SetOnReady(Play);
-    player.SetOnComplete( player_OnComplete );
-    player.SetFile( "/Sys/Snd/Poing.ogg" );</b>
+function OnStart() {
+    <b>player = app.CreateMediaPlayer()
+    player.SetOnReady(Play)
+    player.SetOnComplete( player_OnComplete )
+    player.SetFile( "/Sys/Snd/Poing.ogg" )</b>
 }
 
-function Play()
-{
-    player.Play();
+function Play() {
+    player.Play()
 }
 
-function player_OnComplete()
-{
-    app.ShowPopup( "OnComplete" );
+function player_OnComplete() {
+    app.ShowPopup( "OnComplete" )
 }
  */
 

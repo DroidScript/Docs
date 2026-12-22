@@ -72,89 +72,80 @@ var allBuilds = JSON.parse('{' +
     ' "30":{"level":30,"codename":"R","version":"11"}, ' +
     ' "31":{"level":31,"codename":"S","version":"12"}, ' +
     ' "32":{"level":32,"codename":"S_V2","version":"12"} ' +
-    ' }');
-    
+    ' }')
+
 var osObj = allBuilds[app.GetOSVersion()]
-try
-{
+try {
     var osInfo = "Android " + osObj.version + " (" +
     osObj.codename + ")  API level " +
     osObj.level
-}
-catch(err){var osInfo = app.GetOSVersion();}
-    
+} catch(err){var osInfo = app.GetOSVersion();}
+
 var lay, txt, scroller
 //Called when application is started.
-function OnStart()
-{
+function OnStart() {
     //Create a layout with objects vertically centered.
-    lay = app.CreateLayout("linear", "VCenter,FillXY");
+    lay = app.CreateLayout("linear", "VCenter,FillXY")
     
     // create viewr for specs
-    scroller = app.CreateScroller(1, 0.8);
-    var specs = getDeviceSpecs();
-    txt = app.CreateText(specs, 1, 0.8, "left,multiLine");
-    txt.SetPadding(0.02, 0.01, 0.02, 0.01);
+    scroller = app.CreateScroller(1, 0.8)
+    var specs = getDeviceSpecs()
+    txt = app.CreateText(specs, 1, 0.8, "left,multiLine")
+    txt.SetPadding(0.02, 0.01, 0.02, 0.01)
     //txt.SetTextColor("#ff446666");
-    scroller.AddChild(txt);
-    lay.AddChild(scroller);
+    scroller.AddChild(txt)
+    lay.AddChild(scroller)
     
     //Create a button and add it to layout.
-    var btn = app.CreateButton("[fa-copy]", -1, -1, "fontAwesome");
+    var btn = app.CreateButton("[fa-copy]", -1, -1, "fontAwesome")
     btn.SetTextSize( 32 )
     
-    btn.SetOnTouch(btn_OnTouch);
-    lay.AddChild(btn);
+    btn.SetOnTouch(btn_OnTouch)
+    lay.AddChild(btn)
     
     //Add layout to app.    
-    app.AddLayout(lay);
+    app.AddLayout(lay)
     OnConfig()
 }
-    
-function btn_OnTouch()
-{
-    app.SetClipboardText(txt.GetText( ) );
+
+function btn_OnTouch() {
+    app.SetClipboardText(txt.GetText( ) )
     app.ShowPopup("Copied to clipboard")
 }
-    
-function getBuilderVersion()
-{
-    var msg = "Apk Builder plugin not installed";
+
+function getBuilderVersion() {
+    var msg = "Apk Builder plugin not installed"
     var path = app.GetPrivateFolder("Plugins") +
         "/apkbuilder/Version.txt"
-    if(app.FileExists(path))
-    {
+    if(app.FileExists(path)) {
         msg = "Apk Builder version " + app.ReadFile( path )
-    }
-    else if(app.IsAPK())
-    {
-        msg = "APK built with " + app.GetDSVersion().toFixed(2);
+    } else if(app.IsAPK()) {
+        msg = "APK built with " + app.GetDSVersion().toFixed(2)
     }
     return msg
 }
-function getDeviceSpecs()
-{
-    var os = app.GetOSVersion();
-    var model = app.GetModel();
-    var tablet = app.IsTablet();
-    var fromapk = app.IsAPK();
-    var isChrome = app.IsChrome();
-    var isPrem = app.IsPremium();
-    var isTV = app.IsTV();
-    var dsversion = app.GetDSVersion().toFixed(2);
+function getDeviceSpecs() {
+    var os = app.GetOSVersion()
+    var model = app.GetModel()
+    var tablet = app.IsTablet()
+    var fromapk = app.IsAPK()
+    var isChrome = app.IsChrome()
+    var isPrem = app.IsPremium()
+    var isTV = app.IsTV()
+    var dsversion = app.GetDSVersion().toFixed(2)
     //Get screen dimensions. 
-    var sw = app.GetScreenWidth();
-    var sh = app.GetScreenHeight();
-    var dens = app.GetScreenDensity();
+    var sw = app.GetScreenWidth()
+    var sh = app.GetScreenHeight()
+    var dens = app.GetScreenDensity()
     //Get display dimensions. 
-    var dw = app.GetDisplayWidth();
-    var dh = app.GetDisplayHeight();
+    var dw = app.GetDisplayWidth()
+    var dh = app.GetDisplayHeight()
     //Get drive details
-    var intfld = app.GetInternalFolder();
-    var extfld = app.GetExternalFolder();
-    var intspace = app.GetFreeSpace("internal");
-    var extspace = app.GetFreeSpace("external");
-    var mem = app.GetMemoryInfo().total.toLocaleString("en-US");
+    var intfld = app.GetInternalFolder()
+    var extfld = app.GetExternalFolder()
+    var intspace = app.GetFreeSpace("internal")
+    var extspace = app.GetFreeSpace("external")
+    var mem = app.GetMemoryInfo().total.toLocaleString("en-US")
     
     //specs are formatted as a comment so we can paste
     //them somewhere convenient
@@ -186,25 +177,24 @@ function getDeviceSpecs()
     "language=" + app.GetLanguage() + "\n" +
     "wifi=" + app.GetIPAddress() + "\n" +
     "userAgent='" + navigator.userAgent + "'\n" +
-    "*/";
-    return(s);
+    "*/"
+    return(s)
 }
-    
+
 function storageScoped() {
-    return app.IsScoped()?"Scoped":"Traditional";
+    return app.IsScoped()?"Scoped":"Traditional"
 }
-    
+
 //called when screen rotates
 //also called at startup to fix Chromebook display size anomaly
-function OnConfig()
-{
-    var fixwid = lay.GetAbsWidth()/app.GetDisplayWidth();
-    var fixhigh = lay.GetAbsHeight()/app.GetDisplayHeight();
-    var wid = 1, high = 0.8;
-    if (fixwid<1) wid *= fixwid; // chromebook not using full width
-    if (fixhigh<1) high *= fixhigh; // or height
-    scroller.SetSize( wid,high );
-    txt.SetSize( wid, high  );
+function OnConfig() {
+    var fixwid = lay.GetAbsWidth()/app.GetDisplayWidth()
+    var fixhigh = lay.GetAbsHeight()/app.GetDisplayHeight()
+    var wid = 1, high = 0.8
+    if (fixwid<1) wid *= fixwid // chromebook not using full width
+    if (fixhigh<1) high *= fixhigh // or height
+    scroller.SetSize( wid,high )
+    txt.SetSize( wid, high  )
 }
 </sample>
 

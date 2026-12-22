@@ -41,17 +41,15 @@
 
 /**
 @sample
-function OnStart()
-{
-	<b>app.ShowCheckList( "Select Animals", "Sheep:true,Cows:false,Pigs:false", OnFinish, 0.8, 0.5 );</b>
+function OnStart() {
+    <b>app.ShowCheckList( "Select Animals", "Sheep:true,Cows:false,Pigs:false", OnFinish, 0.8, 0.5 )</b>
 }
 
-function OnFinish( data )
-{
-	if( data )
-		app.ShowPopup( JSON.stringify(data) );
-	else
-	    app.ShowPopup( "Cancelled" );
+function OnFinish( data ) {
+    if( data )
+        app.ShowPopup( JSON.stringify(data) )
+    else
+        app.ShowPopup( "Cancelled" )
 }
  */
 

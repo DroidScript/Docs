@@ -28,12 +28,12 @@ See Also: @LoadScript
 
 /**
 @sample Deferred Loading (recommended)
-app.WriteFile( "script.js", "var num = 7;\nfunction computeNum() { return 6 * num; }" );
-<b>app.Script( "script.js" );</b>
+app.WriteFile( "script.js", "var num = 7;\nfunction computeNum() { return 6 * num; }" )
+<b>app.Script( "script.js" )</b>
 
 function OnStart() {
-    app.ShowPopup( "script.js loaded." );
-    app.Alert( computeNum(), "computed number: " );
+    app.ShowPopup( "script.js loaded." )
+    app.Alert( computeNum(), "computed number: " )
 }
  */
 
@@ -41,14 +41,14 @@ function OnStart() {
 
 /**
 @sample Inline Loading
-app.WriteFile( "script.js", "var num = 7;\nfunction computeNum() { return 6 * num; }" );
+app.WriteFile( "script.js", "var num = 7;\nfunction computeNum() { return 6 * num; }" )
 
 function OnStart() {
-    <b>app.Script( "script.js", true );</b>
-
+    <b>app.Script( "script.js", true )</b>
+    
     // without noDefer true computeNum won't be defined
-    app.ShowPopup( "script.js loaded." );
-    app.Alert( computeNum(), "computed number: " );
+    app.ShowPopup( "script.js loaded." )
+    app.Alert( computeNum(), "computed number: " )
 }
  */
 

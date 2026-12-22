@@ -21,9 +21,8 @@
 
 /**
 @sample Example
-function OnStart()
-{
-    <b>app.StartApp( "/sdcard/DroidScript/Hello World/Hello World.js" );</b>
+function OnStart() {
+    <b>app.StartApp( "/sdcard/DroidScript/Hello World/main.js" )</b>
 }
  */
 
@@ -34,5 +33,5 @@ function OnStart()
 from native import app
 
 def OnStart():
-    app.StartApp( "/sdcard/DroidScript/Hello World/Hello World.js" )
+    app.StartApp( "/sdcard/DroidScript/Hello World/main.js" )
  */

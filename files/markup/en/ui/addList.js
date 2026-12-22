@@ -7,7 +7,7 @@
  * $$ list = ui.addList(parent, list, options, width, height) $$
  * @param {uio-Layout} parent The parent layout
  * @param {Array} [list] An array of arrays. Each element is of the form “[icon, title, body, secondary]”
- * @param {String} [options] A comma separated options.\nMedia: “Icon”, “Avatar”\nStyling: “Dense”, “Inset”\nUtils: “Selectable”, “Divider”, “SecondaryText”, “NoRipple”, “NoScrollBar”
+ * @param {String} [options] Comma separated options.\nMedia: “Icon”, “Avatar”\nStyling: “Dense”, “Inset”\nUtils: “Selectable”, “Divider”, “SecondaryText”, “NoRipple”, “NoScrollBar”
  * @param {Number} [width] Fraction of the parent width “[0-1]”.
  * @param {Number} [height] Fraction of the parent height “[0-1]”.
  * @returns uio-List
@@ -198,7 +198,7 @@
 
 
     /** ### setOnTouch
-     * Adds a callback function when the list item is click.
+     * Adds a callback function when the list item is touched.
      * $$ lst.setOnTouch( callback ) $$
      * @param {Function} callback The callback function to be called. ---> @arg {String} title The list item title text. @arg {String} body The list item body text. @arg {String} icon The list item icon. @arg {String} action The action text. @arg {Number} index The list item index. @arg {Object} pos The position of the touch event.
      */
@@ -220,13 +220,13 @@
 
     /** ### setOnAction
      * $$ lst.setOnAction( callback ) $$
-     * Sets a callback handler when an action icon is click.
+     * Sets a callback handler when an action icon is touched.
      * @param {Function} callback The callback function. ---> @arg {String} icon The icon text. @arg {Number} index The index of the corresponding secondary action.
      */
 
 
     /** ### setOnContextMenu
-     * Adds a callback function on right click.
+     * Adds a callback function for a long press or right click.
      * $$ lst.setOnContextMenu( callback ) $$
      * @param {Function} callback The callback function to be called on context menu event or right click event. ---> @arg {String} title The list item title text. @arg {String} body The list item body text. @arg {String} icon The list item icon. @arg {String} action The action text. @arg {Number} index The list item index. @arg {Object} pos The position of the touch event.
      */
@@ -456,25 +456,22 @@
 
 /**
 @sample Basic list
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize the list items to show
         var list = ["Javascript", "Java", "Python"]
-
+        
         // Add a list control to the main layout
         this.lst = ui.addList(this.main, list, "", 0.6)
-
+        
         // Adds a callback handler when the list is touched
         this.lst.setOnTouch( this.onTouch )
     }
     
-    onTouch( title, body, icon, action, index )
-    {
+    onTouch( title, body, icon, action, index ) {
         ui.showPopup( title, "Short" )
     }
 }
@@ -483,41 +480,37 @@ class Main extends App
 
 /**
 @sample List with icon and body
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
         this.main.setChildMargins(0, 0, 0, 0.02)
-
+        
         // Initialize the list items to show
         var list = [
             ["favorite", "Javascript", "This is a sample body text."],
             ["person", "Java", "This is a sample body text."],
             ["settings", "Python", "This is a sample body text."]
         ]
-
+        
         // Add a list control with icon to the main layout
         this.lst = ui.addList(this.main, list, "Icon", 0.8)
-
+        
         // Adds a callback handler when the list is touched
         this.lst.setOnTouch( this.onTouch )
-
+        
         // Add a button control to the main layout
         this.btn = ui.addButton(this.main, "Change Icon Color", "Outlined")
-
+        
         // Add a callback handler to change the icon color when the button is touched
         this.btn.setOnTouch( this.changeIconColor )
     }
     
-    onTouch(title, body, icon, action, index)
-    {
+    onTouch(title, body, icon, action, index) {
         ui.showPopup(title, "Short")
     }
-
-    changeIconColor()
-    {
+    
+    changeIconColor() {
         this.lst.iconColor = "#e91e63"
     }
 }
@@ -526,13 +519,11 @@ class Main extends App
 
 /**
 @sample Contacts list
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Avatar url
         var avatar = "https://sample-ds-tutorials.firebaseapp.com/img/ds-logo.png"
         
@@ -542,16 +533,15 @@ class Main extends App
             [avatar, "Bilbo", "+0123456789"],
             [avatar, "Well", "+0123456789"]
         ]
-
+        
         // Add a list control with avatar to the main layout
         this.lst = ui.addList(this.main, list, "Avatar", 0.8)
-
+        
         // Adds a callback handler when the list is touched
         this.lst.setOnTouch( this.onTouch )
     }
-
-    onTouch(title, body, icon, action, index)
-    {
+    
+    onTouch(title, body, icon, action, index) {
         ui.showPopup(title + " : " +body, "Short")
     }
 }
@@ -560,35 +550,32 @@ class Main extends App
 
 /**
 @sample Elevated list
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize the list items to show
         var list = [
             ["favorite", "Javascript", "This is a sample body text."],
             ["person", "Java", "This is a sample body text."],
             ["settings", "Python", "This is a sample body text."]
         ]
-
+        
         // Add an elevated list control to the main layout
         this.lst = ui.addList(this.main, list, "Icon,Elevated", 0.8)
-
+        
         // Set the elevation depth to 5
         this.lst.elevation = 5
-
+        
         // Set the list label
         this.lst.label = "This is a label text"
-
+        
         // Adds a callback handler when the list is touched
         this.lst.setOnTouch( this.onTouch )
     }
-
-    onTouch(title, body, icon, action, index)
-    {
+    
+    onTouch(title, body, icon, action, index) {
         ui.showPopup(title + " : " +body, "Short")
     }
 }
@@ -597,35 +584,32 @@ class Main extends App
 
 /**
 @sample Outlined List
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize the list items to show
         var list = [
             ["favorite", "Javascript", "This is a sample body text."],
             ["person", "Java", "This is a sample body text."],
             ["settings", "Python", "This is a sample body text."]
         ]
-
+        
         // Add an outlined list control to the main layout
         this.lst = ui.addList(this.main, list, "Icon,Outlined", 0.8)
         
         // Set the list label
         this.lst.label = "My awesome list"
-
+        
         // Set the corner radius to 12
         this.lst.cornerRadius = 12
-
+        
         // Adds a callback handler when the list is touched
         this.lst.setOnTouch( this.onTouch )
     }
-
-    onTouch(title, body, icon, action, index)
-    {
+    
+    onTouch(title, body, icon, action, index) {
         ui.showPopup(title + " : " +body, "Short")
     }
 }
@@ -634,36 +618,32 @@ class Main extends App
 
 /**
 @sample Selectable List
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         var list = ["Javascript", "Java", "Python"]
-
+        
         // Add a list control to the main layout
         this.lst = ui.addList(this.main, list, "", 0.6)
-
+        
         // Set the list label
         this.lst.label = "Long press any item to select"
-
+        
         // Add on long touch event and set the list to selectable
         this.lst.setOnLongTouch( this.onLongTouch   )
-
+        
         // Add `onSelect` event listener to the list
         // and display the selected item in the popup
         this.lst.setOnSelect( this.onSelect )
     }
-
-    onLongTouch()
-    {
+    
+    onLongTouch() {
         this.lst.selectable = true
     }
-
-    onSelect(title, i, value)
-    {
+    
+    onSelect(title, i, value) {
         ui. showPopup(title + " : " + value)
     }
 }

@@ -28,10 +28,9 @@ See Also: @SendImage, @SendText, @SendMail
 
 /**
 @sample Send File
-function OnStart()
-{
-    app.WriteFile( "file.txt", "Hello World" );
-	<b>app.SendFile( app.GetAppPath() + "/file.txt", "Shared File", app.GetUser() + " shared file.txt with you" );</b>
+function OnStart() {
+    app.WriteFile( "file.txt", "Hello World" )
+    <b>app.SendFile( app.GetAppPath() + "/file.txt", "Shared File", app.GetUser() + " shared file.txt with you" )</b>
 }
  */
 

@@ -17,9 +17,8 @@
 
 /**
 @sample Example
-function OnStart()
-{
-	<b>app.PreventScreenLock( true );</b>
+function OnStart() {
+    <b>app.PreventScreenLock( true )</b>
 }
  */
 

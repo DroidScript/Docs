@@ -35,8 +35,7 @@ You can also put the cfg.Game flag at the top level of your script to write the 
 cfg.Game, cfg.Portrait
 
 //Called when game starts, so we can load our assets.
-function OnLoad()
-{
+function OnLoad() {
     //Enable physics with gravity of 20.
     gfx.AddPhysics( 20 ) 
     
@@ -50,15 +49,14 @@ function OnLoad()
 }
 
 //Called when game assets have loaded.
-function OnReady()
-{
+function OnReady() {
     //Add background.
     gfx.AddBackground( sky )
     
     //Add floor.
     gfx.AddGraphic( floor, 0, 0.95 )
-	floor.SetPhysics( 2, "fixed", 0.9, 0.8, 0.1 )
-	
+    floor.SetPhysics( 2, "fixed", 0.9, 0.8, 0.1 )
+    
     //Add character and set physics properties.
     //(groupId, type, density, bounce, friction)
     gfx.AddSprite( bunny, 0.2, 0.2, 0.05 )
@@ -74,10 +72,9 @@ function OnReady()
 
 /**
 @sample Demo
-function OnStart()
-{
-	app.CopyFile("/assets/samples/Game_Bounce.js", "script.js");
-	app.CreateGame("script.js", "landscape");
+function OnStart() {
+    app.CopyFile("/assets/samples/Game_Bounce.js", "script.js")
+    app.CreateGame("script.js", "landscape")
 }
  */
 

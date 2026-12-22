@@ -47,27 +47,24 @@ Save settings: <js>app.SaveText( "settings", JSON.stringify( conf ));</js>
 <sample App Settings>
 
 <b>// default settings
-var settings = { version: "1.0", startNo: 0 };
+var settings = { version: "1.0", startNo: 0 }
 
-function LoadSettings()
-{
-	var tmp = JSON.parse(app.LoadText( "settings", "{}" ));
-
-	// update settings object
-	for(var i in tmp) settings[i] = tmp[i];
+function LoadSettings() {
+    var tmp = JSON.parse(app.LoadText( "settings", "{}" ))
+    
+    // update settings object
+    for(var i in tmp) settings[i] = tmp[i]
 }
 
-function SaveSettings()
-{
-	app.SaveText( "settings", JSON.stringify(settings) );
+function SaveSettings() {
+    app.SaveText( "settings", JSON.stringify(settings) )
 }</b>
 
-function OnStart()
-{
-	LoadSettings();
-	settings.startNo++;
-	app.ShowPopup("Started " + settings.startNo + ". time");
-	SaveSettings();
+function OnStart() {
+    LoadSettings()
+    settings.startNo++
+    app.ShowPopup("Started " + settings.startNo + ". time")
+    SaveSettings()
 }
 
 </sample App Settings>

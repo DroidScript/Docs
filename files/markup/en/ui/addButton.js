@@ -7,7 +7,7 @@
  * $$ btn = ui.addButton(parent, text, options, width, height) $$
  * @param {uio-Layout} parent The layout where to add the button.
  * @param {String} text The button text or the material icon text.
- * @param {String} [options] A comma separated options.\nVariant: “Contained”, “Outlined”, “Text”, “Default”\nTheme Color: “Primary”, “Secondary”, “Default”\nSizes: “Small”, “Medium”, “Large”\nToggleable: “Toggle”, “Active”\nUtils: “Icon”, “NoRipple”, “Upload”, “Multiple”, “Link”, “NewTab”, KeepCase
+ * @param {String} [options] Comma separated options.\nVariant: “Contained”, “Outlined”, “Text”, “Default”\nTheme Color: “Primary”, “Secondary”, “Default”\nSizes: “Small”, “Medium”, “Large”\nToggleable: “Toggle”, “Active”\nUtils: “Icon”, “NoRipple”, “Upload”, “Multiple”, “Link”, “NewTab”, KeepCase
  * @param {Number} [width] Fraction of the parent width “[0-1]”.
  * @param {Number} [height] Fraction of the parent height “[0-1]”.
  * @returns uio-Button
@@ -16,7 +16,7 @@
 
 /**
  * In case of “Upload”, you can specify “Multiple” to accept multiple files.
- * The “Link" option renders the button as anchor tag that will open a link provided in “url” setter property. The "NewTab” option will allow the link to be open in a new tab window.
+ * The “Link" option renders the button as an anchor tag that opens a link provided in “url” setter property. The "NewTab” option opens the link  in a new tab.
  */
 
 
@@ -185,9 +185,9 @@
 
 
     /** ### setOnTouch
-     * Adds a callback handler when the button is touch. If the button is “toggleable” the first argument pass into the callback function is a “Boolean” value which is the active state of the button toggle.
+     * Adds a callback handler when the button is touched. If the button is “toggleable” the first argument passed to the callback function is a “Boolean” value which is the active state of the button toggle.
      * $$ btn.setOnTouch( callback ) $$
-     * @param {Function} callback The callback function to be called. ---> @arg {Object} pos The position of the touch event. If the button is “toggleable” the first argument pass into the callback function is a “Boolean” value which is the active state of the button toggle.
+     * @param {Function} callback The callback function to be called. ---> @arg {Object} pos The position of the touch event. If the button is “toggleable” the first argument passed to the callback function is a “Boolean” value which is the active state of the button toggle.
      */
 
 
@@ -253,32 +253,29 @@
 
 /**
 @sample Button variants
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout( "main", "Linear", "VCenter", 1, 1 )
         this.main.setChildMargins( 0.01, 0.01, 0.01, 0.01 )
-
+        
         // Contained
         this.btn1 = ui.addButton( this.main, "Button", "Contained" )
-
+        
         // Add a callback handler for onTouch event
         this.btn1.setOnTouch( this.onTouch )
-
+        
         // Outlined
         this.btn2 = ui.addButton( this.main, "Button", "Outlined" )
         this.btn2.setOnTouch( this.onTouch )
-
+        
         // Text
         this.btn3 = ui.addButton( this.main, "Button", "Text" )
         this.btn3.setOnTouch( this.onTouch )
     }
-
-    onTouch()
-    {
-        ui.showPopup( "Button is touch!" )
+    
+    onTouch() {
+        ui.showPopup( "Button was touched!" )
     }
 }
  */
@@ -286,32 +283,29 @@ class Main extends App
 
 /**
 @sample Button theme colors
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
         this.main.setChildMargins(0.01, 0.01, 0.01, 0.01)
-
+        
         // Add primary button to the main layout
         this.btn1 = ui.addButton(this.main, "Primary", "Contained,Primary")
-
+        
         // Add a callback handler for onTouch event
         this.btn1.setOnTouch( this.onTouch )
-
+        
         // Add secondary button to the main layout
         this.btn2 = ui.addButton(this.main, "Secondary", "Outlined,Secondary")
         this.btn2.setOnTouch( this.onTouch )
-
+        
         // Add default button to the main layout
         this.btn3 = ui.addButton(this.main, "Default", "Text,Default")
         this.btn3.setOnTouch( this.onTouch )
     }
-
-    onTouch()
-    {
-        ui.showPopup( "Button is touch!" )
+    
+    onTouch() {
+        ui.showPopup( "Button was touched!" )
     }
 }
  */
@@ -319,30 +313,27 @@ class Main extends App
 
 /**
 @sample Button sizes
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
         this.main.setChildMargins(0.01, 0.01, 0.01, 0.01)
-
+        
         // Add a small size button to the main layout
         this.btn1 = ui.addButton(this.main, "Small", "Contained,Primary,Small")
-
+        
         // Add a callback handler for onTouch event
         this.btn1.setOnTouch( this.onTouch )
-
+        
         // Add a medium/default size button to the main layout
         this.btn2 = ui.addButton(this.main, "Medium", "Contained,Primary,Medium")
-
+        
         // Add a large size button to the main layout
         this.btn3 = ui.addButton(this.main, "Large", "Contained,Primary,Large")
     }
-
-    onTouch()
-    {
-        ui.showPopup( "Button is touch!" )
+    
+    onTouch() {
+        ui.showPopup( "Button was touched!" )
     }
 }
  */
@@ -350,29 +341,27 @@ class Main extends App
 
 /**
 @sample Button tooltips
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
         this.main.setChildMargins(0, 0.05, 0, 0.05)
-
+        
         // Add a button to the main layout
         // and add a tooltip to the left of the button
         this.btn1 = ui.addButton(this.main, "Left", "Contained,Primary")
         this.btn1.setToolTip("Tooltip on the left", "left")
-
+        
         // Add a button to the main layout
         // and add a tooltip to the top of the button
         this.btn2 = ui.addButton(this.main, "Top", "Contained,Primary")
         this.btn2.setToolTip("Tooltip on the top", "top")
-
+        
         // // Add a button to the main layout
         // and add a tooltip to the right of the button
         this.btn3 = ui.addButton(this.main, "Right", "Contained,Primary")
         this.btn3.setToolTip("Tooltip on the right", "right")
-
+        
         // // Add a button to the main layout
         // and add a tooltip to the bottom of the button
         this.btn4 = ui.addButton(this.main, "Bottom", "Contained,Primary")
@@ -384,27 +373,25 @@ class Main extends App
 
 /**
 @sample Button with icons
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered.
         this.main = ui.addLayout( "main", "Linear", "VCenter", 1, 1 )
         this.main.setChildMargins("12px", "12px", "12px", "12px")
-
+        
         // Add a primary contained button and
         // set its leading icon to `send`
         this.btn1 = ui.addButton(this.main, "Send", "Primary")
         this.btn1.icon = "send"
-
+        
         // Add a secondary contained button and
         // set its leading icon to `shopping_cart`
         this.btn2 = ui.addButton(this.main, "Add to cart", "Secondary")
         this.btn2.icon = "shopping_cart"
-
+        
         // Add an `android` primary icon button to the main layout
         this.btn3 = ui.addButton(this.main, "android", "Primary,Icon")
-
+        
         // Add a `settings` secondary icon button to the main layout
         this.btn4 = ui.addButton(this.main, "settings", "Secondary,Icon")
     }
@@ -414,22 +401,20 @@ class Main extends App
 
 /**
 @sample Buttons with badges
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
         this.main.setChildMargins(0.01, 0.01, 0.01, 0.01)
-
+        
         // Add an android icon button to the main layout
         this.btn1 = ui.addButton(this.main, "android", "Primary,Icon")
-
+        
         // Add a setting icon button to the main layout and
         // set the badge to `5`
         this.btn2 = ui.addButton(this.main, "settings", "Primary,Icon")
         this.btn2.setBadge( 5 )
-
+        
         // Add a contained button to the main layout and
         // set the badge to `New` with a `Primary` background color
         this.btn3 = ui.addButton(this.main, "With Badge", "Secondary,Outlined")
@@ -441,23 +426,20 @@ class Main extends App
 
 /**
 @sample Upload button
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
-
+        
         // Add a primary upload button with upload icon
         this.btn = ui.addButton(this.main, "Upload File", "Primary,Upload")
         this.btn.icon = "backup"
-
+        
         // Add a callback handler for `onFileSelect` event
         this.btn.setOnFileSelect( this.onFileSelect )
     }
-
-    onFileSelect( files )
-    {
+    
+    onFileSelect( files ) {
         // Get the first file and display its file name
         const file = files[ 0 ]
         ui.showPopup( `${file.name} is selected.` )
@@ -471,32 +453,32 @@ class Main extends App
 class Main extends App {
     onStart() {
         // Creates a fullscreen layout with objects vertically centered
-        this.main = ui.addLayout("main", "Linear", "VCenter,FillXY");
-
-        // Add margins to children
-        this.main.childMargins = "0.5rem";
-
-        // Add contained buttons with theme color and  "Toggle" option
-        this.btn = ui.addButton(this.main, "Button", "Toggle,Active");
-        this.btn = ui.addButton(this.main, "Button", "Primary,Toggle,Active");
-        this.btn = ui.addButton(this.main, "Button", "Secondary,Toggle,Active");
-
-        // Add outlined buttons with theme color and  "Toggle" option
-        this.btn = ui.addButton(this.main, "Button", "Outlined,Toggle,Active");
-        this.btn = ui.addButton(this.main, "Button", "Outlined,Primary,Toggle,Active");
-        this.btn = ui.addButton(this.main, "Button", "Outlined,Secondary,Toggle,Active");
-
-        // Add text buttons with theme color and  "Toggle" option
-        this.btn = ui.addButton(this.main, "Button", "Text,Toggle,Active");
-        this.btn = ui.addButton(this.main, "Button", "Text,Primary,Toggle,Active");
-        this.btn = ui.addButton(this.main, "Button", "Text,Secondary,Toggle,Active");
+        this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
         
-        // Add a callback handler when all the buttons are click
-        this.main.children.map(m => m.setOnTouch( this.onTouch ));
+        // Add margins to children
+        this.main.childMargins = "0.5rem"
+        
+        // Add contained buttons with theme color and  "Toggle" option
+        this.btn = ui.addButton(this.main, "Button", "Toggle,Active")
+        this.btn = ui.addButton(this.main, "Button", "Primary,Toggle,Active")
+        this.btn = ui.addButton(this.main, "Button", "Secondary,Toggle,Active")
+        
+        // Add outlined buttons with theme color and  "Toggle" option
+        this.btn = ui.addButton(this.main, "Button", "Outlined,Toggle,Active")
+        this.btn = ui.addButton(this.main, "Button", "Outlined,Primary,Toggle,Active")
+        this.btn = ui.addButton(this.main, "Button", "Outlined,Secondary,Toggle,Active")
+        
+        // Add text buttons with theme color and  "Toggle" option
+        this.btn = ui.addButton(this.main, "Button", "Text,Toggle,Active")
+        this.btn = ui.addButton(this.main, "Button", "Text,Primary,Toggle,Active")
+        this.btn = ui.addButton(this.main, "Button", "Text,Secondary,Toggle,Active")
+        
+        // Add a callback handler to all of the buttons
+        this.main.children.map(m => m.setOnTouch( this.onTouch ))
     }
-
+    
     onTouch( value ) {
-        ui.showPopup( ""+value );
+        ui.showPopup( ""+value )
     }
 }
  */
@@ -509,18 +491,18 @@ from hybrid import ui
 def OnStart():
     main = ui.addLayout( "main", "Linear", "VCenter", 1, 1 )
     main.setChildMargins( 0.01, 0.01, 0.01, 0.01 )
-
+    
     btn1 = ui.addButton( main, "Button", "Contained" )
     btn1.setOnTouch( onTouch )
-
+    
     btn2 = ui.addButton( main, "Button", "Outlined" )
     btn2.setOnTouch( onTouch )
-
+    
     btn3 = ui.addButton( main, "Button", "Text" )
     btn3.setOnTouch( onTouch )
 
 def onTouch(event):
-    ui.showPopup( "Button is touch!" )
+    ui.showPopup( "Button was touched!" )
  */
 
 
@@ -531,18 +513,18 @@ from hybrid import ui
 def OnStart():
     main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
     main.setChildMargins(0.01, 0.01, 0.01, 0.01)
-
+    
     btn1 = ui.addButton(main, "Primary", "Contained,Primary")
     btn1.setOnTouch( onTouch )
-
+    
     btn2 = ui.addButton(main, "Secondary", "Outlined,Secondary")
     btn2.setOnTouch( onTouch )
-
+    
     btn3 = ui.addButton(main, "Default", "Text,Default")
     btn3.setOnTouch( onTouch )
 
 def onTouch(event):
-    ui.showPopup( "Button is touch!" )
+    ui.showPopup( "Button was touched!" )
  */
 
 
@@ -553,16 +535,16 @@ from hybrid import ui
 def OnStart():
     main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
     main.setChildMargins(0.01, 0.01, 0.01, 0.01)
-
+    
     btn1 = ui.addButton(main, "Small", "Contained,Primary,Small")
     btn1.setOnTouch( onTouch )
-
+    
     btn2 = ui.addButton(main, "Medium", "Contained,Primary,Medium")
-
+    
     btn3 = ui.addButton(main, "Large", "Contained,Primary,Large")
 
 def onTouch(event):
-    ui.showPopup( "Button is touch!" )
+    ui.showPopup( "Button was touched!" )
  */
 
 

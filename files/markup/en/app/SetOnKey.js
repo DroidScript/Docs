@@ -29,25 +29,24 @@ See Also: @SimulateKey
 
 /**
 @sample Demonstration
-app.DisableKeys( 'VOLUME_DOWN,VOLUME_UP,BACK' );
+app.DisableKeys( 'VOLUME_DOWN,VOLUME_UP,BACK' )
 
-function OnStart()
-{
-    lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-    txt = app.CreateText( "", -1, -1, "multiline,left,monospace" );
-    lay.AddChild( txt );
-
-    edt = app.CreateTextEdit( "", .8, .1 );
-    lay.AddChild( edt );
-
-    app.AddLayout( lay );
-
-    <b>app.SetOnKey( OnKey );</b>
-
-    edt.Focus();
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    txt = app.CreateText( "", -1, -1, "multiline,left,monospace" )
+    lay.AddChild( txt )
+    
+    edt = app.CreateTextEdit( "", .8, .1 )
+    lay.AddChild( edt )
+    
+    app.AddLayout( lay )
+    
+    <b>app.SetOnKey( OnKey )</b>
+    
+    edt.Focus()
     app.ShowKeyboard( edt )
-    edt.Gone();
+    edt.Gone()
 }
 
 function OnKey(action, name, code, extra) {
@@ -55,9 +54,9 @@ function OnKey(action, name, code, extra) {
         "action:" + action +
         "\nname  :" + name +
         "\ncode  :" + code +
-        "\nextra :" + extra;
-
-    txt.SetText( text );
+        "\nextra :" + extra
+    
+    txt.SetText( text )
 }
  */
 
@@ -65,32 +64,30 @@ function OnKey(action, name, code, extra) {
 
 /**
 @sample Surprise
-var prev;
+var prev
 
-function OnStart()
-{
-    app.DisableKeys( "VOLUME_DOWN,VOLUME_UP" );
-    app.ShowPopup( "Press the volume keys!" );
-
-    lay = app.CreateLayout( "Linear", "FillX" );
-    lay.SetPadding( 0, .85 );
-    lay.Hide();
-
-    img = app.CreateImage( "/Sys/Img/Hello.png", -1, .3 );
-    lay.AddChild( img );
-
-    app.AddLayout( lay );
-
-    <b>app.SetOnKey( OnKey );</b>
+function OnStart() {
+    app.DisableKeys( "VOLUME_DOWN,VOLUME_UP" )
+    app.ShowPopup( "Press the volume keys!" )
+    
+    lay = app.CreateLayout( "Linear", "FillX" )
+    lay.SetPadding( 0, .85 )
+    lay.Hide()
+    
+    img = app.CreateImage( "/Sys/Img/Hello.png", -1, .3 )
+    lay.AddChild( img )
+    
+    app.AddLayout( lay )
+    
+    <b>app.SetOnKey( OnKey )</b>
 }
 
-function OnKey(action, name, code, extra)
-{
+function OnKey(action, name, code, extra) {
     if( action != prev ) {
-        if( action == "Down" ) lay.Animate( "SlideFromBottom", null, 300 );
-        if( action ==   "Up" ) lay.Animate( "SlideToBottom"  , null, 300 );
+        if( action == "Down" ) lay.Animate( "SlideFromBottom", null, 300 )
+        if( action ==   "Up" ) lay.Animate( "SlideToBottom"  , null, 300 )
     }
-    prev = action;
+    prev = action
 }
  */
 

@@ -21,17 +21,15 @@
 
 /**
 @sample
-cfg.Game;
+cfg.Game
 
-function OnLoad()
-{
-    text = gfx.CreateText( "Hello World", 40, "/Sys/Img/Desyrel.xml" );
+function OnLoad() {
+    text = gfx.CreateText( "Hello World", 0.05, "/Sys/Img/desyrel.xml" )
 }
 
-function OnReady()
-{
-    <b>gfx.AddText( text, 0.2, 0.4, 0.2 );</b>
-    gfx.Play();
+function OnReady() {
+    <b>gfx.AddText( text, 0.1, 0.4 )</b>
+    gfx.Play()
 }
  */
 
@@ -43,9 +41,9 @@ function OnReady()
 
 def OnLoad():
     global text
-    text = gfx.CreateText("Hello World", 40, "/Sys/Img/Desyrel.xml")
+    text = gfx.CreateText("Hello World", 0.05, "/Sys/Img/desyrel.xml")
 
 def OnReady():
-    gfx.AddText(text, 0.2, 0.4, 0.2)
+    gfx.AddText(text, 0.1, 0.4)
     gfx.Play()
  */

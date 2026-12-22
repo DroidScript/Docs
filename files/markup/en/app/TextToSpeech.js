@@ -32,9 +32,8 @@ Uses the android TextToSpeech engine to play text acoustically. You can use diff
 
 /**
 @sample Example
-function OnStart()
-{
-	<b>app.TextToSpeech( "DroidScript is awesome!", 1.0, 1.0 );</b>
+function OnStart() {
+    <b>app.TextToSpeech( "DroidScript is awesome!", 1.0, 1.0 )</b>
 }
  */
 

@@ -175,14 +175,14 @@
 
 
     /** ### setOnTouch
-     * Adds a callback handler when the chip is touch.
+     * Adds a callback handler when the chip is touched.
      * $$ chp.setOnTouch( callback ) $$
      * @param {Function} callback The callback function to be called. ---> @arg {Boolean} toggle Toggle state of the chip is Toggle option is passed. @arg {Object} pos The position of the touch event.
      */
 
 
 	/** ### setTouchable
-	 * Sets the chip to clickable. This will add a pointer cursor into the chip when hovered.
+	 * Makes the chip touchable. This adds a pointer cursor when the mouse hovers over it.
 	 * $$ chp.setTouchable( touchable ) $$
 	 * @param {Boolean} touchable Can be “true” or “false”
 	 */
@@ -214,31 +214,28 @@
 
 /**
 @sample Chips
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
         this.main.setChildMargins(0, 0.025, 0, 0.025)
-
+        
         // Add a default chip to the main layout
         this.chip1 = ui.addChip(this.main, "Basic Chip")
-
+        
         // Add a callback handler for `onTouch` event.
         this.chip1.setOnTouch( this.onTouch )
-
+        
         // Add a small primary chip
         this.chip2 = ui.addChip(this.main, "Small Primary Chip", "Primary,Small")
         this.chip2.setOnTouch( this.onTouch )
-
+        
         // Add a touchable secondary chip
         this.chip3 = ui.addChip(this.main, "Secondary Chip", "Secondary,Touchable")
         this.chip2.setOnTouch( this.onTouch )
     }
-
-    onTouch()
-    {
+    
+    onTouch() {
         ui.showPopup( "You touched the chip!" )
     }
 }
@@ -247,23 +244,20 @@ class Main extends App
 
 /**
 @sample Deletable chip
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Add a touchable and deletable chip
         this.chip = ui.addChip(this.main, 'Deletable', 'Secondary,Touchable')
-
+        
         // Add callback hanlder for `onDelete` event.
         // This will also add a delete icon to the chip.
         this.chip.setOnDelete( this.onDelete )
     }
-
-    onDelete()
-    {
+    
+    onDelete() {
         ui.showPopup( "Chip is deleted!" )
     }
 }
@@ -272,22 +266,20 @@ class Main extends App
 
 /**
 @sample Custom styles
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Add a chip control to the main layout
         this.chip = ui.addChip(this.main, "Shopping Cart")
-
+        
         // Add a leading icon to the chip control
         this.chip.icon = "shopping_cart"
-
+        
         // Sets the icon color of the chip control
         this.chip.iconColor = "#673ab7"
-
+        
         // Sets the text size of the chip control
         this.chip.textSize = 14
     }
@@ -297,18 +289,16 @@ class Main extends App
 
 /**
 @sample Avatar
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Add a chip control to the main layout
         this.chip = ui.addChip(this.main, "Character Avatar")
-
+        
         // Set the avatar property of the main layout
-        this.chip.avatar = "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Hapus_Mango.jpg/220px-Hapus_Mango.jpg"
+        this.chip.avatar = "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Hapus_Mango.jpg/250px-Hapus_Mango.jpg"
     }
 }
  */
@@ -391,12 +381,12 @@ from hybrid import ui
 def OnStart():
     # Creates a fullscreen layout with objects vertically centered.
     main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+    
     # Add a chip control to the main layout
     chip = ui.addChip(main, "Character Avatar")
-
+    
     # Set the avatar property of the main layout
-    chip.avatar = "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Hapus_Mango.jpg/220px-Hapus_Mango.jpg"
+    chip.avatar = "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Hapus_Mango.jpg/250px-Hapus_Mango.jpg"
  */
 
 

@@ -32,9 +32,8 @@ See Also: @SendFile
 
 /**
 @sample Demo
-function OnStart()
-{
-    <b>app.SendText("Hello World", "My Subject", "Choose an app");</b>
+function OnStart() {
+    <b>app.SendText("Hello World", "My Subject", "Choose an app")</b>
 }
  */
 

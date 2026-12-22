@@ -19,12 +19,11 @@
 
 /**
 @sample Show Shared Text
-function OnStart()
-{
-	<b>var text = app.GetSharedText();</b>
-
-	if( text ) app.Alert( text );
-	else app.ShowPopup( "No shared text received." );
+function OnStart() {
+    <b>var text = app.GetSharedText()</b>
+    
+    if( text ) app.Alert( text )
+    else app.ShowPopup( "No shared text received." )
 }
  */
 

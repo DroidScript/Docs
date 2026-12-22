@@ -146,22 +146,21 @@ If you prefer to work on a PC you can even run and debug your GameView code in a
 
 /**
 @sample Script
-cfg.Landscape;
+cfg.Landscape
 
-function OnStart()
-{
-    app.PreventScreenLock( true );
-
-    app.CopyFile("/assets/samples/Game_Bounce.js", "script.js");
-
-    lay = app.CreateLayout( "Linear", "Vertical,FillXY,VCenter" );
-
-    <b>gam = app.CreateGameView( 1, 1 );
-    gam.SetFile( "script.js" );
-    gam.SetFrameRate( 40 );
-    lay.AddChild( gam );</b>
-
-    app.AddLayout( lay );
+function OnStart() {
+    app.PreventScreenLock( true )
+    
+    app.CopyFile("/assets/samples/Game_Bounce.js", "script.js")
+    
+    lay = app.CreateLayout( "Linear", "Vertical,FillXY,VCenter" )
+    
+    <b>gam = app.CreateGameView( 1, 1 )
+    gam.SetFile( "script.js" )
+    gam.SetFrameRate( 40 )
+    lay.AddChild( gam )</b>
+    
+    app.AddLayout( lay )
 }
  */
 

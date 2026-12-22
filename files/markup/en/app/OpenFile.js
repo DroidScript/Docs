@@ -21,10 +21,9 @@
 
 /**
 @sample Example
-function OnStart()
-{
-	 app.WriteFile( "/sdcard/test.txt", "Hello" );
-	 <b>app.OpenFile( "/sdcard/test.txt", "text/plain", "Choose Editor" );</b>
+function OnStart() {
+     app.WriteFile( "/sdcard/test.txt", "Hello" )
+     <b>app.OpenFile( "/sdcard/test.txt", "text/plain", "Choose Editor" )</b>
 }
  */
 

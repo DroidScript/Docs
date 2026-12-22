@@ -21,9 +21,8 @@
 
 /**
 @sample Example
-function OnStart()
-{
-	 <b>app.OpenUrl( "http://droidscript.org" );</b>
+function OnStart() {
+     <b>app.OpenUrl( "http://droidscript.org" )</b>
 }
  */
 

@@ -16,10 +16,9 @@
 
 /**
 @sample GetType
-function OnStart()
-{
-    <b>var type = app.GetType();</b>
-    app.Alert( type, "Type" );
+function OnStart() {
+    <b>var type = app.GetType()</b>
+    app.Alert( type, "Type" )
 }
  */
 

@@ -20,18 +20,16 @@
 
 /**
 @sample Show Bluetooth Profile State
-function OnStart()
-{
-    var states = "a2dp|headset|gatt|health".split( "|" );
-    var lst = [];
-
-    for( var i in states )
-    {
-        <b>var state = app.GetBtProfileState( states[i] );</b>
-        lst.push( states[i] +  + ": " + state);
+function OnStart() {
+    var states = "a2dp|headset|gatt|health".split( "|" )
+    var lst = []
+    
+    for( var i in states ) {
+        <b>var state = app.GetBtProfileState( states[i] )</b>
+        lst.push( states[i] +  + ": " + state)
     }
-
-    app.Alert( lst.join( "\n" ) );
+    
+    app.Alert( lst.join( "\n" ) )
 }
  */
 

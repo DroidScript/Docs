@@ -19,11 +19,10 @@
 
 /**
 @sample Quit
-function OnStart()
-{
-    app.ShowPopup( "Exciting" );
-    <b>app.Quit( "App will now exit anyway.", "No error detected." );</b>
-    app.ShowPopup( "Exited" ); // not shown
+function OnStart() {
+    app.ShowPopup( "Exciting" )
+    <b>app.Quit( "App will now exit anyway.", "No error detected." )</b>
+    app.ShowPopup( "Exited" ) // not shown
 }
  */
 

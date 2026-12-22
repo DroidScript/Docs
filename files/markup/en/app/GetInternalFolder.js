@@ -19,10 +19,9 @@
 
 /**
 @sample Show Internal Storage Path
-function OnStart()
-{
-    <b>var dir = app.GetInternalFolder();</b>
-    app.Alert( dir );
+function OnStart() {
+    <b>var dir = app.GetInternalFolder()</b>
+    app.Alert( dir )
 }
  */
 

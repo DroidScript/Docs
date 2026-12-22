@@ -26,14 +26,12 @@ See Also: @CheckPermission @RemovePermission @ListPermissions
 
 /**
 @sample Get ExtSDCard Permission and User-Selected Path
-function OnStart()
-{
-    <b>var path = app.GetPermission( "extsdcard", OnPermission );</b>
+function OnStart() {
+    <b>var path = app.GetPermission( "extsdcard", OnPermission )</b>
 }
 
-function OnPermission( pathURI )
-{
-    app.Alert( pathURI );
+function OnPermission( pathURI ) {
+    app.Alert( pathURI )
 }
  */
 

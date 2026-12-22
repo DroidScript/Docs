@@ -94,18 +94,16 @@ To get regulat updates about your current positino use the **SetOnChange** funct
 
 /**
 @sample Get Location Updates
-function OnStart()
-{
-    <b>loc = app.CreateLocator("GPS,Network");
-    loc.SetOnChange(loc_OnChange);
-    loc.Start();
-    app.ShowPopup("Locating");</b>
+function OnStart() {
+    <b>loc = app.CreateLocator("GPS,Network")
+    loc.SetOnChange(loc_OnChange)
+    loc.Start()
+    app.ShowPopup("Locating")</b>
 }
 
-function loc_OnChange(pos)
-{
-    var msg = pos.latitude + ", " + pos.longitude;
-    app.ShowPopup( msg );
+function loc_OnChange(pos) {
+    var msg = pos.latitude + ", " + pos.longitude
+    app.ShowPopup( msg )
 }
  */
 

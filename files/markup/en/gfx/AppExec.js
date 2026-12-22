@@ -17,11 +17,10 @@
 
 /**
 @sample
-cfg.Game;
+cfg.Game
 
-function OnLoad()
-{
-    gfx.AppExec( "app.ShowPopup('Hello from Game')");
+function OnLoad() {
+    gfx.AppExec( "app.ShowPopup('Hello from Game')")
 }
 
 function OnReady() {}

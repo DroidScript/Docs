@@ -8,7 +8,7 @@
  * $$ acc = ui.addAccordion(parent, titles, options, width, height)
  * @param {uio-Layout} parent The parent layout where to add the text.
  * @param {Array} titles An array of accordion titles.
- * @param {String} [options] A comma separated options. Style: Square Layout type: Linear|Absolute
+ * @param {String} [options] Comma separated options. Style: Square Layout type: Linear|Absolute
  * @param {Number} [width] Fraction of the parent width “[0-1]”
  * @param {Number} [height] Fraction of the parent height “[0-1]”
  * @returns uio-Accordion
@@ -281,14 +281,14 @@
 
 
 	/** ### setOnTouch
-	 * Sets a callback function when the accordion is touch.
+	 * Sets a callback function when the accordion is touched.
 	 * $$ acc.setOnTouch( callback ) $$
 	 * @param {Function} callback The callback function to be called. ---> @arg {Number} index The index of the corresponding accordion item. @arg {Boolean} expand The expanded state of the accordion.
 	 */
 
 
 	/** ### setOnContextMenu
-     * Adds a callback function on right click.
+     * Adds a callback function for a long press or right click.
      * $$ acc.setOnContextMenu( callback ) $$
      * @param {Function} callback The callback function to be called on context menu event or right click event. ---> @arg {String} title The accordion title text. @arg {Number} index The index of the corresponding accordion item. @arg {Object} pos The position of the touch event.
      */
@@ -332,47 +332,44 @@
 
 /**
 @sample Complete accordion implementation
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen main layout.
         this.main = ui.addLayout( "main", "Linear", "VCenter", 1, 1 )
-
+        
         this.accords = [ "Accordion 1", "Accordion 2", "Accordion 3" ]
-
+        
         // Adds an accordion to the main layout
         this.acc = ui.addAccordion( this.main, this.accords, "", 0.9 )
-
+        
         // Secondary text to display
         var secTxt = [
             "This is the secondary text 1",
             "This is the secondary text 2",
             "This is the secondary text 3"
         ]
-
+        
         // sets the secondary text
         this.acc.setSecondaryText( secTxt )
-
+        
         // Add ontouch event handler to the accordion
         this.acc.setOnTouch( this.onTouch )
-
+        
         // Add controls to the first accordion layout
         this.lay1 = this.acc.getLayout( 0 )
         this.txt = ui.addText(this.lay1, "This is a text in the first layout.")
-
+        
         // Add controls to the second layout
         this.lay2 = this.acc.getLayout( 1 )
         this.btn = ui.addButton(this.lay2, "Button", "Primary")
-
+        
         // Add controls to the third layout
         this.lay3 = this.acc.getLayout( 2 )
         this.tfd = ui.addTextField(this.lay3, "", "Outlined", 0.3)
         this.tfd.label = "Enter some text"
     }
     
-    onTouch(index, expand)
-    {
+    onTouch(index, expand) {
         var msg = `${this.accords[index]} is ${expand ? "open" : "close"}`
         ui.showPopup( msg )
     }
@@ -382,50 +379,45 @@ class Main extends App
 
 /**
 @sample Items manipulation
-class Main extends App
-{
-    onStart()
-    {
-        this.count = 1;
-
+class Main extends App {
+    onStart() {
+        this.count = 1
+        
         // Creates a fullscreen main layout.
         this.main = ui.addLayout( "main", "Linear", "VCenter", 1, 1 )
         this.main.setChildMargins(0, 0.01, 0, 0.01)
-
+        
         var accords = [ "Accordion 1", "Accordion 2", "Accordion 3" ]
-
+        
         // Adds an accordion to the main layout
         this.acc = ui.addAccordion( this.main, accords, "", 0.9 )
-
+        
         this.lay = ui.addLayout(this.main, "Linear", "Horizontal", 0.9)
         this.lay.childSpacing = "evenly"
-
+        
         // add a button controls to add or remove accordion item
         this.btn1 = ui.addButton( this.lay, "Append Item" )
         this.btn1.setOnTouch( this.btn1_onTouch )
-
+        
         this.btn2 = ui.addButton( this.lay, "Add Item in index 1" )
         this.btn2.setOnTouch( this.btn2_onTouch )
-
+        
         this.btn3 = ui.addButton( this.lay, "Remove Item" )
         this.btn3.setOnTouch(  this.btn3_onTouch )
     }
-
-    btn1_onTouch()
-    {
+    
+    btn1_onTouch() {
         // add an item at the bottom of the accordion
         this.acc.addItem( "New Bottom Title", "New secondary text" )
     }
-
-    btn2_onTouch()
-    {
+    
+    btn2_onTouch() {
         var title = "New Title " + this.count++
         // insert item in the second index
         this.acc.addItem( title, "New secondary text", 1 )
     }
-
-    btn3_onTouch()
-    {
+    
+    btn3_onTouch() {
         this.acc.removeItemByIndex( 2 )
         ui.showPopup( "Second item is removed" )
     }
@@ -435,34 +427,32 @@ class Main extends App
 
 /**
 @sample Custom styles
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen main layout.
         this.main = ui.addLayout("main", "Linear", "VCenter")
-
+        
         var items = ["Accordion 1", "Accordion 2", "Accordion 3"]
-        var texts = ["Description for item 1", "Description for item 2", "Description for item 3"];
-
+        var texts = ["Description for item 1", "Description for item 2", "Description for item 3"]
+        
         // Adds an accordion to the main layout
         this.acc = ui.addAccordion(this.main, items, "", 0.9)
         this.acc.setSecondaryText( texts )
-
+        
         // Sets the background color
         this.acc.backColor = "#b2dfdb"
-
+        
         // Sets the text-sizes
         this.acc.textSize1 = 18
         this.acc.textSize2 = 14
-
+        
         // Sets the text colors
         this.acc.textColor1 = "#00695c"
         this.acc.textColor2 = "#009688"
-
+        
         // Sets the corner radius
         this.acc.cornerRadius = 14
-
+        
         // Sets the expand icon
         this.acc.expandIcon = "favorite"
     }

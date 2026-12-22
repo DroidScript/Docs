@@ -31,11 +31,10 @@ With this methof you won't be able to get a OnComplete callback - if you need th
 
 /**
 @sample Downloading the DroidScript logo
-function OnStart()
-{
-    var src = "http://www.androidscript.org/droidscriptwp/wp-content/uploads/2015/10/droidscript_logo_64x64.png";
-    var dst = "/sdcard/Downloads/logo.png";
-    app.DownloadFile(src, dst, "MyTitle", "My Description", "NoDialog");
+function OnStart() {
+    var src = "http://www.androidscript.org/droidscriptwp/wp-content/uploads/2015/10/droidscript_logo_64x64.png"
+    var dst = "/sdcard/Downloads/logo.png"
+    app.DownloadFile(src, dst, "MyTitle", "My Description", "NoDialog")
 }
  */
 
@@ -43,11 +42,10 @@ function OnStart()
 
 /**
 @sample Download to external storage
-function OnStart()
-{
-    var src = "http://www.androidscript.org/droidscriptwp/wp-content/uploads/2015/10/droidscript_logo_64x64.png";
-    var dst = app.GetExternalFolder() + "/Downloads/logo.png";
-    app.DownloadFile(src, dst, "MyTitle", "My Description", "NoDialog");
+function OnStart() {
+    var src = "http://www.androidscript.org/droidscriptwp/wp-content/uploads/2015/10/droidscript_logo_64x64.png"
+    var dst = app.GetExternalFolder() + "/Downloads/logo.png"
+    app.DownloadFile(src, dst, "MyTitle", "My Description", "NoDialog")
 }
  */
 

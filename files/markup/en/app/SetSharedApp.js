@@ -19,9 +19,8 @@
 
 /**
 @sample Example
-function OnStart()
-{
-    app.SetSharedApp( "Hello World" );
+function OnStart() {
+    app.SetSharedApp( "Hello World" )
 }
  */
 

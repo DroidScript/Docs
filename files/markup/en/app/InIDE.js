@@ -16,10 +16,9 @@
 
 /**
 @sample Check IDE
-function OnStart()
-{
-    <b>var inIDE = app.InIDE();</b>
-    app.Alert( inIDE, "Is in IDE:" );
+function OnStart() {
+    <b>var inIDE = app.InIDE()</b>
+    app.Alert( inIDE, "Is in IDE:" )
 }
  */
 

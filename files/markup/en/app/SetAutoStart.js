@@ -21,10 +21,9 @@
 
 /**
 @sample Auto Start 'Hello World'
-function OnStart()
-{
-    app.SetAutoStart( "Hello World" );
-    app.ShowPopup( "You may now restart DroidScript." );
+function OnStart() {
+    app.SetAutoStart( "Hello World" )
+    app.ShowPopup( "You may now restart DroidScript." )
 }
  */
 
@@ -32,10 +31,9 @@ function OnStart()
 
 /**
 @sample Unset Autostart
-function OnStart()
-{
-    app.SetAutoStart( "" );
-    app.ShowPopup( "Autostart unset." );
+function OnStart() {
+    app.SetAutoStart( "" )
+    app.ShowPopup( "Autostart unset." )
 }
  */
 

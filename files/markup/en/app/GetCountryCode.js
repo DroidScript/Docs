@@ -19,10 +19,9 @@
 
 /**
 @sample Show Country Code
-function OnStart()
-{
-    <b>var code = app.GetCountryCode();</b>
-    app.Alert( code );
+function OnStart() {
+    <b>var code = app.GetCountryCode()</b>
+    app.Alert( code )
 }
  */
 

@@ -18,10 +18,9 @@
 
 /**
 @sample Show if Speaker is Enabled
-function OnStart()
-{
-    <b>var speaker = app.GetSpeakerPhone();</b>
-    app.Alert( speaker );
+function OnStart() {
+    <b>var speaker = app.GetSpeakerPhone()</b>
+    app.Alert( speaker )
 }
  */
 

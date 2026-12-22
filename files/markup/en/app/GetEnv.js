@@ -18,10 +18,9 @@
 
 /**
 @sample Show PATH environment variable
-function OnStart()
-{
-    <b>var envPath = app.GetEnv("PATH");</b>
-    app.Alert( envPath );
+function OnStart() {
+    <b>var envPath = app.GetEnv("PATH")</b>
+    app.Alert( envPath )
 }
  */
 

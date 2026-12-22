@@ -17,22 +17,20 @@
 
 /**
 @sample SetScreenBrightness Demo
-function OnStart()
-{
-	lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-    lay.SetBackColor( "white" );
-
-    spn = app.CreateSeekBar( 1 );
-    spn.SetOnChange( SetScreenBrightness );
-    spn.SetRange( 1 );
-    lay.AddChild( spn );
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    lay.SetBackColor( "white" )
+    
+    spn = app.CreateSeekBar( 1 )
+    spn.SetOnChange( SetScreenBrightness )
+    spn.SetRange( 1 )
+    lay.AddChild( spn )
+    
+    app.AddLayout( lay )
 }
 
-function SetScreenBrightness( level )
-{
-    app.SetScreenBrightness( level );
+function SetScreenBrightness( level ) {
+    app.SetScreenBrightness( level )
 }
  */
 

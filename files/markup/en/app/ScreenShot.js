@@ -20,17 +20,16 @@
 
 /**
 @sample Take Screenshot
-function OnStart()
-{
-    lay = app.CreateLayout( "linear" );
-    img = app.CreateImage( null, 1, 1 );
-    img.SetPaintColor( "green" );
-    img.DrawCircle( 0.5, 0.5, 0.3 );
-    lay.AddChild( img );
-    app.AddLayout( lay );
-
-    <b>app.ScreenShot( "/sdcard/file.jpg" );</b>
-    img.SetImage( "/sdcard/file.jpg" );
+function OnStart() {
+    lay = app.CreateLayout( "linear" )
+    img = app.CreateImage( null, 1, 1 )
+    img.SetPaintColor( "green" )
+    img.DrawCircle( 0.5, 0.5, 0.3 )
+    lay.AddChild( img )
+    app.AddLayout( lay )
+    
+    <b>app.ScreenShot( "/sdcard/file.jpg" )</b>
+    img.SetImage( "/sdcard/file.jpg" )
 }
  */
 

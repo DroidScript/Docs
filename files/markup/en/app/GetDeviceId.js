@@ -17,10 +17,9 @@
 
 /**
 @sample Show Devide ID
-function OnStart()
-{
-    <b>var id = app.GetDeviceId();</b>
-    app.Alert( id );
+function OnStart() {
+    <b>var id = app.GetDeviceId()</b>
+    app.Alert( id )
 }
  */
 

@@ -7,7 +7,7 @@
  * $$ dpd = ui.addDropdown(parent, list, options, width, height) $$
  * @param {uio-Layout} parent The layout where to add the dropdown.
  * @param {Array} [list] The list items to show.
- * @param {String} [options] A comma separated options.\nTheme Colors: “Primary”, “Secondary”, “Default”\nVariants: “Contained”, “Outlined”, “Text”\nSizes: “Small”, “Medium”, “Large”\nOrientation: “Horizontal”, “Vertical”\nUtil: “NoElevation”, KeepCase
+ * @param {String} [options] Comma separated options.\nTheme Colors: “Primary”, “Secondary”, “Default”\nVariants: “Contained”, “Outlined”, “Text”\nSizes: “Small”, “Medium”, “Large”\nOrientation: “Horizontal”, “Vertical”\nUtil: “NoElevation”, KeepCase
  * @param {Number} [width] Fraction of the parent width “[0-1]”.
  * @param {Number} [height] Fraction of the parent height “[0-1]”.
  * @returns uio-Dropdown
@@ -171,7 +171,7 @@
 
 
     /** ### setOnTouch
-     * Adds a callback handler when the component is touch.
+     * Adds a callback handler when the component is touched.
      * $$ cname.setOnTouch( callback ) $$
      * @param {Function} callback The callback function to be called. ---> @arg {String} text The text of the touched item. @arg {Number} index The index of the touched item. @arg {Object} pos The position of the touch event.
      */
@@ -360,25 +360,22 @@
 
 /**
 @sample Basic
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen linear layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize items to show in the dropdown
         var items = ["Item 1", "Item 2", "Item 3"]
-
+        
         // Add Dropdown control to the main layout.
         this.dpd = ui.addDropdown(this.main, items)
-
+        
         // Add a callback handler for `onChange` event on the Dropdown control
         this.dpd.setOnChange( this.onChange )
     }
-
-    onChange(text, index)
-    {
+    
+    onChange(text, index) {
         ui.showPopup("Value is " + text)
     }
 }
@@ -387,35 +384,32 @@ class Main extends App
 
 /**
 @sample Custom styles
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen linear layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize dropdown items
         var items = ["Item 1", "Item 2", "Item 3"]
-
+        
         // Add a Dropdown control to the main layout
         // and pass `Outlined` and `Primary` options for styling
         this.dpd = ui.addDropdown( this.main, items, "Outlined,Primary" )
-
+        
         // Set the label property of the Dropdown
         this.dpd.label = "Choose and item"
-
+        
         // Set the corner radius to 16px
         this.dpd.cornerRadius = 16
-
+        
         // Set the text size to 18
         this.dpd.textSize = 18
-
+        
         // Add a callback handler for `onChange` event of the Dropdown control
         this.dpd.setOnChange( this.onChange )
     }
-
-    onChange(text, index)
-    {
+    
+    onChange(text, index) {
         ui.showPopup( "Value is " + text )
     }
 }

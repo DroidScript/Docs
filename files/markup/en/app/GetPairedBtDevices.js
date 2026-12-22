@@ -19,35 +19,32 @@
 
 /**
 @sample Show
-var itv;
+var itv
 
-function OnStart()
-{
-    lay = app.CreateLayout( "linear", "fillxy,vcenter" );
-
-    lst = app.CreateList( "", .8, .8 );
-    lay.AddChild( lst );
-
-    app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "fillxy,vcenter" )
+    
+    lst = app.CreateList( "", .8, .8 )
+    lay.AddChild( lst )
+    
+    app.AddLayout( lay )
 
 
     if( !app.IsBluetoothEnabled() )
-        app.SetBluetoothEnabled( true );
-
-    itv = setInterval( checkBtOn, 200 );
+        app.SetBluetoothEnabled( true )
+    
+    itv = setInterval( checkBtOn, 200 )
 }
 
-function checkBtOn()
-{
-    if( app.IsBluetoothOn() )
-    {
-        app.HideProgress();
-        clearInterval( itv );
-
-        <b>var devices = app.GetPairedBtDevices();
-
+function checkBtOn() {
+    if( app.IsBluetoothOn() ) {
+        app.HideProgress()
+        clearInterval( itv )
+        
+        <b>var devices = app.GetPairedBtDevices()
+        
         for( var i in devices )
-            lst.AddItem( devices[i].name, devices[i].address );</b>
+            lst.AddItem( devices[i].name, devices[i].address )</b>
     }
 }
  */

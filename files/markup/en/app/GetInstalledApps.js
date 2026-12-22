@@ -28,25 +28,24 @@ See Also: @GetRunningApps, @GetRunningServices
 
 /**
 @sample Show installed apps
-function OnStart()
-{
-    app.ShowProgress();
-
-    var lay = app.CreateLayout( "linear" );
-
-    var list = app.GetInstalledApps();
-
-	lst = app.CreateList( "", 1, 1 );
-	lay.AddChild( lst );
-
+function OnStart() {
+    app.ShowProgress()
+    
+    var lay = app.CreateLayout( "linear" )
+    
+    var list = app.GetInstalledApps()
+    
+    lst = app.CreateList( "", 1, 1 )
+    lay.AddChild( lst )
+    
     for(var i in list) {
-        var a = list[i];
-        lst.AddItem(a.packageName);
+        var a = list[i]
+        lst.AddItem(a.packageName)
     }
-
-	app.AddLayout(lay);
-
-    app.HideProgress();
+    
+    app.AddLayout(lay)
+    
+    app.HideProgress()
 }
  */
 

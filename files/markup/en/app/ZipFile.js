@@ -21,11 +21,10 @@
 
 /**
 @sample Zip File
-function OnStart()
-{
-    var file = "/sdcard/DroidScript/Hello World/Hello World.js";
-	app.ZipFile( file, file + ".zip" );
-	app.ShowPopup( "Compressed to " + file + ".zip" )
+function OnStart() {
+    var file = "/sdcard/DroidScript/Hello World/main.js"
+    app.ZipFile( file, file + ".zip" )
+    app.ShowPopup( "Compressed to " + file + ".zip" )
 }
  */
 
@@ -36,7 +35,7 @@ function OnStart()
 from native import app
 
 def OnStart():
-    file = "/sdcard/DroidScript/Hello World/Hello World.js"
+    file = "/sdcard/DroidScript/Hello World/main.js"
     app.ZipFile( file, file + ".zip" )
     app.ShowPopup( "Compressed to " + file + ".zip" )
  */

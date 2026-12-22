@@ -159,8 +159,8 @@ If the video cannot be played, the OnError callback function will be called. Use
 
 
 /** ### SetOnError ###
- * @brief Called when an error occured
- * %cb% an error occured.
+ * @brief Called when an error occurs
+ * %cb% an error occurs.
  * $$ vid.SetOnError(callback) $$
  * @param {fnc_json} callback {}
  */
@@ -229,33 +229,30 @@ If the video cannot be played, the OnError callback function will be called. Use
 
 /**
 @sample Video Stream
-function OnStart()
-{
-    lay = app.CreateLayout( "Linear", "FillXY,VCenter" );
-
-    app.ShowProgress( "Buffering..." );
-
-    player = app.CreateVideoView( 0.9, 0.4 );
-    player.SetOnReady( playerOnReady );
-    player.SetOnError( player_OnError );
-    lay.AddChild( player );
-
-    <b>player.SetFile( "https://file-examples.com/wp-content/uploads/2017/04/file_example_MP4_640_3MG.mp4" );</b>
-
-    app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "FillXY,VCenter" )
+    
+    app.ShowProgress( "Buffering..." )
+    
+    player = app.CreateVideoView( 0.9, 0.4 )
+    player.SetOnReady( playerOnReady )
+    player.SetOnError( player_OnError )
+    lay.AddChild( player )
+    
+    <b>player.SetFile( "https://file-examples.com/wp-content/uploads/2017/04/file_example_MP4_640_3MG.mp4" )</b>
+    
+    app.AddLayout( lay )
 }
 
-function playerOnReady()
-{
-    app.HideProgress();
-    app.ShowPopup( "Ready" );
-    player.Play();
+function playerOnReady() {
+    app.HideProgress()
+    app.ShowPopup( "Ready" )
+    player.Play()
 }
 
-function player_OnError(e)
-{
-    app.HideProgress();
-    app.ShowPopup( "Error" );
+function player_OnError(e) {
+    app.HideProgress()
+    app.ShowPopup( "Error" )
 }
  */
 

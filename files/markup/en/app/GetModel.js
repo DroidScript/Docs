@@ -17,10 +17,9 @@
 
 /**
 @sample Get Device Model
-function OnStart()
-{
-	<b>model = app.GetModel();</b>
-	app.ShowPopup( model );
+function OnStart() {
+    <b>model = app.GetModel()</b>
+    app.ShowPopup( model )
 }
  */
 

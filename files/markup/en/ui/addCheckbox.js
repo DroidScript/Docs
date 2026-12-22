@@ -7,7 +7,7 @@
  * $$ ckb = ui.addCheckbox(parent, text, options, width, height) $$
  * @param {uio-Layout} parent The layout where to add the checkbox
  * @param {String} text The label for the checkbox
- * @param {String} [options] A comma separated options.\nTheme Colors: “Primary”, “Secondary”\nSizes: “Medium”, “Small”\nIcon position: “Left”, “Top”, “Right”, “Bottom”\nVariant: “Indeterminate”, “Determinate”
+ * @param {String} [options] Comma separated options.\nTheme Colors: “Primary”, “Secondary”\nSizes: “Medium”, “Small”\nIcon position: “Left”, “Top”, “Right”, “Bottom”\nVariant: “Indeterminate”, “Determinate”
  * @param {Number} [width] Fraction of the parent width “[0-1]”.
  * @param {Number} [height] Fraction of the parent height “[0-1]”.
  * @returns uio-Checkbox
@@ -171,7 +171,7 @@
 
 
     /** ### setOnTouch
-     * Adds an event handler when the checkbox is touch.
+     * Adds an event handler when the checkbox is touched.
      * $$ ckb.setOnTouch( callback ) $$
      * @param {Function} callback The callback function to be called. ---> @arg {Boolean} check The checked state of the checkbox. @arg {Object} pos The position of the touch event.
      */
@@ -200,22 +200,19 @@
 
 /**
 @sample Basic
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
-
+        
         // Add a checkbox control to the main layout
         this.ckb = ui.addCheckbox(this.main, "This is checkbox label")
-
+        
         // Add a callback handler for `onTouch` event
         this.ckb.setOnTouch( this.onTouch )
     }
-
-    onTouch( value )
-    {
+    
+    onTouch( value ) {
         ui.showPopup( `Value is ${ value }` )
     }
 }
@@ -224,31 +221,28 @@ class Main extends App
 
 /**
 @sample Colors
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
         this.main.setChildMargins(0, 0.05, 0, 0.05)
-
+        
         // Add a default checkbox control to the main layout
         this.ckb1 = ui.addCheckbox(this.main, "This is checkbox label")
         this.ckb1.setOnTouch( this.onTouch )
-
+        
         // Add a primary checkbox control to the main layout
         this.ckb2 = ui.addCheckbox(this.main, "This is checkbox label", "Primary")
         this.ckb2.setOnTouch( this.onTouch )
-
+        
         // Add a secondary checkbox control to the main layout
         // and set its value to `true`
         this.ckb3 = ui.addCheckbox(this.main, "This is checkbox label", "Secondary")
         this.ckb3.value = true
         this.ckb3.setOnTouch( this.onTouch )
     }
-
-    onTouch( value )
-    {
+    
+    onTouch( value ) {
         ui.showPopup( `Value is ${ value }` )
     }
 }
@@ -257,33 +251,30 @@ class Main extends App
 
 /**
 @sample Text positions
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
         this.main.setChildMargins(0, 0.05, 0, 0.05)
-
+        
         // Add a checkbox with label on the right. 
         this.ckb1 = ui.addCheckbox(this.main, "Checkbox on the left", "Left")
         this.ckb1.setOnTouch( this.onTouch )
-
+        
         // Add a checkbox with label on the bottom.
         this.ckb2 = ui.addCheckbox(this.main, "Checkbox on the top", "Primary,Top")
         this.ckb2.setOnTouch( this.onTouch )
-
+        
         // Add a checkbox with label on the left.
         this.ckb3 = ui.addCheckbox(this.main, "Checkbox on the right", "Secondary,Right")
         this.ckb3.setOnTouch( this.onTouch )
-
+        
         // Add a checkbox with label on top.
         this.ckb4 = ui.addCheckbox(this.main, "Checkbox on the bottom", "Secondary,Bottom")
         this.ckb4.setOnTouch( this.onTouch )
     }
-
-    onTouch( value )
-    {
+    
+    onTouch( value ) {
         ui.showPopup( `Value is ${ value }` )
     }
 }
@@ -292,26 +283,23 @@ class Main extends App
 
 /**
 @sample Adding custom checkbox icon
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
-
+        
         // Adds checkbox control to the main layout
         this.ckb = ui.addCheckbox(this.main, "This is checkbox label", "Left,Secondary")
-
+        
         // Set the checked icon to `favorite`
         // and uncheck icon to `person`
         this.ckb.setIcon("favorite", "person")
-
+        
         // Add a callback handler for `onTouch` event
         this.ckb.setOnTouch( this.onTouch )
     }
-
-    onTouch( value )
-    {
+    
+    onTouch( value ) {
         ui.showPopup( `Value is ${ value }` )
     }
 }

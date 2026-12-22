@@ -113,19 +113,17 @@ If you want to know when the download process has finished (or failed) you can d
 
 /**
 @sample Example
-function OnStart()
-{
-    var srcFileUrl = "http://sgarman.net/downloadable.txt";
-    var targetDir = "/sdcard";
-
-    <b>dload = app.CreateDownloader();
-    dload.SetOnComplete( dload_OnComplete );
-    dload.Download( srcFileUrl, targetDir );</b>
+function OnStart() {
+    var srcFileUrl = "http://www.androidscript.org/droidscriptwp/wp-content/uploads/2015/10/droidscript_logo_64x64.png"
+    var targetDir = "/sdcard"
+    
+    <b>dload = app.CreateDownloader()
+    dload.SetOnComplete( dload_OnComplete )
+    dload.Download( srcFileUrl, targetDir )</b>
 }
 
-function dload_OnComplete()
-{
-    app.ShowPopup("Download complete");
+function dload_OnComplete() {
+    app.ShowPopup("Download complete")
 }
  */
 
@@ -136,9 +134,9 @@ function dload_OnComplete()
 from native import app
 
 def OnStart():
-    srcFileUrl = "http://sgarman.net/downloadable.txt"
+    srcFileUrl = "http://www.androidscript.org/droidscriptwp/wp-content/uploads/2015/10/droidscript_logo_64x64.png"
     targetDir = "/sdcard"
-
+    
     <b>dload = app.CreateDownloader()
     dload.SetOnComplete( dload_OnComplete )
     dload.Download( srcFileUrl, targetDir )</b>

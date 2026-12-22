@@ -20,12 +20,11 @@
 
 /**
 @sample Example
-function OnStart()
-{
-	<b>if(app.FolderExists("myFolder"))
-	    app.ShowPopup("myFolder exists!");
+function OnStart() {
+    <b>if(app.FolderExists("myFolder"))
+        app.ShowPopup("myFolder exists!")
     else
-	    app.ShowPopup("myFolder does not exist!");</b>
+        app.ShowPopup("myFolder does not exist!")</b>
 }
  */
 

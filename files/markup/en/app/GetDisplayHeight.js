@@ -19,10 +19,9 @@
 
 /**
 @sample Show display height
-function OnStart()
-{
-    <b>var height = app.GetDisplayHeight();</b>
-    app.Alert( height );
+function OnStart() {
+    <b>var height = app.GetDisplayHeight()</b>
+    app.Alert( height )
 }
  */
 

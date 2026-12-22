@@ -7,7 +7,7 @@
  * $$ swt = ui.addSwitch(parent, text, options, width, height) $$
  * @param {uio-Layout} parent The parent layout where to add the Switch Component.
  * @param {String} text The label text.
- * @param {String} [options] A comma separated options.\nTheme Color: “Primary”, “Secondary”, “Default”\nIcon Position: “Left”, “Top”, “Right”, “Bottom”\nSizes: “Small”, “Medium”
+ * @param {String} [options] Comma separated options.\nTheme Color: “Primary”, “Secondary”, “Default”\nIcon Position: “Left”, “Top”, “Right”, “Bottom”\nSizes: “Small”, “Medium”
  * @param {Number} [width] Fraction of the parent width “[0-1]”.
  * @param {Number} [height] Fraction of the parent height “[0-1]”.
  * @returns uio-Switch
@@ -174,7 +174,7 @@
 
 
     /** ### setOnTouch
-     * Adds an event handler when the switch is touch.
+     * Adds an event handler when the switch is touched.
      * $$ swt.setOnTouch( callback ) $$
      * @param {Function} callback The callback function to be called. ---> @arg {Boolean} check The checked state of the switch control. @arg {Object} pos The position of the event.
      */
@@ -188,24 +188,21 @@
 
 /**
 @sample Basic
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Adds a switch to the main layout
         this.swt = ui.addSwitch(this.main, "Check me", "Secondary", 0.5)
-
-        // Add a callback handler when the switch control is touch
+        
+        // Add a callback handler when the switch control is touched
         this.swt.setOnTouch( this.onTouch )
     }
-
-    onTouch( value )
-    {
+    
+    onTouch( value ) {
         ui.showPopup("Value is : "  + value)
-
+        
         // Setting the switch label text
         this.swt.text = `Check me (Value is ${value})`
     }
@@ -215,29 +212,26 @@ class Main extends App
 
 /**
 @sample Right switch with custom styles
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Adds a switch control to the main layout
         // `Right` option will display the switch on the right
         this.swt = ui.addSwitch(this.main, "Check me", "Right,Secondary", 0.5)
-
+        
         // Add some custom styling to thw switch control
         this.swt.border = 1
         this.swt.padding = ["1.2rem"]
         this.swt.cornerRadius = 4
         this.swt.backColor = "yellow"
-
-        // Add a callback handler when the switch control is touch
+        
+        // Add a callback handler when the switch control is touched
         this.swt.setOnTouch( this.onTouch )
     }
-
-    onTouch( value )
-    {
+    
+    onTouch( value ) {
         ui.showPopup("Value is : "  + value)
     }
 }
@@ -252,16 +246,16 @@ def OnStart():
     global swt
     # Creates a layout with objects verticaly centered
     main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+    
     # Adds a switch to the main layout
     swt = ui.addSwitch(main, "Check me", "Secondary", 0.5)
-
-    # Add a callback handler when the switch control is touch
+    
+    # Add a callback handler when the switch control is touched
     swt.setOnTouch(onTouch)
 
 def onTouch(value, event):
     ui.showPopup("Value is : "  + str(value))
-
+    
     # Setting the switch label text
     swt.text = f"Check me (Value is {value})"
  */
@@ -274,18 +268,18 @@ from hybrid import ui
 def OnStart():
     # Creates a layout with objects verticaly centered
     main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+    
     # Adds a switch control to the main layout
     # `Right` option will display the switch on the right
     swt = ui.addSwitch(main, "Check me", "Right,Secondary", 0.5)
-
+    
     # Add some custom styling to thw switch control
     swt.border = 1
     swt.padding = ["1.2rem"]
     swt.cornerRadius = 4
     swt.backColor = "green"
-
-    # Add a callback handler when the switch control is touch
+    
+    # Add a callback handler when the switch control is touched
     swt.setOnTouch(onTouch)
 
 def onTouch(value, event):

@@ -20,25 +20,23 @@
 
 /**
 @sample Retreive all Metadata
-function OnStart()
-{
-    app.ChooseFile( "Choose an audio file", "audio/mpeg", OnChoose );
+function OnStart() {
+    app.ChooseFile( "Choose an audio file", "audio/mpeg", OnChoose )
 }
 
-function OnChoose( path )
-{
+function OnChoose( path ) {
     <b>var keys = (
         "album,artist,genre,title,composer," +
         "author,duration"
-        ).split(",");
-
+        ).split(",")
+    
     var data = app.GetMetadata( path, keys )
-    data = data.slice(1).split(",");</b>
-
-    var lst = [];
-    for(var i in keys) lst.push(keys[i] + ": " + data[i]);
-
-    app.Alert( lst.join( "\n" ), path );
+    data = data.slice(1).split(",")</b>
+    
+    var lst = []
+    for(var i in keys) lst.push(keys[i] + ": " + data[i])
+    
+    app.Alert( lst.join( "\n" ), path )
 }
  */
 

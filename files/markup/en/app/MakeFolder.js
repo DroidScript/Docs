@@ -19,14 +19,13 @@
 
 /**
 @sample Create folder
-function OnStart()
-{
-    <b>app.MakeFolder("myFolder");</b>
-
-	if(app.FolderExists("myFolder"))
-	    app.ShowPopup("myFolder exists!");
+function OnStart() {
+    <b>app.MakeFolder("myFolder")</b>
+    
+    if(app.FolderExists("myFolder"))
+        app.ShowPopup("myFolder exists!")
     else
-	    app.ShowPopup("myFolder does not exist!");
+        app.ShowPopup("myFolder does not exist!")
 }
  */
 

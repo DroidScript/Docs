@@ -24,18 +24,16 @@
 
 /**
 @sample Get Funfact
-var address = "http://www.randomfunfacts.com";
+var address = "http://www.randomfunfacts.com"
 
-<b>app.HttpRequest( "GET", address, null, null, handleReply );</b>
+<b>app.HttpRequest( "GET", address, null, null, handleReply )</b>
 
-function handleReply( error, reply, status )
-{
-	if( error ) app.Alert( reply, status );
-	else
-	{
-		var funfact = reply.slice( reply.indexOf("<i>") + 3, reply.indexOf("</i>") );
-		alert( funfact );
-	}
+function handleReply( error, reply, status ) {
+    if( error ) app.Alert( reply, status )
+    else {
+        var funfact = reply.slice( reply.indexOf("<i>") + 3, reply.indexOf("</i>") )
+        alert( funfact )
+    }
 }
  */
 

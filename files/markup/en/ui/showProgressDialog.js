@@ -5,7 +5,7 @@
  * @jdocs It provides visual feedback to users during time-consuming operations, enhancing the overall user experience by conveying that the application is actively working on a task. Show a progress dialog in your app using the “showProgressDialog” method like this:
  * $$ prd = ui.showProgressDialog(text, options) $$
  * @param {String} [text] The text message of the progress dialog.
- * @param {String} [options] A comma separated options.\n“AutoCancel” to close the dialog when backdrop is click.
+ * @param {String} [options] Comma separated options.\n“AutoCancel” to close the dialog when the backdrop is touched.
  * @returns uio-ProgressDialog
  */
 
@@ -48,23 +48,20 @@
 
 /**
 @sample Progress Dialog
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Add a button to the main layout
         this.btn = ui.addButton(this.main, "Show Progress Dialog", "Outlined")
-
-        // Add a callback handler when the button is click
+        
+        // Add a callback handler when the button is touched
         this.btn.setOnTouch( this.onTouch )
     }
-
-    onTouch()
-    {
-        // Show a progress dialog with `AutoCancel` the dismisses on backdrop click
+    
+    onTouch() {
+        // Show a progress dialog with `AutoCancel`, which closes when the backdrop is touched
         ui.showProgressDialog("Loading...", "AutoCancel")
     }
 }
@@ -73,29 +70,26 @@ class Main extends App
 
 /**
 @sample  Nocancel progress dialog
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Add a button to the main layout
         this.btn = ui.addButton(this.main, "Show Progress Dialog", "Outlined")
-
-        // Add a callback handler when the button is click
+        
+        // Add a callback handler when the button is touched
         this.btn.setOnTouch( this.onTouch )
     }
-
-    onTouch()
-    {
-        // Show a progress dialog with `AutoCancel` the dismisses on backdrop click
+    
+    onTouch() {
+        // Show a progress dialog with `AutoCancel`, which closes when the backdrop is touched
         this.pdlg = ui.showProgressDialog("Loading...", "NoCancel")
-
+        
         // hide the progress dialog after 2 seconds
         setTimeout( () => {
             this.pdlg.hide()
-            ui.showPopup( "Progress dialog is close!" )
+            ui.showPopup( "Progress dialog is closed!" )
         }, 2000)
     }
 }
@@ -134,7 +128,7 @@ def onTouch(event):
 def hideProgressDialog():
     global pdlg
     pdlg.hide()
-    ui.showPopup("Progress dialog is close!")
+    ui.showPopup("Progress dialog is closed!")
  */
 
 

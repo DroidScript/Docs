@@ -155,20 +155,18 @@ Use the SetOnTouch method of the CheckBox object to define a function you want t
 
 /**
 @sample Example
-function OnStart()
-{
-    lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
-
-    <b>chk = app.CreateCheckBox( "Enable Stuff" );
-    chk.SetOnTouch( ShowState );
-    lay.AddChild( chk );</b>
-
-    app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
+    
+    <b>chk = app.CreateCheckBox( "Enable Stuff" )
+    chk.SetOnTouch( ShowState )
+    lay.AddChild( chk )</b>
+    
+    app.AddLayout( lay )
 }
 
-function ShowState( isChecked )
-{
-    app.ShowPopup( "Checked = " + isChecked, "Short" );
+function ShowState( isChecked ) {
+    app.ShowPopup( "Checked = " + isChecked, "Short" )
 }
  */
 

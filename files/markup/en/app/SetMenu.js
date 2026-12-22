@@ -20,22 +20,20 @@
 
 /**
 @sample Example
-function OnStart()
-{
-	<b>app.SetMenu( "Start,Stop,Pause" );</b>
-
-    lay = app.CreateLayout( "linear", "" );
-
-    btn = app.CreateButton( "[fa-gear]", -1, -1, "fontawesome" );
-    btn.SetOnTouch( app.ShowMenu );
-    lay.AddChild( btn );
-
-    app.AddLayout( lay );
+function OnStart() {
+    <b>app.SetMenu( "Start,Stop,Pause" )</b>
+    
+    lay = app.CreateLayout( "linear", "" )
+    
+    btn = app.CreateButton( "[fa-gear]", -1, -1, "fontawesome" )
+    btn.SetOnTouch( app.ShowMenu )
+    lay.AddChild( btn )
+    
+    app.AddLayout( lay )
 }
 
-function OnMenu( item )
-{
-	app.ShowPopup( item, "Short" );
+function OnMenu( item ) {
+    app.ShowPopup( item, "Short" )
 }
  */
 
@@ -43,16 +41,14 @@ function OnMenu( item )
 
 /**
 @sample Menu Icons
-function OnStart()
-{
-    <b>menus = "Files:folder,Music:list,Images:picture";
-	app.SetMenu( menus );</b>
-    app.ShowMenu();
+function OnStart() {
+    <b>menus = "Files:folder,Music:list,Images:picture"
+    app.SetMenu( menus )</b>
+    app.ShowMenu()
 }
 
-function OnMenu( item )
-{
-    app.ShowPopup( item, "Short" );
+function OnMenu( item ) {
+    app.ShowPopup( item, "Short" )
 }
  */
 

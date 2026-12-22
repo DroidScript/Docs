@@ -31,8 +31,8 @@ if you have a different amount of sprites than the rectangle of _spritesx * spri
 
 Example from the downloadable demo [Grannies and Zombies](https://ds.justplayer.de/uploads/grannies-and-zombies):
 <js>
-granny = gfx.CreateSprite( "Img/Granny\_1600x1000x8x5", "granny" );
-zombie = gfx.CreateSprite( "Img/Zombie\_strip35\_1400x1000x7x5", "zombie" );
+granny = gfx.CreateSprite( "Img/Granny\_1600x1000x8x5", "granny" )
+zombie = gfx.CreateSprite( "Img/Zombie\_strip35\_1400x1000x7x5", "zombie" )
 </js>
 
 The second way is to create a SpriteSheet using the @CreateSpriteSheet method which might come handy if a single sprite has multiple animations or if a sprite is reused but using a different sprite sheet.

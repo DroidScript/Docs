@@ -18,9 +18,8 @@
 
 /**
 @sample Top
-function OnStart()
-{
-	<b>app.ShowPopup( "Hello World!" );</b>
+function OnStart() {
+    <b>app.ShowPopup( "Hello World!" )</b>
 }
  */
 
@@ -28,9 +27,8 @@ function OnStart()
 
 /**
 @sample Bottom
-function OnStart()
-{
-	<b>app.ShowPopup( "Hello World!", "Bottom,Short" );</b>
+function OnStart() {
+    <b>app.ShowPopup( "Hello World!", "Bottom,Short" )</b>
 }
  */
 

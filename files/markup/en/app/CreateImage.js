@@ -40,14 +40,14 @@ Images are also useful for drawing basic shapes and other images on it and there
 
 This way you can also specify a fixed pixel size to the image you can use the “fix” **option** and pass values for the **pxw** and **pxh** parameters.
 <js>
-img = app.CreateImage( null, 0.8, 0.5, "fix", 20, 20 );
-img.DrawLine( 0, 0, 1, 1 );
+img = app.CreateImage( null, 0.8, 0.5, "fix", 20, 20 )
+img.DrawLine( 0, 0, 1, 1 )
 </js>
 
 If you dislike the anti-alias effect you can apply the “alias” **option** on a higher resolution image and draw a low-resolution image on it:
 <js>
-img2 = app.CreateImage( null, .8, .5, "alias" );
-img2.DrawImage( img, 0, 0, 1, 1, 0 );
+img2 = app.CreateImage( null, .8, .5, "alias" )
+img2.DrawImage( img, 0, 0, 1, 1, 0 )
 </js>
 
 There are a whole bunch of drawing methods defined here. Some of the were already used above. You can draw lines, rectangles, circles and other images, just to name a few. You can even draw a transformed image using an [transformation matrix](https://docs.rainmeter.net/tips/transformation-matrix-guide). Check out the **Draw\*** methods in the method list below to get more details about all drawing functions.
@@ -497,21 +497,19 @@ For animations you can then use the **Animate** function of the app object which
 
 /**
 @sample Original Size
-function OnStart()
-{
-	lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
-
-	<b>img = app.CreateImage( "/Sys/Img/Droid1.png" );
-	img.SetOnTouch( img_OnTouch );
-	lay.AddChild( img );</b>
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
+    
+    <b>img = app.CreateImage( "/Sys/Img/Droid1.png" )
+    img.SetOnTouch( img_OnTouch )
+    lay.AddChild( img )</b>
+    
+    app.AddLayout( lay )
 }
 
-function img_OnTouch( ev )
-{
-	if( ev.action=="Down" )
-		app.ShowPopup( "Ouch!" );
+function img_OnTouch( ev ) {
+    if( ev.action=="Down" )
+        app.ShowPopup( "Ouch!" )
 }
  */
 
@@ -519,21 +517,19 @@ function img_OnTouch( ev )
 
 /**
 @sample Stretched
-function OnStart()
-{
-	lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
-
-	<b>img = app.CreateImage( "/Sys/Img/Droid1.png", 0.5, 0.7 );
-	img.SetOnTouch( img_OnTouch );
-	lay.AddChild( img );</b>
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
+    
+    <b>img = app.CreateImage( "/Sys/Img/Droid1.png", 0.5, 0.7 )
+    img.SetOnTouch( img_OnTouch )
+    lay.AddChild( img )</b>
+    
+    app.AddLayout( lay )
 }
 
-function img_OnTouch( ev )
-{
-	if( ev.action=="Down" )
-		app.ShowPopup( "Aaaargh!" );
+function img_OnTouch( ev ) {
+    if( ev.action=="Down" )
+        app.ShowPopup( "Aaaargh!" )
 }
  */
 
@@ -541,21 +537,19 @@ function img_OnTouch( ev )
 
 /**
 @sample Maintain Aspect
-function OnStart()
-{
-	lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
-
-	<b>img = app.CreateImage( "/Sys/Img/Droid1.png", 0.5, -1 );
-	img.SetOnTouch( img_OnTouch );
-	lay.AddChild( img );</b>
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
+    
+    <b>img = app.CreateImage( "/Sys/Img/Droid1.png", 0.5, -1 )
+    img.SetOnTouch( img_OnTouch )
+    lay.AddChild( img )</b>
+    
+    app.AddLayout( lay )
 }
 
-function img_OnTouch( ev )
-{
-	if( ev.action=="Down" )
-		app.ShowPopup( ev.x[0] + ", " + ev.y[0], "Short" );
+function img_OnTouch( ev ) {
+    if( ev.action=="Down" )
+        app.ShowPopup( ev.x[0] + ", " + ev.y[0], "Short" )
 }
  */
 
@@ -563,19 +557,18 @@ function img_OnTouch( ev )
 
 /**
 @sample Draw Shapes
-function OnStart()
-{
-	lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
-
-	<b>img = app.CreateImage( null, 0.8, 0.8 );
-	lay.AddChild( img );
-
-	img.SetColor( "#8888ff" );
-	img.SetPaintColor( "#ff0000" );
-	img.DrawCircle( 0.5, 0.5, 0.1 );
-	img.DrawRectangle( 0.7, 0.7, 0.1, 0.75 );</b>
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
+    
+    <b>img = app.CreateImage( null, 0.8, 0.8 )
+    lay.AddChild( img )
+    
+    img.SetColor( "#8888ff" )
+    img.SetPaintColor( "#ff0000" )
+    img.DrawCircle( 0.5, 0.5, 0.1 )
+    img.DrawRectangle( 0.7, 0.7, 0.1, 0.75 )</b>
+    
+    app.AddLayout( lay )
 }
  */
 
@@ -583,67 +576,65 @@ function OnStart()
 
 /**
 @sample Advanced Clock Animating
-cfg.No_Dom, cfg.Portrait;
+cfg.No_Dom, cfg.Portrait
 
-var wh;
+var wh
 
-function OnStart()
-{
-	lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-	// clock pointer
-	ptr = app.CreateImage( null, 0.1, 0.1, "fix,alias", 30, 30 );
-	ptr.SetTextSize( 4.3 );
-
-	// image aspect ratio for drawing square images
-	wh = ptr.GetAbsWidth() / ptr.GetAbsHeight();
-
-	// main canvas
-	img = app.CreateImage( null, 1, 1, "alias" );
-	img.SetPaintStyle( "line" );
-	img.SetAutoUpdate( false );
-	img.SetLineWidth( 15 );
-	lay.AddChild( img );
-
-	app.AddLayout( lay );
-
-	app.SetDebug( "console" );
-	app.Animate( OnAnimate, 40 );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    // clock pointer
+    ptr = app.CreateImage( null, 0.1, 0.1, "fix,alias", 30, 30 )
+    ptr.SetTextSize( 4.3 )
+    
+    // image aspect ratio for drawing square images
+    wh = ptr.GetAbsWidth() / ptr.GetAbsHeight()
+    
+    // main canvas
+    img = app.CreateImage( null, 1, 1, "alias" )
+    img.SetPaintStyle( "line" )
+    img.SetAutoUpdate( false )
+    img.SetLineWidth( 15 )
+    lay.AddChild( img )
+    
+    app.AddLayout( lay )
+    
+    app.SetDebug( "console" )
+    app.Animate( OnAnimate, 40 )
 }
 
-function OnAnimate( time, dtime )
-{
-	time = Date.now();
-
-	// calculate pointer position from current time
-	var secs = time / 1000;
-	var angle = Math.PI * secs / 2 + Math.abs( Math.sin( Math.PI * secs ));
-	var px = 0.5 + 0.5 * Math.cos( angle );
-	var py = 0.5 + 0.5 * Math.sin( angle );
-
-	// get current datetime
-	var hrs = Math.floor( secs / 3600 ) % 60;
-	var min = Math.floor( secs / 60 ) % 60;
-	var sec = Math.floor( secs ) % 60;
-	var time = min + ":" + sec;
-
-	// measure text dimensions for centering
-	var tsize = ptr.MeasureText( time );
-	var tx = (1 - tsize.width ) / 2;
-	var ty = (1 + tsize.height) / 2;
-
-	// draw pointer and datetime text
-	ptr.Clear();
-	ptr.SetPaintColor( "red" );
-	ptr.DrawLine( .5, .5, px, py );
-	ptr.SetPaintColor( "white" );
-	ptr.DrawText( time, tx, ty );
-
-	// render
-	img.Clear();
-	img.DrawCircle( .5, .5, .48 );
-	img.DrawImage( ptr, 0, (1 - wh) / 2, 1, wh );
-	img.Update();
+function OnAnimate( time, dtime ) {
+    time = Date.now()
+    
+    // calculate pointer position from current time
+    var secs = time / 1000
+    var angle = Math.PI * secs / 2 + Math.abs( Math.sin( Math.PI * secs ))
+    var px = 0.5 + 0.5 * Math.cos( angle )
+    var py = 0.5 + 0.5 * Math.sin( angle )
+    
+    // get current datetime
+    var hrs = Math.floor( secs / 3600 ) % 60
+    var min = Math.floor( secs / 60 ) % 60
+    var sec = Math.floor( secs ) % 60
+    var time = min + ":" + sec
+    
+    // measure text dimensions for centering
+    var tsize = ptr.MeasureText( time )
+    var tx = (1 - tsize.width ) / 2
+    var ty = (1 + tsize.height) / 2
+    
+    // draw pointer and datetime text
+    ptr.Clear()
+    ptr.SetPaintColor( "red" )
+    ptr.DrawLine( .5, .5, px, py )
+    ptr.SetPaintColor( "white" )
+    ptr.DrawText( time, tx, ty )
+    
+    // render
+    img.Clear()
+    img.DrawCircle( .5, .5, .48 )
+    img.DrawImage( ptr, 0, (1 - wh) / 2, 1, wh )
+    img.Update()
 }
  */
 
@@ -651,21 +642,19 @@ function OnAnimate( time, dtime )
 
 /**
 @sample Button
-function OnStart()
-{
-	lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-	btn = app.CreateImage( "/Sys/Img/Hello.png", 0.2, -1, "button" );
-	btn.SetOnTouchUp( btn_OnTouch );
-	lay.AddChild( btn );
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    btn = app.CreateImage( "/Sys/Img/Hello.png", 0.2, -1, "button" )
+    btn.SetOnTouchUp( btn_OnTouch )
+    lay.AddChild( btn )
+    
+    app.AddLayout( lay )
 }
 
-function btn_OnTouch()
-{
-	app.ShowPopup( "Hello World!" );
-	app.Vibrate( "0,100,30,100,50,300" );
+function btn_OnTouch() {
+    app.ShowPopup( "Hello World!" )
+    app.Vibrate( "0,100,30,100,50,300" )
 }
  */
 

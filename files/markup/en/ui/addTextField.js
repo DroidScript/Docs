@@ -7,7 +7,7 @@
  * $$ tfd = ui.addTextField(parent, text, options, width, height) $$
  * @param {uio-Layout} parent The layout where to add the TextField Component.
  * @param {String} text The initial value of the TextField
- * @param {String} [options] A comma separated options.\nTheme Color: “Primary”, “Secondary”\nSizes: “Small”, “Medium”\nType: “Text”, “Password”, “Email”, “Search”, “Number”, “Date”, “Time”, “DateTime”\nVariant: “Standard”, “Filled”, “Outlined”\nTextArea: “Multiline”\nUtils: “Autofocus”
+ * @param {String} [options] Comma separated options.\nTheme Color: “Primary”, “Secondary”\nSizes: “Small”, “Medium”\nType: “Text”, “Password”, “Email”, “Search”, “Number”, “Date”, “Time”, “DateTime”\nVariant: “Standard”, “Filled”, “Outlined”\nTextArea: “Multiline”\nUtils: “Autofocus”
  * @param {Number} [width] Fraction of the parent width “[0-1]”.
  * @param {Number} [height] Fraction of the parent height “[0-1]”.
  * @returns uio-TextField
@@ -26,7 +26,7 @@
      * @prop {String} labelColor Sets return the label color in hexadecimal format “#rrggbb”
      * @prop {String} placeholder Sets or returns the placeholder text.
      * @prop {Boolean} required Sets or returns a boolean value whether the text field in required or not.
-     * @prop {Boolean} autoFocus Sets or returns a boolean value whethe the input is focus when rendered into the DOM.
+     * @prop {Boolean} autoFocus Sets or returns a boolean value whether the input is focused when rendered into the DOM.
      * @prop {String} hint Sets or returns the hint text. It's the same as the “placeholder” property.
      * @prop {Number} minRows Sets or returns the minimum rows for a “multiline” textfield.
      * @prop {Number} maxRows Sets or returns the maximum rows for a “multiline” textfield.
@@ -34,7 +34,7 @@
      * @prop {String} sizeVariant Sets or returns the size variant of the textfield. Values can be “Small” or “Medium”
      * @prop {String} color Sets or returns the theme color of the textfield component.
      * @prop {String} inputType Sets or returns the input type. See “type” params for available values.
-     * @prop {String} outlineColor Sets or returns the outline color in hexadecimal form “#rrggbb” when the textfield is focus. 
+     * @prop {String} outlineColor Sets or returns the outline color in hexadecimal form “#rrggbb” when the textfield is focused. 
      * @prop {String} endAdornment Returns the end adornment text or icon.
      * @prop {String} startAdornment Returns the start adornment text or icon.
      * @prop {String} helperText Sets or returns the helper text or the hint below the input.
@@ -207,7 +207,7 @@
 
 
     /** ### setOnFocus
-     * Adds a callback function when the textfield is focus or blur.
+     * Adds a callback function when the textfield gains or loses focus.
      * @param {Function} callback The function to be called. ---> @arg {Boolean} focus The focus state of the input component.
      */
 
@@ -225,12 +225,12 @@
      * Set a start adornment control into the TextField Component.
      * $$ tfd.setStartAdornment( text, type ) $$
      * @param {String} text Text or material icon font.
-     * @param {String} [type] A comma separated options for start adornment control. Options can be \n “Icon” : If the adornment is an icon. \n “Touchable” : If the adornment is touchable.
+     * @param {String} [type] Comma separated options for start adornment control. Options can be \n “Icon” : If the adornment is an icon. \n “Touchable” : If the adornment is touchable.
      */
 
 
     /** ### setStartAdornmentOnTouch
-     * Add a callback handler when the start adornment control is touch.
+     * Add a callback handler when the start adornment control is touched.
      * $$ tfd.setStartAdornmentOnTouch(callback) $$
      * @param {Function} callback The callback function.
      */
@@ -247,12 +247,12 @@
      * Add an end adornment control into the TextField Component.
      * $$ tfd.setEndAdornment( text, type ) $$
      * @param {String} text Text or material icon font.
-     * @param {String} [type] A comma separated options for end adornment control. Options can be \n “Icon” : If the adornment is an icon. \n “Touchable” : If the adornment is touchable.
+     * @param {String} [type] Comma separated options for end adornment control. Options can be \n “Icon” : If the adornment is an icon. \n “Touchable” : If the adornment is touchable.
      */
 
 
     /** ### setEndAdornmentOnTouch
-     * Add a callback handler when the end adornment control is touch.
+     * Add a callback handler when the end adornment control is touched.
      * $$ tfd.setEndAdornmentOnTouch(callback) $$
      * @param {Function} callback The callback function.
      */
@@ -266,7 +266,7 @@
 
 
     /** ### setSelection
-     * Selects part of the text in a given range. Makes sure the textfield is focus.
+     * Selects part of the text in a given range. Makes sure the textfield is focused.
      * $$ tfd.setSelection(start, stop, focus) $$
      * @param {Number} start Starting char index
      * @param {Number} stop Last char index
@@ -289,37 +289,34 @@
 
 /**
 @sample Textfield variants
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
         this.main.setChildMargins(0, 1, 0, 1, "rem")
-
+        
         // Add a default textfield control to the main layout
         this.tfd1 = ui.addTextField( this.main )
         this.tfd1.label = "Enter text"
-
+        
         // Handle textfield value changes
         this.tfd1.setOnChange( this.onChange )
-
+        
         // Add a filled textfield control
         this.tfd2 = ui.addTextField(this.main, "", "Filled,Primary,Number")
         this.tfd2.label =  "Enter number"
         this.tfd2.setOnChange( this.onChange )
-
+        
         // Add an outlined textfield control
         this.tfd3 = ui.addTextField(this.main, "", "Outlined,Secondary,Email")
         this.tfd3.label = "Enter email"
         this.tfd3.setOnChange( this.onChange )
-
+        
         this.popup = ui.showPopup( "" )
         this.popup.hide()
     }
-
-    onChange( value )
-    {
+    
+    onChange( value ) {
         this.popup.text = value
         this.popup.show()
     }
@@ -329,48 +326,43 @@ class Main extends App
 
 /**
 @sample Callbacks
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
         this.main.setChildMargins(0.01, 0.01, 0.01, 0.05)
-
+        
         // Add a default textfield control to the main layout
         this.tfd = ui.addTextField(this.main, "", "Outlined,Secondary")
         this.tfd.label = "Enter text"
-
+        
         // Add a callback handler when the value changes
         this.tfd.setOnChange( this.onChange )
-
+        
         // Add a callback handler on submit event
         this.tfd.setOnEnter( this.onEnter )
-
+        
         // Add a button control to the main layout that will get the value
-        // of the textfield when clicked
+        // of the textfield when touched
         this.btn = ui.addButton(this.main, "Get value", "Outlined,Secondary")
         this.btn.setOnTouch( this.btn_onTouch )
-
+        
         // Initialize a popup to display values
         this.popup = ui.showPopup( "" )
         this.popup.hide()
     }
-
-    onChange( value )
-    {
+    
+    onChange( value ) {
         this.popup.text = "Change : " + value
         this.popup.show()
     }
-
-    onEnter( value )
-    {
+    
+    onEnter( value ) {
         this.popup.text = "Enter : " + value
         this.popup.show()
     }
-
-    btn_onTouch()
-    {
+    
+    btn_onTouch() {
         this.popup.text = "Value : " + this.tfd.text
         this.popup.show()
     }
@@ -380,17 +372,15 @@ class Main extends App
 
 /**
 @sample Multiline textfield
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
         
         // Add a text control to the main layout
         this.txt = ui.addText(this.main, "This is a multiline type of TextField input", "Left", 0.8)
         this.txt.setMargins(0, 0, 0, 0.05)
-
+        
         // Add a Multiline textfield control to the main layout
         this.tfd = ui.addTextField(this.main, "", "Outlined,Secondary,Multiline", 0.8)
         this.tfd.label = "Enter description"
@@ -402,56 +392,50 @@ class Main extends App
 
 /**
 @sample Advance textfield
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,ScrollY,FillXY")
         this.main.setChildMargins(0.01, 0.01, 0.01, 0.01)
-
+        
         // Start and end adornment
-        ui.addText(this.main,  "Click the eye icon to show password.", "Left", 0.7)
+        ui.addText(this.main,  "Touch the eye icon to show the password.", "Left", 0.7)
         this.tfd = ui.addTextField(this.main, "", "Outlined,Secondary,Password", 0.7)
         this.tfd.label = "Enter password"
         this.tfd.setStartAdornment("lock", "Icon")
         this.tfd.setEndAdornment("visibility_off", "Icon,Touchable")
         this.tfd.setEndAdornmentOnTouch( this.togglePasswordVisibility )
-
+        
         // Start Adornment text
         ui.addText(this.main,  "Start text adornment", "Left,Overline", 0.7)
         this.tfd1 = ui.addTextField(this.main, "", "Outlined,Secondary,Number", 0.7)
         this.tfd1.label = "Enter mass" 
         this.tfd1.setStartAdornment("KG", "Text")
-
+        
         // Start Adornment icon
         ui.addText(this.main,  "Start icon adornment", "Left,Overline", 0.7)
         this.tfd2 = ui.addTextField(this.main, "", "Outlined,Secondary", 0.7)
         this.tfd2.label = "Enter username"
         this.tfd2.setStartAdornment("person", "Icon")
-
+        
         // End Adornment text
         ui.addText(this.main,  "End text adornment", "Left,Overline", 0.7)
         this.tfd3 = ui.addTextField(this.main, "", "Outlined,Secondary,Number", 0.7)
         this.tfd3.label = "Enter amount"
         this.tfd3.setEndAdornment("$", "Text")
-
+        
         // End Adornment icon
         ui.addText(this.main,  "End icon adornment", "Left,Overline", 0.7)
         this.tfd4 = ui.addTextField(this.main, "", "Outlined,Secondary,Password", 0.7)
         this.tfd4.label = "Enter password"
         this.tfd4.setEndAdornment("lock", "Icon")
     }
-
-    togglePasswordVisibility()
-    {
-        if(this.tfd.endAdornment == "visibility_off")
-        {
+    
+    togglePasswordVisibility() {
+        if(this.tfd.endAdornment == "visibility_off") {
             this.tfd.setEndAdornment("visibility_on", "icon,touchable")
             this.tfd.inputType = 'text'
-        }
-        else
-        {
+        } else {
             this.tfd.setEndAdornment("visibility_off", "icon,touchable")
             this.tfd.inputType = 'password'
         }
@@ -505,19 +489,19 @@ def OnStart():
     # Creates a layout with objects vertically centered.
     main = ui.addLayout("main", "Linear", "VCenter,FillXY")
     main.setChildMargins(0.01, 0.01, 0.01, 0.05)
-
+    
     # Add a default textfield control to the main layout
     tfd = ui.addTextField(main, "", "Outlined,Secondary")
     tfd.label = "Enter text"
-
+    
     # Add a callback handler when the value changes
     tfd.setOnChange(onChange)
-
+    
     # Add a callback handler on submit event
     tfd.setOnEnter(onEnter)
-
+    
     # Add a button control to the main layout that will get the value
-    # of the textfield when clicked
+    # of the textfield when touched
     btn = ui.addButton(main, "Get value", "Outlined,Secondary")
     btn.setOnTouch(btn_onTouch)
 
@@ -557,37 +541,37 @@ from hybrid import ui
 
 def OnStart():
     global tfd
-
+    
     #Creates a layout with objects verticaly centered.
     main = ui.addLayout("main", "Linear", "VCenter,ScrollY,FillXY")
     main.setChildMargins(0.01, 0.01, 0.01, 0.01)
-
+    
     #Start and end adornment
-    ui.addText(main,  "Click the eye icon to show password.", "Left", 0.7)
+    ui.addText(main,  "Touch the eye icon to show the password.", "Left", 0.7)
     tfd = ui.addTextField(main, "", "Outlined,Secondary,Password", 0.7)
     tfd.label = "Enter password"
     tfd.setStartAdornment("lock", "Icon")
     tfd.setEndAdornment("visibility_off", "Icon,Touchable")
     tfd.setEndAdornmentOnTouch( togglePasswordVisibility )
-
+    
     #Start Adornment text
     ui.addText(main,  "Start text adornment", "Left,Overline", 0.7)
     tfd1 = ui.addTextField(main, "", "Outlined,Secondary,Number", 0.7)
     tfd1.label = "Enter mass" 
     tfd1.setStartAdornment("KG", "Text")
-
+    
     #Start Adornment icon
     ui.addText(main,  "Start icon adornment", "Left,Overline", 0.7)
     tfd2 = ui.addTextField(main, "", "Outlined,Secondary", 0.7)
     tfd2.label = "Enter username"
     tfd2.setStartAdornment("person", "Icon")
-
+    
     #End Adornment text
     ui.addText(main,  "End text adornment", "Left,Overline", 0.7)
     tfd3 = ui.addTextField(main, "", "Outlined,Secondary,Number", 0.7)
     tfd3.label = "Enter amount"
     tfd3.setEndAdornment("$", "Text")
-
+    
     #End Adornment icon
     ui.addText(main,  "End icon adornment", "Left,Overline", 0.7)
     tfd4 = ui.addTextField(main, "", "Outlined,Secondary,Password", 0.7)

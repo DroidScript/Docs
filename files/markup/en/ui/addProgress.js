@@ -6,7 +6,7 @@
  * $$ prg = ui.addProgress(parent, value, options, width, height) $$
  * @param {uio-Layout} parent The parent layout where to add the prgress component.
  * @param {Number} [value] the initial value of the progress component.
- * @param {String} [options] A comma separated options.\nTheme Color: “Primary”, “Secondary”\nType: “Circular”, “Linear”\nVariant: “Determinate”, “Indeterminate”
+ * @param {String} [options] Comma separated options.\nTheme Color: “Primary”, “Secondary”\nType: “Circular”, “Linear”\nVariant: “Determinate”, “Indeterminate”
  * @param {Number} [width] Fraction of the parent width “[0-1]”.
  * @param {Number} [height] Fraction fo the parent height “[0-1]”.
  * @returns uio-Progress
@@ -181,23 +181,21 @@
 
 /**
 @sample Progress control implementation
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
         this.main.childSpacing = "Even"
-
+        
         // Indeterminate Linear
         this.prog1 = ui.addProgress(this.main, 40, "linear", 0.7)
-
+        
         // Determinate Linear
         this.prog2 = ui.addProgress(this.main, null, "Linear,Secondary,indeterminate", 0.7)
-
+        
         // Determinate Circular
         this.prog3 = ui.addProgress(this.main, 50, "Circular")
-
+        
         // Indeterminate Circular, enlarge and secondary
         this.prog4 = ui.addProgress(this.main, null, "Circular,Secondary,indeterminate")
         this.prog4.circleSize = 100
@@ -208,33 +206,27 @@ class Main extends App
 
 /**
 @sample Setting progress value
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
         this.main.childSpacing = "Even"
-
+        
         // Add an indeterminate linear progress control to the main layout
         this.prog = ui.addProgress(this.main, 0, "Linear", 0.7)
-
+        
         // Add a button control to the main layout
         this.btn = ui.addButton(this.main, "Increment")
-
+        
         // Add a callback handler when the button is touched
         this.btn.setOnTouch( this.onTouch )
     }
-
-    onTouch()
-    {
+    
+    onTouch() {
         // Increment the value of the progress control by 10
-        if( this.prog.value < 100 )
-        {
+        if( this.prog.value < 100 ) {
             this.prog.value += 10
-        }
-        else
-        {
+        } else {
             ui.showPopup( "Progress is complete!" )
         }
     }

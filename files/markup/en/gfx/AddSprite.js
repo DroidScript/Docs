@@ -23,17 +23,15 @@
 
 /**
 @sample
-cfg.Game;
+cfg.Game
 
-function OnLoad()
-{
-    droid = gfx.CreateSprite( "/Sys/Img/Hello.png" );
+function OnLoad() {
+    droid = gfx.CreateSprite( "/Sys/Img/Hello.png" )
 }
 
-function OnReady()
-{
-    gfx.AddSprite( droid, 0.2, 0.4, 0.5 );
-    gfx.Play();
+function OnReady() {
+    gfx.AddSprite( droid, 0.2, 0.4, 0.5 )
+    gfx.Play()
 }
  */
 

@@ -10,7 +10,7 @@
  * $$ ui.showTimePicker(time, onSelect) $$
  * $$ ui.showTimePicker( onSelect ) $$
  * @param {String} time A default time value to which the timepicker begins. Value is of the form “HH:mm”
- * @param {String} [options] A comma separated options.\nOrientation: “Portrait”, “Landscape”\nFormat: “24H”, “12H”
+ * @param {String} [options] Comma separated options.\nOrientation: “Portrait”, “Landscape”\nFormat: “24H”, “12H”
  * @param {Function} onSelect The callback function to be called when time is selected.
  * @returns uio-TimePicker
  */
@@ -21,27 +21,23 @@
 
 /**
 @sample Default
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered.
         this.main = ui.addLayout( "main", "Linear", "VCenter,FillXY")
-
+        
         // button to show time picker
         this.btn = ui.addButton( this.main, "Show Time Picker")
         this.btn.setOnTouch( this.showTimePicker )
     }
-
-    showTimePicker()
-    {
+    
+    showTimePicker() {
         // show time picker
         ui.showTimePicker( this.onSelect )
     }
-
-    onSelect( value )
-    {
-        ui.showPopup( value );
+    
+    onSelect( value ) {
+        ui.showPopup( value )
     }
 }
  */
@@ -49,29 +45,25 @@ class Main extends App
 
 /**
 @sample With initial value, options and theme color
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         ui.setThemeColor( "#673ab7" )
-
+        
         // Creates a layout with objects verticaly centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
-        // Add a button to the main layout to show time picker when click
+        
+        // Add a button to the main layout to show time picker when touched
         this.btn = ui.addButton(this.main, "Show Time Picker")
         this.btn.setOnTouch( this.showTimePicker )
     }
-
-    showTimePicker()
-    {
+    
+    showTimePicker() {
         // show time picker dialog with initial value
         ui.showTimePicker("08:24", "Portrait", this.onSelect)
     }
-
-    onSelect( value )
-    {
-        ui.showPopup( value );
+    
+    onSelect( value ) {
+        ui.showPopup( value )
     }
 }
  */
@@ -79,29 +71,25 @@ class Main extends App
 
 /**
 @sample Dark mode
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         ui.setTheme( "dark" )
-
+        
         // Creates a layout with objects verticaly centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
-        // Add a button to the main layout to show time picker when click
+        
+        // Add a button to the main layout to show time picker when touched
         this.btn = ui.addButton(this.main, "Show Time Picker")
         this.btn.setOnTouch( this.showTimePicker )
     }
-
-    showTimePicker()
-    {
+    
+    showTimePicker() {
         // show time picker dialog with initial value
         ui.showTimePicker("08:24", "Portrait", this.onSelect)
     }
-
-    onSelect( value )
-    {
-        ui.showPopup( value );
+    
+    onSelect( value ) {
+        ui.showPopup( value )
     }
 }
  */

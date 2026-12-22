@@ -7,7 +7,7 @@
  * $$ bmn = ui.addBottomNavbar(parent, navs, options, width, height) $$
  * @param {uio-Layout} parent The parent layout where to add the BottomNavbar
  * @param {Array} navs An array whose elements are of the form “[ “Title", "Icon” ]”
- * @param {String} [options] A comma separated options.\nPosition: “Fixed", "Static”\nLabel: “Hidelabels”
+ * @param {String} [options] Comma separated options.\nPosition: “Fixed", "Static”\nLabel: “Hidelabels”
  * @param {Number} [width] Fraction of the screen width “[0-1]”
  * @param {Number} [height] Fraction of the screen height “[0-1]”
  * @returns uio-BottomNavbar
@@ -182,7 +182,7 @@ var navs = [
 
 
     /** ### setOnTouch
-     * Adds a callback handler when the BottomNavbar item is touch.
+     * Adds a callback handler when the BottomNavbar item is touched.
      * $$ bmn.setOnTouch( callback ) $$
      * @param {Function} callback The callback function to be called. ---> @arg {String} name The name of the item. @arg {Number} value The value or index of the item. @arg {Object} pos The position of the touch event.
      */
@@ -332,29 +332,26 @@ var navs = [
 
 /**
 @sample Basic
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered.
         this.main = ui.addLayout( "main", "Linear", "VCenter", 1, 1 )
         this.main.setChildMargins( 0.01, 0.01, 0.01, 0.01 )
-
+        
         var navs = [
             [ "Favorites", "favorites" ],
             [ "Groups", "person" ],
             [ "Folder", "folder" ]
         ]
-
+        
         // Creates a BottomNavbar control
         this.bmn = ui.addBottomNavbar(this.main, navs, "", 1)
-
+        
         // Add a callback handler for `onChange` event
         this.bmn.setOnChange( this.onChange )
     }
-
-    onChange(text, index)
-    {
+    
+    onChange(text, index) {
         ui.showPopup( text )
     }
 }
@@ -363,47 +360,42 @@ class Main extends App
 
 /**
 @sample Hide or show labels
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered.
         this.main = ui.addLayout( "main", "Linear", "VCenter", 1, 1 )
         this.main.setChildMargins( 0.01, 0.01, 0.01, 0.01 )
-
+        
         var navs = [
             [ "Favorites", "favorites" ],
             [ "Groups", "person" ],
             [ "Folder", "folder" ]
         ]
-
+        
         // Creates a BottomNavbar control
         this.bmn = ui.addBottomNavbar(this.main, navs, "", 1)
-
+        
         // Add a callback handler for `onChange` event
         this.bmn.setOnChange( this.onChange )
-
+        
         // Button to show the labels
         this.btn = ui.addButton(this.main, "Show Labels")
         this.btn.setOnTouch( this.showLabels )
-
+        
         // Button to hide the labels
         this.btn1 = ui.addButton(this.main, "Hide Labels")
         this.btn1.setOnTouch( this.hideLabels )
     }
-
-    showLabels( )
-    {
+    
+    showLabels( ) {
         this.bmn.showLabels()
     }
-
-    hideLabels()
-    {
+    
+    hideLabels() {
         this.bmn.hideLabels()
     }
-
-    onChange(text, index)
-    {
+    
+    onChange(text, index) {
         ui.showPopup( text )
     }
 }
@@ -412,29 +404,27 @@ class Main extends App
 
 /**
 @sample Custom styles
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered.
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
-
+        
         var navs = [
             [ "Favorites", "favorites" ],
             [ "Groups", "person" ],
             [ "Folder", "folder" ]
         ]
-
+        
         // Creates a BottomNavbar control
         this.bmn = ui.addBottomNavbar(this.main, navs, "", 1)
-
+        
         // Hide the labels when not active
         this.bmn.labels = false
-
+        
         // Set the color of the text and icons
         this.bmn.textColor = "#673ab7"
         this.bmn.iconColor = "#673ab7"
-
+        
         // Set the icon size
         this.bmn.iconSize = "2rem"
     }

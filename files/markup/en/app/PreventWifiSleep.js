@@ -18,9 +18,8 @@
 
 /**
 @sample Example
-function OnStart()
-{
-	<b>app.PreventWifiSleep();</b>
+function OnStart() {
+    <b>app.PreventWifiSleep()</b>
 }
  */
 

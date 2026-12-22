@@ -249,38 +249,36 @@ Note: A few routers block fast UDP messages by default
 
 /**
 @sample TCP Basic
-function OnStart()
-{
-    lay = app.CreateLayout( "linear" );
-
-    web = app.CreateWebView( 1, .5, "ignoreerrors" );
-    lay.AddChild( web );
-
-    txt = app.CreateTextEdit( "", 1, .5, "ReadOnly,NoKeyboard" );
-    txt.SetTextSize( 12 );
-    lay.AddChild( txt );
-
-    app.AddLayout( lay );
-
-    <b>net = app.CreateNetClient( "TCP,Raw" );
-    net.SetOnConnect( net_OnConnect );
-    net.Connect( "www.randomfunfacts.com", 80 );</b>
+function OnStart() {
+    lay = app.CreateLayout( "linear" )
+    
+    web = app.CreateWebView( 1, .5, "ignoreerrors" )
+    lay.AddChild( web )
+    
+    txt = app.CreateTextEdit( "", 1, .5, "ReadOnly,NoKeyboard" )
+    txt.SetTextSize( 12 )
+    lay.AddChild( txt )
+    
+    app.AddLayout( lay )
+    
+    <b>net = app.CreateNetClient( "TCP,Raw" )
+    net.SetOnConnect( net_OnConnect )
+    net.Connect( "www.randomfunfacts.com", 80 )</b>
 }
 
-function net_OnConnect( connected )
-{
-    if( !connected ) return app.ShowPopup( "Failed to connect!" );
-
-    net.SendText( "GET / HTTP/1.1\r\nHost:www.randomfunfacts.com\r\n\r\n", "UTF-8" );
-
-    var msg = "", s = "";
-    do msg += s = net.ReceiveText( "UTF-8" );
-    while( s.length > 0 );
-
-    txt.SetText( msg );
-    web.LoadHtml( msg );
-
-    net.Disconnect();
+function net_OnConnect( connected ) {
+    if( !connected ) return app.ShowPopup( "Failed to connect!" )
+    
+    net.SendText( "GET / HTTP/1.1\r\nHost:www.randomfunfacts.com\r\n\r\n", "UTF-8" )
+    
+    var msg = "", s = ""
+    do msg += s = net.ReceiveText( "UTF-8" )
+    while( s.length > 0 )
+    
+    txt.SetText( msg )
+    web.LoadHtml( msg )
+    
+    net.Disconnect()
 }
  */
 
@@ -288,46 +286,42 @@ function net_OnConnect( connected )
 
 /**
 @sample TCP AutoReceive
-function OnStart()
-{
-    lay = app.CreateLayout( "linear" );
-
-    web = app.CreateWebView( 1, .5, "ignoreerrors" );
-    lay.AddChild( web );
-
-    txt = app.CreateTextEdit( "", 1, .5, "ReadOnly,NoKeyboard" );
-    txt.SetTextSize( 12 );
-    lay.AddChild( txt );
-
-    app.AddLayout( lay );
-
-    <b>net = app.CreateNetClient( "TCP,Raw" );
-    net.SetOnConnect( net_OnConnect );
-    net.SetOnReceive( OnReceive );
-    net.AutoReceive( "www.randomfunfacts.com", 80, "UTF-8" );</b>
+function OnStart() {
+    lay = app.CreateLayout( "linear" )
+    
+    web = app.CreateWebView( 1, .5, "ignoreerrors" )
+    lay.AddChild( web )
+    
+    txt = app.CreateTextEdit( "", 1, .5, "ReadOnly,NoKeyboard" )
+    txt.SetTextSize( 12 )
+    lay.AddChild( txt )
+    
+    app.AddLayout( lay )
+    
+    <b>net = app.CreateNetClient( "TCP,Raw" )
+    net.SetOnConnect( net_OnConnect )
+    net.SetOnReceive( OnReceive )
+    net.AutoReceive( "www.randomfunfacts.com", 80, "UTF-8" )</b>
 }
 
-var sent = false;
-function net_OnConnect( connected )
-{
-    if( !connected ) return app.ShowPopup( "Failed to connect!" );
-
-    if( sent ) return sent = msg != "";
-    else sent = true;
-
-    net.SendText( "GET / HTTP/1.1\r\nHost:www.randomfunfacts.com\r\n\r\n", "UTF-8" );
+var sent = false
+function net_OnConnect( connected ) {
+    if( !connected ) return app.ShowPopup( "Failed to connect!" )
+    
+    if( sent ) return sent = msg != ""
+    else sent = true
+    
+    net.SendText( "GET / HTTP/1.1\r\nHost:www.randomfunfacts.com\r\n\r\n", "UTF-8" )
 }
 
-var msg = "";
-function OnReceive( s )
-{
-    msg += s;
-
-    if(s.endsWith( "\r\n\r\n" ))
-    {
-        txt.SetText( msg );
-        web.LoadHtml( msg );
-        msg = "";
+var msg = ""
+function OnReceive( s ) {
+    msg += s
+    
+    if(s.endsWith( "\r\n\r\n" )) {
+        txt.SetText( msg )
+        web.LoadHtml( msg )
+        msg = ""
     }
 }
  */
@@ -336,41 +330,37 @@ function OnReceive( s )
 
 /**
 @sample UDP Messaging
-function OnStart()
-{
-    lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-    btn = app.CreateButton( "Send", 0.3, 0.1 );
-    btn.SetMargins( 0, 0.05, 0, 0 );
-    lay.AddChild( btn );
-    btn.SetOnTouch( btn_OnTouch );
-
-    app.AddLayout( lay );
-
-    net = app.CreateNetClient( "UDP" );
-
-    address = net.GetBroadcastAddress();
-    id = app.GetDeviceId();
-    port = 19700;
-
-    setInterval( CheckForMsg, 500 );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    btn = app.CreateButton( "Send", 0.3, 0.1 )
+    btn.SetMargins( 0, 0.05, 0, 0 )
+    lay.AddChild( btn )
+    btn.SetOnTouch( btn_OnTouch )
+    
+    app.AddLayout( lay )
+    
+    net = app.CreateNetClient( "UDP" )
+    
+    address = net.GetBroadcastAddress()
+    id = app.GetDeviceId()
+    port = 19700
+    
+    setInterval( CheckForMsg, 500 )
 }
 
-function btn_OnTouch()
-{
-    var packet = id + "|Hello";
-    net.SendDatagram( packet, "UTF-8", address, port );
+function btn_OnTouch() {
+    var packet = id + "|Hello"
+    net.SendDatagram( packet, "UTF-8", address, port )
 }
 
-function CheckForMsg()
-{
-    var packet = net.ReceiveDatagram( "UTF-8", port, 10 );
-    if( packet )
-    {
-        var parts = packet.split( "|" );
-
+function CheckForMsg() {
+    var packet = net.ReceiveDatagram( "UTF-8", port, 10 )
+    if( packet ) {
+        var parts = packet.split( "|" )
+        
         if( parts[0] != id )
-            app.ShowPopup( parts[1] );
+            app.ShowPopup( parts[1] )
     }
 }
  */

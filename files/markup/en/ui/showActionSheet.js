@@ -97,14 +97,14 @@
 
 
     /** ### setOnOpen
-     * Add a callback handler when the actionsheet is open.
+     * Add a callback handler when the actionsheet is opened.
      * $$ acs.setOnOpen( callback ) $$
      * @param {Function} callback The function to be called.
      */
 
 
     /** ### setOnClose
-     * Add a callback handler when the actionsheet is close.
+     * Add a callback handler when the actionsheet is closed.
      * $$ acs.setOnClose( callback ) $$
      * @param {Function} callback The function to be called.
      */
@@ -127,32 +127,29 @@
 
 /**
 @sample Complete example of actionsheet
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
-        // Add a button to the main layout to show the actionsheet when click
+        
+        // Add a button to the main layout to show the actionsheet when touched
         this.btn = ui.addButton(this.main, "Show actionsheet", "Primary")
         this.btn.setOnTouch( this.btn_onTouch )
     }
-
-    btn_onTouch()
-    {
+    
+    btn_onTouch() {
         var choices = [
             ["person", "Account"],
             ["share", "Send to email"],
             ["delete", "Remove"],
-        ];
-        this.act = ui.showActionSheet("", choices, "Icon", this.onSelect);
-        this.act.description = "This is the text";
-        this.act.setColor("Remove", "orange");
+        ]
+        this.act = ui.showActionSheet("", choices, "Icon", this.onSelect)
+        this.act.description = "This is the text"
+        this.act.setColor("Remove", "orange")
     }
-
+    
     onSelect( name, icon ) {
-        ui.showPopup( icon );
+        ui.showPopup( icon )
     }
 }
  */
@@ -165,8 +162,8 @@ from hybrid import ui
 def OnStart():
     # Create a fullscreen layout with objects vertically centered
     main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
-    # Add a button to the main layout to show the actionsheet when click
+    
+    # Add a button to the main layout to show the actionsheet when touched
     btn = ui.addButton(main, "Show actionsheet", "Primary")
     btn.setOnTouch(btn_onTouch)
 

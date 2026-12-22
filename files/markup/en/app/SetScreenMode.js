@@ -16,20 +16,18 @@
 
 /**
 @sample SetScreenMode Demo
-function OnStart()
-{
-	lay = app.CreateLayout( "Linear", "Vertical,VCenter,FillXY" );
-
-	spn = app.CreateSpinner( "Default,Normal,Full,Game" );
-	spn.SetOnChange( SetScreenMode );
-	lay.AddChild( spn );
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "Vertical,VCenter,FillXY" )
+    
+    spn = app.CreateSpinner( "Default,Normal,Full,Game" )
+    spn.SetOnChange( SetScreenMode )
+    lay.AddChild( spn )
+    
+    app.AddLayout( lay )
 }
 
-function SetScreenMode( mode )
-{
-    <b>app.SetScreenMode( mode );</b>
+function SetScreenMode( mode ) {
+    <b>app.SetScreenMode( mode )</b>
 }
  */
 

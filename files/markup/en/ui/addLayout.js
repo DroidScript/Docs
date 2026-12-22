@@ -5,7 +5,7 @@
  * $$ lay = ui.addLayout(parent, type, options, width, height) $$
  * @param {uio-Layout} parent The parent layout where to add this component. Pass a string “main” for the main layout of your app.
  * @param {String} type The layout type. Values can be “Linear”, “Absolute”, “Frame”, “Slide”, “Card”
- * @param {String} [options] A comma separated options.\nOrientation: “Horizontal”, “Vertical”\nHorizontal Alignment: “Left”, “Center”, “Right”\nVertical Alignment: “Top”, “VCenter”, “Bottom”\nDimensions: “FillXY”, “FillX”, “FillY”, “FillAxis”\nScroll: “ScrollX”, “ScrollY”, “ScrollXY”, “NoScrollBar”\nUtils:\n“BackColor” to apply theme background color rather than transparent.\n“NoScrollBar” to remove scrollbar when scroll options is passed.\n“TouchThrough” to enable touch events to propagate behind the layers in frame layouts.\n“Touchable” enable touch in card layout.\n“Outlined” card variant is outlined.\n“Square” card rounded corners is remove.
+ * @param {String} [options] Comma separated options.\nOrientation: “Horizontal”, “Vertical”\nHorizontal Alignment: “Left”, “Center”, “Right”\nVertical Alignment: “Top”, “VCenter”, “Bottom”\nDimensions: “FillXY”, “FillX”, “FillY”, “FillAxis”\nScroll: “ScrollX”, “ScrollY”, “ScrollXY”, “NoScrollBar”\nUtils:\n“BackColor” to apply theme background color rather than transparent.\n“NoScrollBar” to remove scrollbar when scroll options is passed.\n“TouchThrough” to enable touch events to propagate behind the layers in frame layouts.\n“Touchable” enable touch in card layout.\n“Outlined” card variant is outlined.\n“Square” card rounded corners is remove.
  * @param {Number} [width] Fraction of the parent width “[0-1]”.
  * @param {Number} [height] Fraction of the parent height “[0-1]”.
  * @returns uio-Layout
@@ -259,7 +259,7 @@
 
 
     /** ### setOnTouch
-     * Adds a callback handler when the layout is touch.
+     * Adds a callback handler when the layout is touched.
      * $$ lay.setOnTouch( callback ) $$
      * @param {Function} callback The callback function to be called. ---> @arg {Object} pos The position of the touch event.
      */
@@ -293,36 +293,29 @@
 
 /**
 @sample Main layout
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen linear layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
-
+        
         // Add a callback hanlder when the layout is touched
         this.main.setOnTouch( this.onTouch )
-
+        
         // Add a button control to the main layout
         this.btn = ui.addButton(this.main, "Button", "primary")
-
+        
         // Add a callback handler when the button is touched
         this.btn.setOnTouch( this.btnTouch )
     }
-
-    onTouch()
-    {
-        ui.showPopup( "You click the layout!" )
+    
+    onTouch() {
+        ui.showPopup( "You touched the layout!" )
     }
-
-    btnTouch()
-    {
-        if(this.main.backColor == "yellow")
-        {
+    
+    btnTouch() {
+        if(this.main.backColor == "yellow") {
             this.main.backColor = "white"
-        }  
-        else
-        {
+        } else {
             this.main.backColor = "yellow"
         }
     }
@@ -332,16 +325,14 @@ class Main extends App
 
 /**
 @sample Bottom aligned with margins
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen main layout with objects aligned at the bottom
         this.main = ui.addLayout("main", "Linear", "Bottom,FillXY")
-
+        
         // Set margins for children controls
         this.main.setChildMargins(0, 0.05, 0, 0.05)
-
+        
         // Add buttons to the main layout
         this.btn1 = ui.addButton( this.main, "Button 1", "Primary" )
         this.btn2 = ui.addButton( this.main, "Button 2", "Secondary" )
@@ -353,16 +344,14 @@ class Main extends App
 
 /**
 @sample Orientation and spacing
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen main layout with objects centered horizontally
         this.main = ui.addLayout("main", "Linear", "VCenter,Horizontal", 1, 1)
-
+        
         // Set the children spacing
         this.main.childSpacing = "even"
-
+        
         // Add buttons to the main layout.
         this.btn1 = ui.addButton(this.main, "Button 1", "Primary")
         this.btn2 = ui.addButton(this.main, "Button 2", "Secondary")
@@ -374,42 +363,40 @@ class Main extends App
 
 /**
 @sample Slide Layout
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen slide layout with objects vertically centered
         // You can pass `Vertical` option to make a vertical slide
         this.main = ui.addLayout( "main", "Slide", "VCenter,FillXY" )
         
         // Adds an onSlide event handler to the layout
         this.main.setOnSlide( this.onSlide )
-
+        
         // Adds a yellow-colored Linear first layout to the slide
         var lay1 = ui.addLayout(this.main, "Linear", "VCenter", 0.8, 0.5)
         lay1.backColor = "yellow"
         ui.addText(lay1, "First Page")
-
+        
         // Adds a green-colored Linear second layout to the slide
         var lay2 = ui.addLayout(this.main, "Linear", "VCenter", 0.8, 0.5)
         lay2.backColor = "green"
         ui.addText(lay2, "Second Page")
-
+        
         // Adds a red-colored Linear third layout to the slide
         var lay3 = ui.addLayout(this.main, "Linear", "VCenter", 0.8, 0.5)
         lay3.backColor = "red"
         ui.addText(lay3, "Third Page")
-
+        
         // Adds a blue-colored Linear fourth layout to the slide
         var lay4 = ui.addLayout(this.main, "Linear", "VCenter", 0.8, 0.5)
         lay4.backColor = "blue"
         ui.addText(lay4, "Fourth Page")
-
-        ui.showPopup("Swipe horizontally", "Long");
+        
+        ui.showPopup("Swipe horizontally", "Long")
     }
-
+    
     onSlide( ctrl, index ) {
-        ui.showPopup( index, "", 350 );
+        ui.showPopup( index, "", 350 )
     }
 }
  */
@@ -417,49 +404,47 @@ class Main extends App
 
 /**
 @sample Player control using Card layout
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
         
         // Create a layout of type card
-        this.crd = ui.addLayout(this.main, "Card", "Horiz", 0.9, 0.2);
-        this.crd.cornerRadius = 12;
-        this.crd.elevation = 8;
-
+        this.crd = ui.addLayout(this.main, "Card", "Horiz", 0.9, 0.2)
+        this.crd.cornerRadius = 12
+        this.crd.elevation = 8
+        
         // Clear the default padding of the card
-        this.crd.padding = 0;
-
+        this.crd.padding = 0
+        
         // Add a layout at the left of the card
-        var lay1 = ui.addLayout(this.crd, "Linear", "Left", 0.6, 1);
-        lay1.padding = ["1rem", "1rem", "1rem"];
-
+        var lay1 = ui.addLayout(this.crd, "Linear", "Left", 0.6, 1)
+        lay1.padding = ["1rem", "1rem", "1rem"]
+        
         // Add a text which is slightly bigger to serve as a song title
-        var title = ui.addText(lay1, "100 Years", "H5");
-
+        var title = ui.addText(lay1, "100 Years", "H5")
+        
         // Add a subheader text for artist
         var subheader = ui.addText(lay1, "Five For Fighting", "textSecondary")
-
+        
         // Create a layout for the the player actions
-        var actionsLay = ui.addLayout(lay1, "Linear", "Horiz,VCenter,Left,FillAxis", 1);
-
+        var actionsLay = ui.addLayout(lay1, "Linear", "Horiz,VCenter,Left,FillAxis", 1)
+        
         // Add a previous icon button to the actions layout
-        var prevBtn = ui.addButton(actionsLay, "fast_rewind", "Small,Icon");
-
+        var prevBtn = ui.addButton(actionsLay, "fast_rewind", "Small,Icon")
+        
         // Add a play icon button to the actions layout
-        var playBtn = ui.addButton(actionsLay, "play_arrow", "Icon,Large");
-        playBtn.margins = ["1rem", 0, "1rem", 0];
+        var playBtn = ui.addButton(actionsLay, "play_arrow", "Icon,Large")
+        playBtn.margins = ["1rem", 0, "1rem", 0]
         
         // Add a next icon button to the actions layout
-        var nextBtn = ui.addButton(actionsLay, "fast_forward", "Small,Icon");
-
+        var nextBtn = ui.addButton(actionsLay, "fast_forward", "Small,Icon")
+        
         // Create another layout and add it to the card
-        var lay2 = ui.addLayout(this.crd, "Linear", "", 0.4, 1);
-
+        var lay2 = ui.addLayout(this.crd, "Linear", "", 0.4, 1)
+        
         // Add a cover image to the right layout of the card
-        var img = ui.addImage(lay2, "https://picsum.photos/200/200", "", 1, 1);
+        var img = ui.addImage(lay2, "https://picsum.photos/200/200", "", 1, 1)
     }
 }
  */
@@ -473,18 +458,18 @@ def OnStart():
     global main
     # Create a fullscreen linear layout with objects vertically centered.
     main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
-
+    
     # Add a callback hanlder when the layout is touched
     main.setOnTouch(onTouch)
-
+    
     # Add a button control to the main layout
     btn = ui.addButton(main, "Button", "primary")
-
+    
     # Add a callback handler when the button is touched
     btn.setOnTouch(btnTouch)
 
 def onTouch(event):
-    ui.showPopup("You click the layout!")
+    ui.showPopup("You touched the layout!")
 
 def btnTouch(event):
     if main.backColor == "yellow":

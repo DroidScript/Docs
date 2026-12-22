@@ -19,10 +19,9 @@
 
 /**
 @sample Show User Language Code
-function OnStart()
-{
-    <b>var code = app.GetLanguageCode();</b>
-    app.Alert( code );
+function OnStart() {
+    <b>var code = app.GetLanguageCode()</b>
+    app.Alert( code )
 }
  */
 

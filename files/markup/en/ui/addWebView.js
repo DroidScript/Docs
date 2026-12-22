@@ -6,7 +6,7 @@
  * $$ web = ui.addWebView(parent, url, options, width, height) $$
  * @param {uio-Layout} parent The parent layout where to add the WebView component.
  * @param {String} [url] The url of the website.
- * @param {String} [options] A comma separated options for WebView. Values can be “NoScrollBar”, 
+ * @param {String} [options] Comma separated options for WebView. Values can be “NoScrollBar”, 
  * @param {Number} [width] Fraction of the parent width “[0-1]”.
  * @param {Number} [height] Fraction of the parent height “[0-1]”.
  * @returns uio-WebView
@@ -176,7 +176,7 @@
 
 
     /** ### setOnUrl
-     * Define a callback function which is called when the user clicked a link.
+     * Define a callback function which is called when the user touches a link.
      * $$ web.setOnUrl( callback ) $$
      * @param {Function} callback The callback function to be called. ---> @arg {String} url The new url to navigate.
      */
@@ -208,22 +208,19 @@
 
 /**
 @sample EnjineIO homepage
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Create a webview and load the EnjineIO homepage
         this.web = ui.addWebView(this.main, "https://enjine.io/", "", 0.9, 0.9)
-
+        
         // Add a callback handler when the website is loaded
         this.web.setOnLoad( this.onLoad )
     }
-
-    onLoad()
-    {
+    
+    onLoad() {
         ui.showPopup( "Website is loaded!" )
     }
 }
@@ -232,19 +229,17 @@ class Main extends App
 
 /**
 @sample Call a function inside the webview
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Create a webview and pass 
         this.web = ui.addWebView(this.main, "", "", 0.9, 0.7)
-
+        
         // Add a callback handler when the page is loaded
         this.web.setOnLoad( this.onLoad )
-
+        
         // Load a webpage from a string
         this.web.html = '<html>' +
         '<head>' +
@@ -257,11 +252,10 @@ class Main extends App
         '<body>' +
             '<h2>This is an html.<\/h2>' +
         '<\/body>' +
-        '<\/html>';
+        '<\/html>'
     }
-
-    onLoad()
-    {
+    
+    onLoad() {
         // Call the function `callFunc` inside the webpage
         // when the page is loaded
         var x = this.web.window.callFunc( "John Doe" )
@@ -272,19 +266,17 @@ class Main extends App
 
 /**
 @sample Getting returned values from a function in a webview
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Create a webview and pass 
         this.web = ui.addWebView(this.main, "", "", 0.9, 0.7)
-
+        
         // Add a callback handler when the page is loaded
         this.web.setOnLoad( this.onLoad )
-
+        
         // Load a webpage from a string
         this.web.html = '<html>' +
         '<head>' +
@@ -298,15 +290,14 @@ class Main extends App
         '<body>' +
             '<h2>Get some product here!<\/h2>' +
         '<\/body>' +
-        '<\/html>';
+        '<\/html>'
     }
-
-    onLoad()
-    {
+    
+    onLoad() {
         // Call the function `getProduct` inside the webview
         // when the page is loaded and display the answer
         var prod = this.web.window.getProduct(2, 3)
-
+        
         ui.showPopup( "The product is " + prod )
     }
 }
@@ -315,20 +306,18 @@ class Main extends App
 
 /**
 @sample Manipulate dom inside the webview
-class Main extends App
-{
-    onStart()
-    {
-        this.loaded = false;
+class Main extends App {
+    onStart() {
+        this.loaded = false
         // Create a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Create a webview and pass 
         this.web = ui.addWebView(this.main, "", "", 0.7, 0.5)
-
+        
         // Add a callback handler when the page is loaded
         this.web.setOnLoad( this.onLoad )
-
+        
         // Load a webpage from a string
         this.web.html = '<html>' +
         '<head>' +
@@ -336,41 +325,37 @@ class Main extends App
         '<body>' +
             '<h2 id="my-text">Hi from webview!</h2>' +
         '</body>' +
-        '</html>';
-
+        '</html>'
+        
         // Add a button control to the main layout
         this.btn = ui.addButton(this.main, "Change background color")
         this.btn.setOnTouch( this.onTouch )
     }
-
-    onLoad()
-    {
-        this.loaded = true;
+    
+    onLoad() {
+        this.loaded = true
     }
-
-    onTouch()
-    {
+    
+    onTouch() {
         // Check first if webview is loaded
-        if( this.loaded )
-        {
+        if( this.loaded ) {
             // Get a reference to the document object of the webview
             const dom = this.web.document
-
+            
             // or `const dom = this.web.window.document`
-
+            
             // Set the background-color of the body to green
             dom.body.style.backgroundColor = "green"
-
+            
             // Get a reference to the h2 element by its id
             let h2 = dom.getElementById("my-text")
-
+            
             // Set the text
             h2.innerText = "New text from parent!"
-
+            
             // Set the text color to white
             h2.style.color = "white"
-        }
-        else
+        } else
             ui.showPopup( "Webview is not yet loaded!" )
     }
 }

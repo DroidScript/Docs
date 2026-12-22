@@ -17,20 +17,18 @@
 
 /**
 @sample Play Notification Sound
-function OnStart()
-{
-	lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-	btn = app.CreateButton( "Press Me", 0.3, 0.1 );
-	btn.SetOnTouch( btn_OnTouch );
-	lay.AddChild( btn );
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    btn = app.CreateButton( "Press Me", 0.3, 0.1 )
+    btn.SetOnTouch( btn_OnTouch )
+    lay.AddChild( btn )
+    
+    app.AddLayout( lay )
 }
 
-function btn_OnTouch()
-{
-    <b>app.PlayRingtone("Notification");</b>
+function btn_OnTouch() {
+    <b>app.PlayRingtone("Notification")</b>
 }
  */
 

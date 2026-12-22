@@ -17,12 +17,11 @@
 
 /**
 @sample Example
-var defaultUserAgent = navigator.userAgent;
-var myUserAgent = defaultUserAgent;
+var defaultUserAgent = navigator.userAgent
+var myUserAgent = defaultUserAgent
 
-function OnStart()
-{
-    app.SetUserAgent( myUserAgent );
+function OnStart() {
+    app.SetUserAgent( myUserAgent )
 }
  */
 

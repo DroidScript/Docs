@@ -19,9 +19,8 @@
 
 /**
 @sample Auto Enable WiFi
-function OnStart()
-{
-	app.SetAutoWifi( true );
+function OnStart() {
+    app.SetAutoWifi( true )
 }
  */
 

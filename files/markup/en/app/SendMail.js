@@ -42,10 +42,9 @@ See Also: @SendSMS, @SendFile
 
 /**
 @sample Example
-function OnStart()
-{
-    app.CopyFile( "/Sys/Img/Hello.png", "/sdcard/Hello.png" );
-    <b>app.SendMail( "myfriend@gmail.com", "MySubject", "Hello", "/sdcard/Hello.png" );</b>
+function OnStart() {
+    app.CopyFile( "/Sys/Img/Hello.png", "/sdcard/Hello.png" )
+    <b>app.SendMail( "myfriend@gmail.com", "MySubject", "Hello", "/sdcard/Hello.png" )</b>
 }
  */
 

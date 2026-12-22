@@ -20,18 +20,17 @@
 /**
 @sample Play Local Sound File
 function OnStart(){
-	lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-	btn = app.CreateButton( "Press Me", 0.3, 0.1 );
-	btn.SetOnTouch( btn_OnTouch );
-	lay.AddChild( btn );
-
-	app.AddLayout( lay );
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    btn = app.CreateButton( "Press Me", 0.3, 0.1 )
+    btn.SetOnTouch( btn_OnTouch )
+    lay.AddChild( btn )
+    
+    app.AddLayout( lay )
 }
 
-function btn_OnTouch()
-{
-    <b>app.PlaySound( "/Sys/Snd/Trill.ogg" );</b>
+function btn_OnTouch() {
+    <b>app.PlaySound( "/Sys/Snd/Trill.ogg" )</b>
 }
  */
 
@@ -40,18 +39,17 @@ function btn_OnTouch()
 /**
 @sample Play Remote Sound File
 function OnStart(){
-	lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-	btn = app.CreateButton( "Press Me", 0.3, 0.1 );
-	btn.SetOnTouch( btn_OnTouch );
-	lay.AddChild( btn );
-
-	app.AddLayout( lay );
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    btn = app.CreateButton( "Press Me", 0.3, 0.1 )
+    btn.SetOnTouch( btn_OnTouch )
+    lay.AddChild( btn )
+    
+    app.AddLayout( lay )
 }
 
-function btn_OnTouch()
-{
-    <b>app.PlaySound( "https://sgarman.net/silly.mp3" );</b>
+function btn_OnTouch() {
+    <b>app.PlaySound( "https://sgarman.net/silly.mp3" )</b>
 }
  */
 

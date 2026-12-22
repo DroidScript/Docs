@@ -17,10 +17,9 @@
 
 /**
 @sample Check Premium subscription
-function OnStart()
-{
-    <b>var premium = app.IsPremium();</b>
-    app.Alert( premium, "IsPremium" );
+function OnStart() {
+    <b>var premium = app.IsPremium()</b>
+    app.Alert( premium, "IsPremium" )
 }
  */
 

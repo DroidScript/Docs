@@ -352,17 +352,16 @@
 
 /**
 @sample dark scheme
-function OnStart()
-{
-    lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-    <b>cde = app.CreateCodeEdit( "", 1, 1 );
-    cde.SetText(app.ReadFile("/assets/templates/js/Simple.js"))
-    cde.SetLanguage(".js");
-    cde.SetColorScheme( "dark" );
-    lay.AddChild( cde );</b>
-
-    app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    <b>cde = app.CreateCodeEdit( "", 1, 1 )
+    cde.SetText(app.ReadFile("/assets/samples/Hello_World.js"))
+    cde.SetLanguage(".js")
+    cde.SetColorScheme( "dark" )
+    lay.AddChild( cde )</b>
+    
+    app.AddLayout( lay )
 }
  */
 
@@ -374,13 +373,13 @@ from native import app
 
 def OnStart():
     lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
-
+    
     <b>cde = app.CreateCodeEdit("", 1, 1)
-    cde.SetText(app.ReadFile("/assets/templates/js/Simple.js"))
+    cde.SetText(app.ReadFile("/assets/samples/Hello_World.js"))
     cde.SetLanguage(".js")
     cde.SetColorScheme("dark")
     lay.AddChild(cde)</b>
-
+    
     app.AddLayout(lay)
  */
 

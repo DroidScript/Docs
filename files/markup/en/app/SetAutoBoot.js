@@ -19,10 +19,9 @@
 
 /**
 @sample Set Auto Boot
-function OnStart()
-{
-    app.SetAutoBoot( true );
-    app.ShowPopup( "You may reboot your phone now." );
+function OnStart() {
+    app.SetAutoBoot( true )
+    app.ShowPopup( "You may reboot your phone now." )
 }
  */
 
@@ -30,10 +29,9 @@ function OnStart()
 
 /**
 @sample Unset Auto Boot
-function OnStart()
-{
-    app.SetAutoBoot( false );
-    app.ShowPopup( "AutoBoot Disabled." );
+function OnStart() {
+    app.SetAutoBoot( false )
+    app.ShowPopup( "AutoBoot Disabled." )
 }
  */
 

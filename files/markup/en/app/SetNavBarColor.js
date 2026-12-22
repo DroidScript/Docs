@@ -20,7 +20,7 @@
 /**
 @sample Change NavBar Color
 function OnStart() {
-    <b>app.SetNavBarColor("green");</b>
+    <b>app.SetNavBarColor("green")</b>
 }
  */
 

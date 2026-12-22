@@ -18,11 +18,10 @@
 
 /**
 @sample Translate Buttons
-function OnStart()
-{
-    <b>app.Translate("new cancel", "new ok");</b>
-    app.Alert("my message");
-    app.ShowTextDialog("Type some text", "");
+function OnStart() {
+    <b>app.Translate("new cancel", "new ok")</b>
+    app.Alert("my message")
+    app.ShowTextDialog("Type some text", "")
 }
  */
 

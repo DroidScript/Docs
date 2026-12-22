@@ -21,8 +21,8 @@ Dialogs are resizeable and you can also change the look of them so that they fit
 
 A custom dialog needs a layout to add the controls to. Use the @CreateLayout method of the **app** object to add a layout.
 <js>
-layDlg = app.CreateLayout( type, options );
-dlg.AddLayout( layDlg );
+layDlg = app.CreateLayout( type, options )
+dlg.AddLayout( layDlg )
 </js>
 If you have added all your controls to the dialog layout you can use the **Show** method to show the dialog.
 
@@ -230,28 +230,26 @@ Normally the user can cancel the dialog by pressing the _BACK_ button of the dev
 
 /**
 @sample Demo
-function OnStart()
-{
-    dlg = app.CreateDialog( "Custom Dialog" );
-
-    layDlg = app.CreateLayout( "linear", "VCenter,FillXY" );
-    layDlg.SetSize( 0.7, 0.3 );
-    dlg.AddLayout( layDlg );
-
-    chk = app.CreateCheckBox( "Check Box" );
-    chk.SetMargins( 0, 0.02, 0, 0.02 );
-    layDlg.AddChild( chk );
-
-    btnDlg = app.CreateButton( "Close Dialog", 0.6, 0.1 );
-    btnDlg.SetOnTouch( btnDlg_OnTouch );
-    layDlg.AddChild( btnDlg );
-
-    dlg.Show();
+function OnStart() {
+    dlg = app.CreateDialog( "Custom Dialog" )
+    
+    layDlg = app.CreateLayout( "linear", "VCenter,FillXY" )
+    layDlg.SetSize( 0.7, 0.3 )
+    dlg.AddLayout( layDlg )
+    
+    chk = app.CreateCheckBox( "Check Box" )
+    chk.SetMargins( 0, 0.02, 0, 0.02 )
+    layDlg.AddChild( chk )
+    
+    btnDlg = app.CreateButton( "Close Dialog", 0.6, 0.1 )
+    btnDlg.SetOnTouch( btnDlg_OnTouch )
+    layDlg.AddChild( btnDlg )
+    
+    dlg.Show()
 }
 
-function btnDlg_OnTouch()
-{
-    dlg.Dismiss();
+function btnDlg_OnTouch() {
+    dlg.Dismiss()
 }
  */
 

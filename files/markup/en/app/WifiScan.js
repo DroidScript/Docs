@@ -18,21 +18,19 @@
 
 /**
 @sample Conect to DS WiFi AP
-function OnStart()
-{
-	lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-	lst = app.CreateList( "", 1, 1 );
-	lay.AddChild( lst );
-	app.AddLayout( lay );
-
-	<b>app.ShowProgress();
-	app.WifiScan( OnWifi );</b>
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    lst = app.CreateList( "", 1, 1 )
+    lay.AddChild( lst )
+    app.AddLayout( lay )
+    
+    <b>app.ShowProgress()
+    app.WifiScan( OnWifi )</b>
 }
 
-function OnWifi( ssid )
-{
+function OnWifi( ssid ) {
     lst.SetList( ssid, "\\|" )
-    app.HideProgress();
+    app.HideProgress()
 }
  */
 

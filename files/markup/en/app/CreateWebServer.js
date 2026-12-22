@@ -33,7 +33,7 @@ The second example shows how to accept file upload and permit directory listings
 
 It also adds a servlet to respond to messsages from the web client. A servelet can be used to process data supplied by a user via form elements or it can handle requests made from the client application.
 
-To get a better understanding of how client - server messaging works you can view the source of the served demo page and the network view in the developer tools of your favorite browser to see how the simple GET request is sent from the client browser to the servlet for processing by the OnServlet function when the Send Message button is clicked.
+To get a better understanding of how client - server messaging works you can view the source of the served demo page and the network view in the developer tools of your favorite browser to see how the simple GET request is sent from the client browser to the servlet for processing by the OnServlet function when the Send Message button is touched.
 <sample Servlets>
 
 Web sockets are faster than servlets and can be used for both client - server applications or peer-to-peer systems where each connected node is both a client and a server without a centralized server.
@@ -42,7 +42,7 @@ This makes web sockets very useful for datasharing in multiplayer games.
 
 All requests sent to the same servlet will queue up behind each other and are processed in order. The server application is said to be blocking all other requests whilst a servlet completes each task synchronously.
 
-Web sockets recieve the request and then start a process to handle the request. When the task is complete any data or messages to be returned will be sent back to the relevant connected clients. In this case the server application is said to be non-blocking or asynchronous.
+Web sockets receive the request and then start a process to handle the request. When the task is complete any data or messages to be returned will be sent back to the relevant connected clients. In this case the server application is said to be non-blocking or asynchronous.
 See Also: @CreateWebSocket
 
 Web sockets can be used for broadcast purposes, for example sending the same message to all connected clients. They can also be used to send different direct messages to a specific one device using the IP address.
@@ -67,7 +67,7 @@ The following example demonstrates web sockets being used to receive messages fr
 
 /** ### AddServlet ###
  * @brief Called when servlet received a message
- * %cb% a HTTP GET request on a given servlet name was recieved.
+ * %cb% a HTTP GET request on a given servlet name is received.
  * $$ sock.AddServlet(path, callback) $$
  * @param {str:url path} path /endpoint name
  * @param {fnc_json} callback {"pNames":["args","info"],"pTypes":["obj-{ parameter:str: argument:str }","obj-{ remoteAddress:str }"]}
@@ -176,14 +176,13 @@ The following example demonstrates web sockets being used to receive messages fr
 
 /**
 @sample Basic
-function OnStart()
-{
-    var ip = app.GetIPAddress();
-    app.Alert( ip +":8080", "Type the following address into your browser" );
-
-    <b>serv = app.CreateWebServer( 8080 );
-    serv.SetFolder( "/sdcard/DroidScript" );
-    serv.Start();</b>
+function OnStart() {
+    var ip = app.GetIPAddress()
+    app.Alert( ip +":8080", "Type the following address into your browser" )
+    
+    <b>serv = app.CreateWebServer( 8080 )
+    serv.SetFolder( "/sdcard/DroidScript" )
+    serv.Start()</b>
 }
  */
 
@@ -191,21 +190,19 @@ function OnStart()
 
 /**
 @sample Servlets
-function OnStart()
-{
-    var ip = app.GetIPAddress();
-    app.Alert( ip +":8080", "Type the following address into your browser" );
-
-    <b>serv = app.CreateWebServer( 8080, "Upload,ListDir" );
-    serv.SetFolder( "/sdcard/DroidScript" );
-    serv.AddServlet( "/message", OnServlet );
-    serv.Start();</b>
+function OnStart() {
+    var ip = app.GetIPAddress()
+    app.Alert( ip +":8080", "Type the following address into your browser" )
+    
+    <b>serv = app.CreateWebServer( 8080, "Upload,ListDir" )
+    serv.SetFolder( "/sdcard/DroidScript" )
+    serv.AddServlet( "/message", OnServlet )
+    serv.Start()</b>
 }
 
-function OnServlet( request, info )
-{
-    serv.SetResponse( "Got it!" );
-    app.ShowPopup(  info.remoteAddress + " says: " + request.msg );
+function OnServlet( request, info ) {
+    serv.SetResponse( "Got it!" )
+    app.ShowPopup(  info.remoteAddress + " says: " + request.msg )
 }
  */
 
@@ -217,10 +214,10 @@ var indexhtml = `
 <html>
 <head>
     <title>WebSockets Demo</title>
-
+    
     <script>
         var count = 0;
-
+        
         function Connect()
         {
             // Open web socket to phone.
@@ -230,23 +227,23 @@ var indexhtml = `
             ws.onclose = ws_onclose;
             ws.onerror = ws_onerror;
         }
-
+        
         function Send() {
             ws.send( "Hello " + count++ );
         }
-
+        
         function ws_onopen() {
             id_info.innerHTML = "Socket Open";
         }
-
+        
         function ws_onmessage( msg ) {
             id_info.innerHTML = msg.data;
         }
-
+        
         function ws_onclose() {
             id_info.innerHTML = "Socket Closed";
         }
-
+        
         function ws_onerror(e) {
             id_info.innerHTML = "Socket Error: " + e.data;
         }
@@ -259,54 +256,52 @@ var indexhtml = `
     <button onclick="Connect()">Connect</button>
     <button onclick="Send()">Send Message</button>
 </body>
-</html>`;
+</html>`
 
-var count = 0;
+var count = 0
 
-function OnStart()
-{
+function OnStart() {
     // Create the Index.html file
     // note: in regular use move the html to a separate file
-    app.WriteFile( "Index.html", indexhtml );
-
-    ip = app.GetIPAddress();
-    app.Alert( ip +":8080", "Type the following address into your browser" );
-
-    app.PreventWifiSleep();
-
-    lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-    txt = app.CreateText( "No connected clients.", 0.8, 0.3, "AutoScale,MultiLine" );
-    txt.SetTextSize( 22 );
-    lay.AddChild( txt );
-
-    txtMsg = app.CreateText( "", 0.8, 0.3, "AutoScale,MultiLine" );
-    txtMsg.SetTextSize( 22 );
-    lay.AddChild( txtMsg );
-
-    btn = app.CreateButton( "Send Message", 0.4, 0.1);
-    btn.SetMargins( 0, 0.05, 0, 0 );
-    btn.SetOnTouch( SendMessage );
-    lay.AddChild( btn );
-
-    app.AddLayout( lay );
-
-    serv = app.CreateWebServer( 8080 );
-    serv.SetFolder( app.GetAppPath() );
-    serv.SetOnReceive( serv_OnReceive );
-    serv.Start();
-
-    setInterval( ShowConnections, 3000 );
+    app.WriteFile( "Index.html", indexhtml )
+    
+    ip = app.GetIPAddress()
+    app.Alert( ip +":8080", "Type the following address into your browser" )
+    
+    app.PreventWifiSleep()
+    
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    txt = app.CreateText( "No connected clients.", 0.8, 0.3, "AutoScale,MultiLine" )
+    txt.SetTextSize( 22 )
+    lay.AddChild( txt )
+    
+    txtMsg = app.CreateText( "", 0.8, 0.3, "AutoScale,MultiLine" )
+    txtMsg.SetTextSize( 22 )
+    lay.AddChild( txtMsg )
+    
+    btn = app.CreateButton( "Send Message", 0.4, 0.1)
+    btn.SetMargins( 0, 0.05, 0, 0 )
+    btn.SetOnTouch( SendMessage )
+    lay.AddChild( btn )
+    
+    app.AddLayout( lay )
+    
+    serv = app.CreateWebServer( 8080 )
+    serv.SetFolder( app.GetAppPath() )
+    serv.SetOnReceive( serv_OnReceive )
+    serv.Start()
+    
+    setInterval( ShowConnections, 3000 )
 }
 
-function ShowConnections()
-{
-    var clients = serv.GetWebSockClients();
-    var list = [];
+function ShowConnections() {
+    var clients = serv.GetWebSockClients()
+    var list = []
     for( var i = 0; i < clients.length; i++ )
-        list.push(clients[i].remoteAddress);
-
-    if(list.length) txt.SetText( list.join("\n") );
+        list.push(clients[i].remoteAddress)
+    
+    if(list.length) txt.SetText( list.join("\n") )
 }
 
 function SendMessage() {
@@ -314,7 +309,7 @@ function SendMessage() {
 }
 
 function serv_OnReceive( msg, ip ) {
-    txtMsg.SetText( ip + ": " + msg );
+    txtMsg.SetText( ip + ": " + msg )
 }
  */
 

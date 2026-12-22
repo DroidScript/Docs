@@ -113,25 +113,23 @@ Finally you can also **Stop** the recording: <js>rec.Stop();</js>
 
 /**
 @sample Example
-var file = "/sdcard/demofile.wav";
-function OnStart()
-{
-    <b>rec = app.CreateAudioRecorder();
-    rec.SetFile( file );
-    rec.Start();</b>
-
-    app.ShowPopup( "Please speak" );
-    setTimeout( StopRecording, 5000 );
+var file = "/sdcard/demofile.wav"
+function OnStart() {
+    <b>rec = app.CreateAudioRecorder()
+    rec.SetFile( file )
+    rec.Start()</b>
+    
+    app.ShowPopup( "Please speak" )
+    setTimeout( StopRecording, 5000 )
 }
 
-function StopRecording()
-{
-    rec.Stop();
-    app.ShowPopup( "Finished recording. Now playing" );
-
-    ply = app.CreateMediaPlayer();
-    ply.SetFile( file );
-    ply.SetOnReady( ply.Play );
+function StopRecording() {
+    rec.Stop()
+    app.ShowPopup( "Finished recording. Now playing" )
+    
+    ply = app.CreateMediaPlayer()
+    ply.SetFile( file )
+    ply.SetOnReady( ply.Play )
 }
  */
 

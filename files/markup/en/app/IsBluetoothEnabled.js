@@ -19,17 +19,16 @@
 
 /**
 @sample Check Bluetooth Status
-function OnStart()
-{
+function OnStart() {
     <b>var status = app.IsBluetoothEnabled()</b>
-    var state = app.IsBluetoothOn();
-
+    var state = app.IsBluetoothOn()
+    
     app.ShowPopup(
         "Bluetooth is " +
         (status ? "enabled" : "disabled") +
         (status == state ? " and " : " but ") +
         (state ? "on" : "off")
-    );
+    )
 }
  */
 

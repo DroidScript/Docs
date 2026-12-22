@@ -19,10 +19,9 @@
 
 /**
 @sample Check Tablet
-function OnStart()
-{
-	<b>tablet = app.IsTablet();</b>
-	app.Alert( tablet, "Is Tablet:" );
+function OnStart() {
+    <b>tablet = app.IsTablet()</b>
+    app.Alert( tablet, "Is Tablet:" )
 }
  */
 

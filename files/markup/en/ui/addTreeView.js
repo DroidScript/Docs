@@ -7,7 +7,7 @@
  * $$ trv = ui.addTreeView(parent, list, options, width, height) $$
  * @param {uio-Layout} parent The parent layout where to add the TreeView component.
  * @param {Object} [list] An object of the treeview items. See example below.
- * @param {String} [options] A comma separated options. Values can be “MultiSelect”.
+ * @param {String} [options] Comma separated options. Values can be “MultiSelect”.
  * @param {Number} [width] Fraction of the parent width “[0-1]”.
  * @param {Number} [height] Fraction of the parent height “[0-1]”.
  * @returns uio-TreeView
@@ -54,7 +54,7 @@ var items = {
 
 
 /**
-@sample Items with icons
+@sample Items with icons norun
 var items = {
     "Folders": {
         "Music": "music_note",
@@ -216,7 +216,7 @@ var items = {
 
 
     /** ### setOnTouch
-     * Add a on touch handler to the TreeView item when click.
+     * Adds a callback handler for when a TreeView item is touched.
      * $$ trv.setOnTouch( callback ) $$
      * @param {Function} callback The callback function to be called. ---> @arg {String} value The selected tree item. @arg {String} path The complete path of the tree item.
      */
@@ -253,13 +253,11 @@ var items = {
 
 /**
 @sample Basic TreeView
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "Center,ScrollY,FillXY")
-
+        
         // Initialize json object for the treeview items
         var items = {
             "Group 1": {
@@ -287,17 +285,16 @@ class Main extends App
                 }
             }
         }
-
+        
         // Add a treeview component to the main layout
         this.trv = ui.addTreeView(this.main, items, "Primary")
         this.trv.setMargins(0, 5, 0, 0, "rem")
-
+        
         // Add a callback handler when the treeview item is touched
         this.trv.setOnTouch( this.onTouch )
     }
-
-    onTouch(value, path)
-    {
+    
+    onTouch(value, path) {
         ui.showPopup("Value: "+value + " Path: "+path)
     }
 }

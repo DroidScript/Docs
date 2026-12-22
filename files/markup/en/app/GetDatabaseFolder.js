@@ -19,10 +19,9 @@
 
 /**
 @sample Show
-function OnStart()
-{
-    <b>var dir = app.GetDatabaseFolder();</b>
-    app.Alert( dir );
+function OnStart() {
+    <b>var dir = app.GetDatabaseFolder()</b>
+    app.Alert( dir )
 }
  */
 

@@ -7,7 +7,7 @@
  * $$ sel =  ui.addSelect(parent, list, options, width, height) $$
  * @param {uio-Layout} parent The parent layout where to add the control
  * @param {Array} [list] The list of items for the Select options
- * @param {String} [options] A comma separated options.\nSizes: “Small”, “Medium”\nVariant: “Filled”, “Outlined”, “Standard”\nMargin: “Dense”, “Normal”\nUtils: “Required”, “Multiple”, “Radio”, “Disabled”, “AutoFocus”, “FullWidth”
+ * @param {String} [options] Comma separated options.\nSizes: “Small”, “Medium”\nVariant: “Filled”, “Outlined”, “Standard”\nMargin: “Dense”, “Normal”\nUtils: “Required”, “Multiple”, “Radio”, “Disabled”, “AutoFocus”, “FullWidth”
  * @param {Number} [width] Fraction of the parent width “[0-1]”.
  * @param {Number} [height] Fraction of the parent height “[0-1]”.
  * @returns uio-Select
@@ -182,7 +182,7 @@
 
 
     /** ### setOnTouch
-     * Adds a callback handler when an item is touch. This will be fired even if the value does not change.
+     * Adds a callback handler when an item is touched. This will be fired even if the value does not change.
      * $$ sel.setOnTouch( callback ) $$
      * @param {Function} callback The callback function to be called. ---> @arg {String} text The text of the touched item. @arg {Number} index The index of the touched item. @arg {Object} pos The position of the touch event.
      */
@@ -196,14 +196,14 @@
 
 
     /** ### setOnOpen #
-     * Sets a callback function when the menu is open.
+     * Sets a callback function when the menu is opened.
      * $$ sel.setOnOpen( callback ) $$
      * @param {Function} callback The function to be called.
      */
 
 
     /** ### setOnClose
-     * Sets a callback function when the menu dialog is close.
+     * Sets a callback function when the menu dialog is closed.
      * $$ sel.setOnClose( callback ) $$
      * @param {Function} callback The function to be called on select. ---> @arg {String} value The value of the select input.
      */
@@ -297,28 +297,25 @@
 
 /**
 @sample Basic
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize the list items to show
         var items = ["Item 1", "Item 2", "Item 3"]
-
+        
         // Adds a select control to the main layout
         this.sel = ui.addSelect(this.main, items, "", 0.6)
-
+        
         // Set the label text
         this.sel.label = "Select an item"
-
+        
         // Add a callback handler when an item is selected
         this.sel.setOnChange( this.onChange )
     }
-
-    onChange(text, index)
-    {
+    
+    onChange(text, index) {
         ui.showPopup("You choose " + text)
     }
 }
@@ -327,29 +324,26 @@ class Main extends App
 
 /**
 @sample Group title
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize the list items to show
         // The leading colon in each item will render it as group tile
         var items = [":Choices", "Item 1", "Item 2", "Item 3"]
-
+        
         // Adds a select control to the main layout
         this.sel = ui.addSelect(this.main, items, "", 0.6)
-
+        
         // Set the label text
         this.sel.label = "Select an item"
-
+        
         // Add a callback handler when an item is selected
         this.sel.setOnChange( this.onChange )
     }
-
-    onChange(text, index)
-    {
+    
+    onChange(text, index) {
         ui.showPopup("You choose " + text)
     }
 }
@@ -358,27 +352,24 @@ class Main extends App
 
 /**
 @sample Multiple selection
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize list items to show
         var items = ["Item 1", "Item 2", "Item 3"]
-
+        
         // Adds a select control to the main layout
         // Passing `Multiple` option will allow more than one selection
         this.sel = ui.addSelect(this.main, items, "Multiple", 0.6)
         this.sel.label = "Select an item"
-
+        
         // Add a callback handler when an item is selected
         this.sel.setOnChange( this.onChange )
     }
-
-    onChange(items, index)
-    {
+    
+    onChange(items, index) {
         ui.showPopup( "You choose " + items.join(", ") )
     }
 }
@@ -387,28 +378,25 @@ class Main extends App
 
 /**
 @sample Outlined and small
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize list items to show
         var items = ["Item 1", "Item 2", "Item 3"]
-
+        
         // Adds a select control to the main layout
         // Passing `Outlined` option will add a border
         // Passing `Small` option will make the control smaller
         this.sel = ui.addSelect(this.main, items, "Outlined,Small,Secondary", 0.6)
         this.sel.label = "Select an item"
-
+        
         // Add a callback handler when an item is selected
         this.sel.setOnChange( this.onChange )
     }
-
-    onChange(item, index)
-    {
+    
+    onChange(item, index) {
         ui.showPopup( "You choose " + item )
     }
 }
@@ -417,27 +405,24 @@ class Main extends App
 
 /**
 @sample Radiogroup items
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize list items to show
         var items = ["Item 1", "Item 2", "Item 3"]
-
+        
         // Adds a select control to the main layout
         // Passing `Radio` option will render the items as radiogroup
         this.sel = ui.addSelect(this.main, items, "Filled,Radio", 0.6)
         this.sel.label = "Select an item"
-
+        
         // Add a callback handler when an item is selected
         this.sel.setOnChange( this.onChange )
     }
-
-    onChange(item, index)
-    {
+    
+    onChange(item, index) {
         ui.showPopup( "You choose " + item )
     }
 }
@@ -446,26 +431,23 @@ class Main extends App
 
 /**
 @sample Grouped list items
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize list items to show with group tiles
         var items = [":Group 1", "Item 1", "Item 2", ":Group 2", "Another item 1", "Another item 2"]
-
+        
         // Adds a select control to the main layout
         this.sel = ui.addSelect(this.main, items, "Filled", 0.6)
         this.sel.label = "Select an item"
-
+        
         // Add a callback handler when an item is selected
         this.sel.setOnChange( this.onChange )
     }
-
-    onChange(item, index)
-    {
+    
+    onChange(item, index) {
         ui.showPopup( "You choose " + item )
     }
 }
@@ -474,26 +456,23 @@ class Main extends App
 
 /**
 @sample Multiple radiogroup with titles
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize list items to show with group tiles
         var items = [":Group 1", "Item 1", "Item 2", ":Group 2", "Another item 1", "Another item 2"]
-
+        
         // Adds a select control to the main layout
         this.sel = ui.addSelect(this.main, items, "Outlined,Radio,Multiple", 0.6)
         this.sel.label = "Select an item"
-
+        
         // Add a callback handler when an item is selected
         this.sel.setOnChange( this.onChange )
     }
-
-    onChange(items, index)
-    {
+    
+    onChange(items, index) {
         ui.showPopup( "You choose " + items.join(", ") )
     }
 }

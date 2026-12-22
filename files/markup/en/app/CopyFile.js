@@ -20,16 +20,15 @@
 
 /**
 @sample Copy file
-function OnStart()
-{
-    app.WriteFile( "myFile.txt", "Hello World from Write\n", "Append" );
-
-    <b>app.CopyFile("myFile.txt", "/sdcard/myFile.txt");</b>
-
-	if(app.FileExists("/sdcard/myFile.txt"))
-	    app.ShowPopup("myFile exists in /sdcard/!");
+function OnStart() {
+    app.WriteFile( "myFile.txt", "Hello World from Write\n", "Append" )
+    
+    <b>app.CopyFile("myFile.txt", "/sdcard/myFile.txt")</b>
+    
+    if(app.FileExists("/sdcard/myFile.txt"))
+        app.ShowPopup("myFile exists in /sdcard/!")
     else
-	    app.ShowPopup("myFile does not exist in /sdcard/!");
+        app.ShowPopup("myFile does not exist in /sdcard/!")
 }
  */
 

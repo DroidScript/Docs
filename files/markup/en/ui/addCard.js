@@ -32,8 +32,8 @@
     bodyText: string, // long description of the card
     actions: array, // list of icon buttons. can be a list of material-icon fonts if actionType is an “icon”
     actionType: string, // type of action. can be a “button" or "icon”
-    onAction: function, // callback when card actions are clicked. refer to setOnAction method for arguments
-    onHeaderAction: function // callback when header action is clicked. refer to setOnHeaderAction method for arguments
+    onAction: function, // callback when card actions are touched. refer to setOnAction method for arguments
+    onHeaderAction: function // callback when header action is touched. refer to setOnHeaderAction method for arguments
 }
 </js>
  */
@@ -219,14 +219,14 @@
 
 
     /** ### setOnAction
-     * Add a callback function to be called when a card action is click.
+     * Add a callback function to be called when a card action is touched.
      * $$ crd.setOnAction( cb ) $$
      * @param {Function} cb The callback function. ---> @arg {String} icon Material icon. @arg {Number} index The index of the action.
      */
 
 
     /** ### setOnHeaderAction
-     * Add a callback function to be called when the header action icon is click.
+     * Add a callback function to be called when the header action icon is touched.
      * $$ crd.setOnHeaderAction( cb ) $$
      * @param {Function} cb The callback function.
      */
@@ -240,30 +240,27 @@
 
 /**
 @sample Basic Card
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen layout with objects vertically centered
-        this.main = ui.addLayout("main", "Linear", "VCenter,FillXY");
-
+        this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
+        
         // initialize the content of the card
         var content = {
             bodyTitle: "Lizard",
             bodyText: "Lizards are a widespread group of squamate reptiles, with over 6,000 species, ranging across all continents except Antarctica",
             actions: ["Read more"]
-        };
-
-        // Create a card by passing the content object
-        this.crd = ui.addCard(this.main, content, "primary", 0.8);
+        }
         
-        // Add a callback handler when the action is click
+        // Create a card by passing the content object
+        this.crd = ui.addCard(this.main, content, "primary", 0.8)
+        
+        // Add a callback handler when the action is touched
         this.crd.setOnAction( this.onAction )
     }
-
-    onAction(text, i)
-    {
-        ui.showPopup( text );
+    
+    onAction(text, i) {
+        ui.showPopup( text )
     }
 }
  */
@@ -271,13 +268,11 @@ class Main extends App
 
 /**
 @sample Card with media
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // initialize the content of the card
         var content = {
             media: "https://picsum.photos/300/180",
@@ -286,17 +281,16 @@ class Main extends App
             actions: ["favorite", "share"],
             actionType: "icon"
         }
-
+        
         // Create a card by passing the content object
         this.crd = ui.addCard(this.main, content, "primary", 0.8)
         
-        // Add a callback handler when the action is click
+        // Add a callback handler when the action is touched
         this.crd.setOnAction( this.onAction )
     }
-
-    onAction(text, i)
-    {
-        ui.showPopup( text );
+    
+    onAction(text, i) {
+        ui.showPopup( text )
     }
 }
  */
@@ -304,13 +298,11 @@ class Main extends App
 
 /**
 @sample Card with header
-class Main extends App
-{
-   onStart()
-   {
+class Main extends App {
+   onStart() {
        // Create a fullscreen layout with objects vertically centered
        this.main = ui.addLayout("main", "Linear", "VCenter,FillXY,ScrollY")
-
+       
        // initialize the content of the card with header information
        var content = {
            headerTitle: "DroidScript.org",
@@ -323,26 +315,24 @@ class Main extends App
            actions: ["favorite", "share"],
            actionType: "icon"
        }
-
+       
        // Create a card by passing the content object
        this.crd = ui.addCard(this.main, content, "primary", 0.94)
        this.crd.headerAvatarColor = "green"
        
-       // Add a callback handler when the action is click
+       // Add a callback handler when the action is touched
        this.crd.setOnAction( this.onAction )
-
-       // Add a callback handler when header action is click
+       
+       // Add a callback handler when header action is touched
        this.crd.setOnHeaderAction( this.onHeaderAction )
    }
-
-   onAction(text, i)
-   {
-       ui.showPopup( text );
+   
+   onAction(text, i) {
+       ui.showPopup( text )
    }
-
-   onHeaderAction()
-   {
-       ui.showPopup( "Header action is click" );
+   
+   onHeaderAction() {
+       ui.showPopup( "Header action was touched" )
    }
 }
  */
@@ -350,13 +340,11 @@ class Main extends App
 
 /**
 @sample Card with additional controls
-class Main extends App
-{
-   onStart()
-   {
+class Main extends App {
+   onStart() {
        // Create a fullscreen layout with objects vertically centered
        this.main = ui.addLayout("main", "Linear", "VCenter,FillXY,ScrollY")
-
+       
        // initialize the content of the card with header information
        var content = {
            headerTitle: "DroidScript.org",
@@ -369,37 +357,35 @@ class Main extends App
            actions: ["favorite", "share"],
            actionType: "icon"
        }
-
+       
        // Create a card by passing the content object
        this.crd = ui.addCard(this.main, content, "primary", 0.96)
        this.crd.headerAvatarColor = "green"
        
-       // Add a callback handler when the action is click
+       // Add a callback handler when the action is touched
        this.crd.setOnAction( this.onAction )
-
-       // Add a callback handler when header action is click
+       
+       // Add a callback handler when header action is touched
        this.crd.setOnHeaderAction( this.onHeaderAction )
-
+       
        // Add a UI Button
-       this.btn = ui.addButton(this.crd.layout, "Button", "Primary");
-       this.btn.margins = [0, "1rem", 0, "1rem"];
-
+       this.btn = ui.addButton(this.crd.layout, "Button", "Primary")
+       this.btn.margins = [0, "1rem", 0, "1rem"]
+       
        // Add a text component
-       this.txt = ui.addText(this.crd.layout, "This is a UI component text added to a card layout. Below is a checkbox component.");
-
+       this.txt = ui.addText(this.crd.layout, "This is a UI component text added to a card layout. Below is a checkbox component.")
+       
        // Add a checkboxgroup component
        this.ckb = ui.addCheckboxGroup(this.crd.layout, "Mango,Apple,Orange", "Left,Secondary", 1)
        this.ckb.label = "Select fruits"
    }
-
-   onAction(text, i)
-   {
-       ui.showPopup( text );
+   
+   onAction(text, i) {
+       ui.showPopup( text )
    }
-
-   onHeaderAction()
-   {
-       ui.showPopup( "Header action is click" );
+   
+   onHeaderAction() {
+       ui.showPopup( "Header action was touched" )
    }
 }
  */
@@ -417,15 +403,15 @@ def OnStart():
         "bodyText": "Lizards are a widespread group of squamate reptiles, with over 6,000 species, ranging across all continents except Antarctica",
         "actions": ["Read more"]
     }
-
+    
     #Create a card by passing the content object
     crd = ui.addCard(main, content, "primary", 0.8)
-
-    #Add a callback handler when the action is click
-    crd.setOnAction( onAction ) 
     
+    #Add a callback handler when the action is touched
+    crd.setOnAction( onAction ) 
+
 def onAction(text, i):
-	ui.showPopup( text )
+    ui.showPopup( text )
  */
 
 
@@ -436,7 +422,7 @@ from hybrid import ui
 def OnStart():
     #Create a fullscreen layout with objects vertically centered
     main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+    
     #initialize the content of the card
     content = {
         "media": "https://picsum.photos/300/180",
@@ -445,11 +431,11 @@ def OnStart():
         "actions": ["favorite", "share"],
         "actionType": "icon"
     }
-
+    
     #Create a card by passing the content object
     crd = ui.addCard(main, content, "primary", 0.8)
     
-    #Add a callback handler when the action is click
+    #Add a callback handler when the action is touched
     crd.setOnAction( onAction )
 
 def onAction(text, i):
@@ -464,7 +450,7 @@ from hybrid import ui
 def OnStart():
     #Create a fullscreen layout with objects vertically centered
     main = ui.addLayout("main", "Linear", "VCenter,FillXY,ScrollY")
-
+    
     #initialize the content of the card with header information
     content = {
         "headerTitle": "DroidScript.org",
@@ -477,22 +463,22 @@ def OnStart():
         "actions": ["favorite", "share"],
         "actionType": "icon"
     }
-
+    
     #Create a card by passing the content object
     crd = ui.addCard(main, content, "primary", 0.94)
     crd.headerAvatarColor = "green"
     
-    #Add a callback handler when the action is click
+    #Add a callback handler when the action is touched
     crd.setOnAction( onAction )
     
-    #Add a callback handler when header action is click
+    #Add a callback handler when header action is touched
     crd.setOnHeaderAction( onHeaderAction )
 
 def onAction(text, i):
     ui.showPopup( text )
 
 def onHeaderAction():
-    ui.showPopup( "Header action is click" )
+    ui.showPopup( "Header action was touched" )
  */
 
 
@@ -503,7 +489,7 @@ from hybrid import ui
 def OnStart():
     #Create a fullscreen layout with objects vertically centered
     main = ui.addLayout("main", "Linear", "VCenter,FillXY,ScrollY")
-
+    
     #Initialize the content of the card with header information
     content = {
         "headerTitle": "DroidScript.org",
@@ -516,24 +502,24 @@ def OnStart():
         "actions": ["favorite", "share"],
         "actionType": "icon"
     }
-
+    
     #Create a card by passing the content object
     crd = ui.addCard(main, content, "primary", 0.96)
     crd.headerAvatarColor = "green"
     
-    #Add a callback handler when the action is click
+    #Add a callback handler when the action is touched
     crd.setOnAction( onAction )
-
-    #Add a callback handler when header action is click
+    
+    #Add a callback handler when header action is touched
     crd.setOnHeaderAction( onHeaderAction )
-
+    
     #Add a UI Button
     btn = ui.addButton(crd.layout, "Button", "Primary")
     btn.margins = [0, "1rem", 0, "1rem"]
-
+    
     #Add a text component
     txt = ui.addText(crd.layout, "This is a UI component text added to a card layout. Below is a checkbox component.")
-
+    
     #Add a checkboxgroup component
     ckb = ui.addCheckboxGroup(crd.layout, "Mango,Apple,Orange", "Left,Secondary", 1)
     ckb.label = "Select fruits"
@@ -542,7 +528,7 @@ def onAction(text, i):
     ui.showPopup( text )
 
 def onHeaderAction():
-    ui.showPopup( "Header action is click" )
+    ui.showPopup( "Header action was touched" )
  */
 
 

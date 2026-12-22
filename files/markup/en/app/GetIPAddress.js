@@ -17,10 +17,9 @@
 
 /**
 @sample Show Device IP
-function OnStart()
-{
-    var ip = app.GetIPAddress();
-    app.Alert( ip );
+function OnStart() {
+    var ip = app.GetIPAddress()
+    app.Alert( ip )
 }
  */
 

@@ -28,11 +28,10 @@ Be careful when using this method without doevents in your code as Android quick
 
 /**
 @sample Synchronous delay
-function OnStart()
-{
+function OnStart() {
     alert( "Press Ok to start the delay." )
-    <b>app.Wait( 5 );</b>
-    app.ShowPopup( "Done." );
+    <b>app.Wait( 5 )</b>
+    app.ShowPopup( "Done." )
 }
  */
 

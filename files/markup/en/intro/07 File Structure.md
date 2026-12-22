@@ -28,24 +28,23 @@ app.[SetAppLanguage](../app/SetAppLanguage.htm#Example) method and the T() funct
 file called 'lang.json' in your app that looks like this:-
 <sample lang.json norun>
 {
-	"langs": [ "English", "Deutsch", "Español" ],
-
-	"codes": { "english":"en", "deutsch":"de", "español":"es" },
-
-	"trans" :
-	{
-		"SelectLang" : {
-			"en":"Please select your prefered language from the 'Settings' menu",
-			"de":"Bitte wähle deine Sprache in den 'Einstellungen' aus",
-			"es":"Selecciona tu idioma preferido en el menú 'Settings'"
-		},
-
-		"PrivacyPolicy" : {
-			"en":"Privacy Policy",
-			"de":"Datenschutzerklärung",
-			"es":"Política de Privacidad"
-		}
-	}
+    "langs": [ "English", "Deutsch", "Español" ],
+    
+    "codes": { "english":"en", "deutsch":"de", "español":"es" },
+    
+    "trans" : {
+        "SelectLang" : {
+            "en":"Please select your prefered language from the 'Settings' menu",
+            "de":"Bitte wähle deine Sprache in den 'Einstellungen' aus",
+            "es":"Selecciona tu idioma preferido en el menú 'Settings'"
+        },
+        
+        "PrivacyPolicy" : {
+            "en":"Privacy Policy",
+            "de":"Datenschutzerklärung",
+            "es":"Política de Privacidad"
+        }
+    }
 }
 </sample lang.json>
 <sample Python lang.json norun>
@@ -82,22 +81,21 @@ This file is used for signing apks. It is **STRONGLY** recomended that you backu
 ### build.json
 
 If you create a file called 'build.json' at the top level of your project, then you will be able to control certain aspects of the APK build process, such as the 'minSdkVersion' setting in the manifest, which sets the minimum version of Android that your app will run on.
-<sample build.json>
+<sample build.json norun>
 {
-	"manifest":
-	{
-		"minSdkVersion": 23,
-		"targetSdkVersion": 28,
-		"debuggable": false,
-		"removePermissions": "WRITE\_EXTERNAL\_STORAGE",
-		"homeScreen": false,
-		"noPermsAction": "default",
-		"pathPattern": ".*\.png,.*\.jpg"
-	},
-	"autoPermissions": true
+    "manifest": {
+        "minSdkVersion": 23,
+        "targetSdkVersion": 28,
+        "debuggable": false,
+        "removePermissions": "WRITE\_EXTERNAL\_STORAGE",
+        "homeScreen": false,
+        "noPermsAction": "default",
+        "pathPattern": ".*\.png,.*\.jpg"
+    },
+    "autoPermissions": true
 }
 </sample build.json>
-<sample Python build.json>
+<sample Python build.json norun>
 {
 	"manifest":
 	{
@@ -128,16 +126,15 @@ See the '**Shared Data**' and '**Receive Intent**' samples in DroidScript for de
 
 The '**debuggable**' setting is intended for advanced users and allows your installed app to be debugged via the Android Debug Bridge. This setting defaults to false and should never be set to true in public releases of your app.
 
-<sample minimal build.json>
+<sample minimal build.json norun>
 {
-	"manifest":
-	{
-		"minSdkVersion": 23,
-		"targetSdkVersion": 28
-	}
+    "manifest": {
+        "minSdkVersion": 23,
+        "targetSdkVersion": 28
+    }
 }
 </sample minimal build.json>
-<sample Python minimal build.json>
+<sample Python minimal build.json norun>
 {
 	"manifest":
 	{

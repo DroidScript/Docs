@@ -25,17 +25,15 @@ See Also: @Include
 @sample Import pocketbase
 app.Import( "PocketBase", "https://cdn.jsdelivr.net/gh/pocketbase/js-sdk/dist/pocketbase.es.js" )
 
-async function OnStart()
-{
+async function OnStart() {
     try {
         var pb = new PocketBase('https://${username}-db.droidscript.cloud')
-   
+        
         const records = await pb.collection('people').getFullList({
             sort: '-created',
         })
         alert( JSON.stringify(records) )
-    }
-    catch( e ) {
+    } catch( e ) {
         console.error( e )
     }
 }

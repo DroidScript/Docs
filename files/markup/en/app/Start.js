@@ -23,9 +23,8 @@
 </head>
 
 <script>
-    function OnStart()
-    {
-        app.ShowPopup( "HTML Rocks!" );
+    function OnStart() {
+        app.ShowPopup( "HTML Rocks!" )
     }
 </script>
 

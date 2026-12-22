@@ -230,7 +230,7 @@ Note: Don't forget to add permission to “Camera" and/or "Microphone” when yo
 
 
     /** ### setOnError
-     * Add a callback handler when an error occured.
+     * Add a callback handler when an error occurs.
      * @param {function} cb The callback function to be called. ---> @arg {string} error The error message.
      */
 
@@ -304,25 +304,23 @@ cfg.Portrait
 _AddPermissions("Camera")
 
 //Main class for the app
-class Main extends App
-{
+class Main extends App {
     //Called when app starts
-    onStart()
-    {
+    onStart() {
         //Create a main layout of type Frame
         this.main = ui.addLayout("main", "Frame", "FillXY")
-
-		//Add a camera view that fills the parent width and height
-		//The Fill option makes the image preview fills the entire camera view, otherwise the actual resolution will be viewed.
+        
+        //Add a camera view that fills the parent width and height
+        //The Fill option makes the image preview fills the entire camera view, otherwise the actual resolution will be viewed.
         this.cam = ui.addCameraView(this.main, "Fill", 1, 1)
-
-		//Create a horizontal layout that will be displayed in the bottom of the screen
+        
+        //Create a horizontal layout that will be displayed in the bottom of the screen
         this.layBtm = ui.addLayout(this.main, "Linear", "Horizontal,Vcenter", 1, 0.1)
         this.layBtm.childSpacing = "Between"
         this.layBtm.setPosition(0, 0.9)
         this.layBtm.padding = [1, null, 1, null, "rem"]
-
-		//Create a camera switch toggle icon at the left
+        
+        //Create a camera switch toggle icon at the left
         this.toggleCam = ui.addButton(this.layBtm, "flip_camera_android", "icon")
         this.toggleCam.textColor = "#fff"
         this.toggleCam.setOnTouch( this.onSwitchCam )
@@ -339,8 +337,8 @@ class Main extends App
         this.prevImg.setSize(2.5, 2.5, "rem")
         this.prevImg.cornerRadius = "50%"
         this.prevImg.backColor = "black"
-
-		//Start the camera preview
+        
+        //Start the camera preview
         this.cam.startPreview()
     }
     
@@ -377,25 +375,23 @@ cfg.Portrait
 _AddPermissions("Camera")
 
 //Main class for the app
-class Main extends App
-{
+class Main extends App {
     //Called when app starts
-    onStart()
-    {
+    onStart() {
         this.time = 0
-
+        
         //Create a main layout of type Frame
         this.main = ui.addLayout("main", "Absolute", "FillXY")
-
-		//Add a camera view that fills the parent width and height
-		//The Fill option makes the image preview fills the entire camera view, otherwise the actual resolution will be viewed.
+        
+        //Add a camera view that fills the parent width and height
+        //The Fill option makes the image preview fills the entire camera view, otherwise the actual resolution will be viewed.
         this.cam = ui.addCameraView(this.main, "Fill,Video", 1, 1)
         
         this.timer = ui.addText(this.main, "", "Center,Caption", 1)
         this.timer.textColor = "#fff"
         this.timer.setPosition(0, 0.025)
-
-		//Create a horizontal layout that will be displayed in the bottom of the screen
+        
+        //Create a horizontal layout that will be displayed in the bottom of the screen
         this.layBtm = ui.addLayout(this.main, "Linear", "Horizontal", 1, 0.1)
         this.layBtm.setPosition(0, 0.9)
         
@@ -404,8 +400,8 @@ class Main extends App
         this.vidBtn.textColor = "#fff"
         this.vidBtn.iconSize = "2.5rem"
         this.vidBtn.setOnTouch( this.handleRecord )
-
-		//Start the camera preview
+        
+        //Start the camera preview
         this.cam.startPreview()
     }
     
@@ -440,7 +436,7 @@ class Main extends App
         
         //Save the video data
         app.WriteFile(path, data, "base64")
-
+        
         ui.showPopup( "Video has been saved!" )
     }
 }

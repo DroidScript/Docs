@@ -18,9 +18,8 @@
 
 /**
 @sample Sleep and Wake
-function OnStart()
-{
-    <b>app.GoToSleep();</b>
+function OnStart() {
+    <b>app.GoToSleep()</b>
     setTimeout("app.WakeUp()", 5000)
 }
  */

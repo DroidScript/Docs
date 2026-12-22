@@ -18,25 +18,22 @@
 
 /**
 @sample Choose Phone Number
-function OnStart()
-{
-    lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-	btnChoose = app.CreateButton( "Choose Phone", 0.5, 0.1 );
-	btnChoose.SetOnTouch( btnChoose_OnTouch );
-	lay.AddChild( btnChoose );
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    btnChoose = app.CreateButton( "Choose Phone", 0.5, 0.1 )
+    btnChoose.SetOnTouch( btnChoose_OnTouch )
+    lay.AddChild( btnChoose )
+    
+    app.AddLayout( lay )
 }
 
-function btnChoose_OnTouch()
-{
-	<b>app.ChooseContact( "phone", OnPhoneChoose );</b>
+function btnChoose_OnTouch() {
+    <b>app.ChooseContact( "phone", OnPhoneChoose )</b>
 }
 
-function OnPhoneChoose( name, number )
-{
-     app.ShowPopup( name + " " + number );
+function OnPhoneChoose( name, number ) {
+     app.ShowPopup( name + " " + number )
 }
  */
 
@@ -44,25 +41,22 @@ function OnPhoneChoose( name, number )
 
 /**
 @sample Choose Email Address
-function OnStart()
-{
-    lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-	btnChoose = app.CreateButton( "Choose Email", 0.5, 0.1 );
-	btnChoose.SetOnTouch( btnChoose_OnTouch );
-	lay.AddChild( btnChoose );
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    btnChoose = app.CreateButton( "Choose Email", 0.5, 0.1 )
+    btnChoose.SetOnTouch( btnChoose_OnTouch )
+    lay.AddChild( btnChoose )
+    
+    app.AddLayout( lay )
 }
 
-function btnChoose_OnTouch()
-{
-	<b>app.ChooseContact( "email", OnEmailChoose );</b>
+function btnChoose_OnTouch() {
+    <b>app.ChooseContact( "email", OnEmailChoose )</b>
 }
 
-function OnEmailChoose( name, email )
-{
-     app.ShowPopup( name + " " + email );
+function OnEmailChoose( name, email ) {
+     app.ShowPopup( name + " " + email )
 }
  */
 

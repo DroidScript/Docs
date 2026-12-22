@@ -7,7 +7,7 @@
  * $$ apb = ui.addAppBar(parent, title, options, width, height) $$
  * @param {uio-Layout} parent The parent layout where to add the AppBar
  * @param {String} title The title text of the appbar
- * @param {String} [options] A comma separated options.\nMenu icon: “Menu” \nTheme Color: “Primary”, “Secondary”, “Transparent”, “Inherit”, “Default”\nPosition: “Absolute”, “Static”, “Fixed”, “Relative”
+ * @param {String} [options] Comma separated options.\nMenu icon: “Menu” \nTheme Color: “Primary”, “Secondary”, “Transparent”, “Inherit”, “Default”\nPosition: “Absolute”, “Static”, “Fixed”, “Relative”
  * @param {Number} [width] Fraction of the parent width “[0-1]”
  * @param {Number} [height] Fraction of the parent height “[0-1]”
  * @returns uio-AppBar
@@ -24,6 +24,7 @@
 	 * @prop {String} icon Sets or returns the icon of the menu button.
 	 * @prop {Object} layout Returns the right layout of the appbar where you can add controls.
      * @prop {Boolean} menu Sets or returns whether the appbar has menu button. 
+     * @prop {Array} actions Sets or returns the action icons at the right of the appbar: material icon names or image paths, as an array or a comma separated string.
      * @prop {Number} cornerRadius Sets or returns the corner radius of the accordion panel. You can also pass an array of the form “[tl, tr, bl, br]”. See “setCornerRadius” for customization.
 	 */
 
@@ -172,14 +173,21 @@
 
 
     /** ### setOnTouch
-     * Adds a callback handler when the component is touch.
+     * Adds a callback handler when the component is touched.
      * $$ apb.setOnTouch( callback ) $$
      * @param {Function} callback The callback function to be called. ---> @arg {Object} pos The position of the touch event.
      */
 
 
+    /** ### setOnAction
+     * Sets a function to be called when the user touches one of the action icons.
+	 * $$ apb.setOnAction( callback ) $$
+     * @param {Function} callback The function to be called. ---> @arg {String} icon The icon of the action. @arg {Number} index The index of the action. @arg {Object} pos The position of the touch event.
+     */
+
+
     /** ### setOnMenu
-     * Sets a function to be called when the user clicks the menu.
+     * Sets a function to be called when the user touches the menu.
 	 * $$ apb.setOnMenu( callback ) $$
      * @param {Function} callback The function to be called. ---> @arg {Object} pos The position of the touch event.
      */
@@ -211,16 +219,14 @@
 
 /**
 @sample Basic AppBar
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen linear layout with objects align Top and Center
         this.main = ui.addLayout("main", "Linear", "Top,Center", 1, 1)
-
+        
         // Adds an appbar to the layout
         this.apb = ui.addAppBar(this.main, "My App", "", 1)
-
+        
         // Adds a button control with margins 1/10 of the parent width.
         this.btn = ui.addButton(this.main, "Button")
         this.btn.margins = 0.1
@@ -231,25 +237,23 @@ class Main extends App
 
 /**
 @sample Fixed appbar with drawer
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen linear layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
-
+        
         // Add an appbar to the layout
         this.apb = ui.addAppBar(this.main, "My app", "Menu,Fixed", 1)
-
+        
         // Add a callback handler to show the drawer onMenu event
         this.apb.setOnMenu( this.showDrawer )
-
+        
         // Add a drawer layout
         this.drawLay = ui.addLayout(null, "Linear", "Top")
-
+        
         // Add a drawer to the app and pass the drawer layout
         this.drawer = ui.addDrawer(this.drawLay, "left", 0.7)
-
+        
         // Add a list to the drawer layout. See `List` component for customization.
         let lst = [
             ["folder", "Folders"],
@@ -258,21 +262,19 @@ class Main extends App
         ]
         this.lstMenu = ui.addList(this.drawLay, lst, "Icon", 1 )
         this.lstMenu.label = "Main navigation"
-
+        
         // Add a callback handler to the list onTouch event
         this.lstMenu.setOnTouch( this.onTouch )
     }
-
-    showDrawer()
-    {
+    
+    showDrawer() {
         this.drawer.show()
     }
-
-    onTouch( title )
-    {
+    
+    onTouch( title ) {
         // Set the appbar text with the selected list item
         this.apb.text = title
-
+        
         // Close the drawer
         this.drawer.hide()
     }
@@ -282,32 +284,24 @@ class Main extends App
 
 /**
 @sample Appbar with actions
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "Top,Center", 1, 1)
-
+        
         this.apb = ui.addAppBar(this.main, "My App", "Menu,Primary")
         this.apb.setOnMenu( this.showDrawer )
-    
-        // Add an icon buttons to the appbar with onTouch callbacks
-        this.btn1 = ui.addButton(this.apb.layout, "mail", "icon")
-        this.btn1.setOnTouch(() => { ui.showPopup("Messages", "Bottom") })
-
-        this.btn2 = ui.addButton(this.apb.layout, "person", "icon")
-        this.btn2.setOnTouch(() => { ui.showPopup("Account", "Bottom") })
-
-        this.btn3 = ui.addButton(this.apb.layout, "more_vert", "icon")
-        this.btn3.setOnTouch(() => { ui.showPopup("More options", "Bottom") })
-    
+        
+        // Add action icons to the appbar and a callback for when one is touched
+        this.apb.actions = ["mail", "person", "more_vert"]
+        this.apb.setOnAction( this.onAction )
+        
         // Adds a drawer layout
         this.drawLay = ui.addLayout(null, "Linear", "Top")
-
+        
         // Adds a drawer to the app and pass the drawer layout
         this.drawer = ui.addDrawer(this.drawLay, "left", 0.7)
-
+        
         // Adds a list to the drawer layout. See `List` component for customization.
         let lst = [
             ["folder", "Folders"],
@@ -316,21 +310,25 @@ class Main extends App
         ]
         this.lstMenu = ui.addList(this.drawLay, lst, "Icon", 1 )
         this.lstMenu.label = "Main navigation"
-
+        
         // Add a callback handler to the list onTouch event
         this.lstMenu.setOnTouch( this.onTouch )
     }
-
-    showDrawer()
-    {
+    
+    showDrawer() {
         this.drawer.show()
     }
-
-    onTouch( title )
-    {
+    
+    onAction( icon ) {
+        // Show a popup named after the touched icon
+        const names = { mail: "Messages", person: "Account", more_vert: "More options" }
+        ui.showPopup( names[icon], "Bottom" )
+    }
+    
+    onTouch( title ) {
         // Set the appbar text with the selected list item
         this.apb.text = title
-
+        
         // Close the drawer
         this.drawer.hide()
     }
@@ -340,59 +338,50 @@ class Main extends App
 
 /**
 @sample Appbar with search field
-class Main extends App
-{
-   onStart()
-   {
+class Main extends App {
+   onStart() {
         this.show = false
        // Creates a fullscreen layout with objects vertically centered.
        this.main = ui.addLayout("main", "Linear", "Top,FillXY")
-
+       
        // Add an appbar to the main layout with menu icon
        this.apb = ui.addAppBar(this.main, "My app", "Default,Menu")
-
-       // Add a callback handler when the menu icon is click
-   	   this.apb.setOnMenu( this.onMenu )
+       
+       // Add a callback handler when the menu icon is touched
+          this.apb.setOnMenu( this.onMenu )
        
        // Adds a textfield to the appbar
        this.tfd = ui.addTextField(this.apb.layout, "", "Search,Small", 0.9)
        this.tfd.placeholder = "Search"
        this.tfd.hide()
-
+       
        // Add a search icon button to the appbar
        this.searchBtn = ui.addButton(this.apb.layout, "search", "icon")
-
-       // Add a callback handler when the search button is click
+       
+       // Add a callback handler when the search button is touched
        this.searchBtn.setOnTouch( this.showSearchField )
    }
     
-    onMenu()
-    {
+    onMenu() {
         // Close the textfield if it is shown
-        if( this.show )
-        {
-			this.closeSearchField()
+        if( this.show ) {
+            this.closeSearchField()
         }
     }
-
-    showSearchField()
-    {
+    
+    showSearchField() {
         // Display textfield if not shown
-        if( !this.show )
-        {
+        if( !this.show ) {
             this.tfd.show()
             this.apb.text = ""
             this.apb.icon = "arrow_back"
-            this.show = true;
-        }
-        else
-        {
+            this.show = true
+        } else {
             ui.showPopup("Search for "+this.tfd.text)
         }
     }
     
-    closeSearchField()
-    {
+    closeSearchField() {
         this.tfd.hide()
         this.apb.text = "My app"
         this.apb.icon = "menu"
@@ -472,26 +461,20 @@ def OnStart():
     global drawer, apb
     # Creates a fullscreen layout with objects vertically centered
     main = ui.addLayout("main", "Linear", "Top,Center", 1, 1)
-
+    
     apb = ui.addAppBar(main, "My App", "Menu,Primary")
     apb.setOnMenu( showDrawer )
-
-    # Add an icon buttons to the appbar with onTouch callbacks
-    btn1 = ui.addButton(apb.layout, "mail", "icon")
-    btn1.setOnTouch(lambda event: ui.showPopup("Messages", "Bottom"))
-
-    btn2 = ui.addButton(apb.layout, "person", "icon")
-    btn2.setOnTouch(lambda event: ui.showPopup("Account", "Bottom"))
-
-    btn3 = ui.addButton(apb.layout, "more_vert", "icon")
-    btn3.setOnTouch(lambda event: ui.showPopup("More options", "Bottom"))
-
+    
+    # Add action icons to the appbar and a callback for when one is touched
+    apb.actions = ["mail", "person", "more_vert"]
+    apb.setOnAction( onAction )
+    
     # Adds a drawer layout
     drawLay = ui.addLayout(None, "Linear", "Top")
-
+    
     # Adds a drawer to the app and pass the drawer layout
     drawer = ui.addDrawer(drawLay, "left")
-
+    
     # Adds a list to the drawer layout. See `List` component for customization.
     lst = [
         ["folder", "Folders"],
@@ -500,17 +483,22 @@ def OnStart():
     ]
     lstMenu = ui.addList(drawLay, lst, "Icon", 1 )
     lstMenu.label = "Main navigation"
-
+    
     # Add a callback handler to the list onTouch event
     lstMenu.setOnTouch( onTouch )
 
 def showDrawer( ev ):
     drawer.show()
 
+def onAction(icon, index, event):
+    # Show a popup named after the touched icon
+    names = { "mail": "Messages", "person": "Account", "more_vert": "More options" }
+    ui.showPopup( names[icon], "Bottom" )
+
 def onTouch(title, body, icon, action, index, event):
     # Set the appbar text with the selected list item
     apb.text = title
-
+    
     # Close the drawer
     drawer.hide()
  */
@@ -524,19 +512,19 @@ def OnStart():
     global tfd, searchBtn
     # Creates a fullscreen layout with objects vertically centered.
     main = ui.addLayout("main", "Linear", "Top", 1, 1)
-
+    
     # Add an appbar to the main layout
     apb = ui.addAppBar(main, "My app", "Default")
-
+    
     # Adds a textfield to the appbar
     tfd = ui.addTextField(apb.layout, "", "Search,Outlined,Small", "10rem")
     tfd.placeholder = "Search"
     tfd.hide()
-
+    
     # Add a search icon button to the appbar
     searchBtn = ui.addButton(apb.layout, "search", "icon")
-
-    # Add a callback handler when the button is click
+    
+    # Add a callback handler when the button is touched
     searchBtn.setOnTouch( showSearchField )
 
 def showSearchField(event):

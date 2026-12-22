@@ -7,7 +7,7 @@
  * $$ sld = ui.addSlider(parent, value, options, width, height) $$
  * @param {uio-Layout} parent The layout where to add the Slider Component.
  * @param {Number} value The initial value of the Slider. Value must be between “0-100”, the default min and max values.
- * @param {String} [options] A comma separated options.\nTheme Color: “Primary”, “Secondary”\nOrientation: “Horizontal”, “Vertical”\nTrack: “Normal”, “Inverted”, “False”
+ * @param {String} [options] Comma separated options.\nTheme Color: “Primary”, “Secondary”\nOrientation: “Horizontal”, “Vertical”\nTrack: “Normal”, “Inverted”, “False”
  * @param {Number} [width] Fraction of the parent width “[0-1]”.
  * @param {Number} [height] Fraction of the parent height “[0-1]”.
  * @returns uio-Slider
@@ -172,7 +172,7 @@
 
 
     /** ### setOnTouch
-     * Adds an event handler when the Slider component is touch.
+     * Adds an event handler when the Slider component is touched.
      * $$ sld.setOnTouch( callback ) $$
      * @param {Function} callback The callback function to be called. ---> @arg {Object} pos The position of the touch event.
      */
@@ -224,26 +224,23 @@
 
 /**
 @sample Basic slider
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Add text to display slider value
         this.txt = ui.addText(this.main, "Value: 10")
-
+        
         // Add a slider control to the main layout with an initial value of 10
         this.sld = ui.addSlider(this.main, 10, "", 0.7)
-
+        
         // Add a callback handler when the value of the slider changes
         this.sld.setOnChange( this.onChange )
-
+    
     }
-
-    onChange( value )
-    {
+    
+    onChange( value ) {
         this.txt.text = "Value : " + value
     }
 }
@@ -252,31 +249,28 @@ class Main extends App
 
 /**
 @sample Slider steps and marks
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Add a text control to show the selected value
         this.txt = ui.addText(this.main, "Value is 10")
-
+        
         // Add a slider control to the main layout with an initial value of 10
         this.sld = ui.addSlider(this.main, 10, "", 0.7)
-
+        
         // Set the step to 10
         this.sld.step = 10
-
+        
         // Add marks for every step
         this.sld.marks = true
-
+        
         // Add a callback handler when the value of the slider changes
         this.sld.setOnSelect( this.onSelect )
     }
-
-    onSelect( value )
-    {
+    
+    onSelect( value ) {
         this.txt.text = "Value is " + value
     }
 }
@@ -285,36 +279,33 @@ class Main extends App
 
 /**
 @sample Slider with custom step marks
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Add a text control to show the selected value
         this.txt = ui.addText(this.main, "Value is 10")
         this.txt.margins = 0.02
-
+        
         // Add a slider control to the main layout with an initial value of 10
         this.sld = ui.addSlider(this.main, 10, "Primary", 0.7)
-
+        
         // Set the step to 10
         this.sld.step = 10
-
+        
         // Add custom marks for values at 10, 40 and 60
         this.sld.marks = [
             { label: "First", value: 10 },
             { label: "Second", value: 40 },
             { label: "Third", value: 60 }
         ]
-
+        
         // Add a callback handler when the value of the slider changes
         this.sld.setOnSelect( this.onSelect )
     }
-
-    onSelect( value )
-    {
+    
+    onSelect( value ) {
         this.txt.text = "Value is " + value
     }
 }
@@ -323,25 +314,22 @@ class Main extends App
 
 /**
 @sample Vertical slider
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Add text to display slider value
         this.txt = ui.addText(this.main, "Value: 10")
-
+        
         // Add a vertical slider control to the main layout
         this.sld = ui.addSlider(this.main, 10, "Vertical,Primary", 0.2, 0.7)
-
+        
         // Add a callback handler when the value of the slider changes
         this.sld.setOnChange( this.onChange )
     }
-
-    onChange( value )
-    {
+    
+    onChange( value ) {
         this.txt.text = "Value : " + value
     }
 }

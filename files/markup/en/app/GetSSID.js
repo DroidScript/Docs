@@ -19,10 +19,9 @@
 
 /**
 @sample Show SSID
-function OnStart()
-{
-    var ssid = app.GetSSID();
-    app.Alert( ssid );
+function OnStart() {
+    var ssid = app.GetSSID()
+    app.Alert( ssid )
 }
  */
 

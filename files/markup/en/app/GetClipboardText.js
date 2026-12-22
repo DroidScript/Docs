@@ -19,10 +19,9 @@
 
 /**
 @sample show latest clipboard text
-function OnStart()
-{
-    <b>var text = app.GetClipboardText();</b>
-    app.Alert( text );
+function OnStart() {
+    <b>var text = app.GetClipboardText()</b>
+    app.Alert( text )
 }
  */
 

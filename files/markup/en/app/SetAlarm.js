@@ -22,17 +22,15 @@
 
 /**
 @sample Set Alarm
-function OnStart()
-{
-    <b>var now = Date.now();
-    app.SetAlarm( "Set", 1234, OnAlarm, Date.now() + 3000 );</b>
+function OnStart() {
+    <b>var now = Date.now()
+    app.SetAlarm( "Set", 1234, OnAlarm, Date.now() + 3000 )</b>
     // app.ToBack();
     // app.Exit();
 }
 
-function OnAlarm( id )
-{
-    app.ShowPopup( "Got Alarm: id = " + id );
+function OnAlarm( id ) {
+    app.ShowPopup( "Got Alarm: id = " + id )
 }
  */
 

@@ -19,10 +19,9 @@
 
 /**
 @sample Show External Folder
-function OnStart()
-{
-    <b>var dir = app.GetExternalFolder();</b>
-    app.Alert( dir );
+function OnStart() {
+    <b>var dir = app.GetExternalFolder()</b>
+    app.Alert( dir )
 }
  */
 

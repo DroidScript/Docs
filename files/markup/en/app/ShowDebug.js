@@ -20,19 +20,17 @@
 
 /**
 @sample Debug Overlay
-function OnStart()
-{
-	lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-	tgl = app.AddToggle( lay, "Toggle Debug", -1, 0.1 );
-	tgl.SetOnTouch( ShowDebug );
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    tgl = app.AddToggle( lay, "Toggle Debug", -1, 0.1 )
+    tgl.SetOnTouch( ShowDebug )
+    
+    app.AddLayout( lay )
 }
 
-function ShowDebug( show )
-{
-    <b>app.ShowDebug( show );</b>
+function ShowDebug( show ) {
+    <b>app.ShowDebug( show )</b>
 }
  */
 
@@ -40,28 +38,25 @@ function ShowDebug( show )
 
 /**
 @sample Debug Dialog
-function OnStart()
-{
-	lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-	tgl = app.AddButton( lay, "Show Debug Dialog", -1, 0.1 );
-	tgl.SetOnTouch( ShowDebug );
-
-    app.EnableBackKey( false );
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    tgl = app.AddButton( lay, "Show Debug Dialog", -1, 0.1 )
+    tgl.SetOnTouch( ShowDebug )
+    
+    app.EnableBackKey( false )
+    app.AddLayout( lay )
 }
 
-function ShowDebug()
-{
-    <b>app.ShowDebug( true, "dialog" );</b>
-    app.ShowPopup( "Press [BACK] to close." );
+function ShowDebug() {
+    <b>app.ShowDebug( true, "dialog" )</b>
+    app.ShowPopup( "Press [BACK] to close." )
 }
 
-function OnBack()
-{
-	if( app.IsDebugVisible() ) {
-	    app.ShowDebug( false );
-	}
+function OnBack() {
+    if( app.IsDebugVisible() ) {
+        app.ShowDebug( false )
+    }
 }
  */
 

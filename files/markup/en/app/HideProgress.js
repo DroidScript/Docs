@@ -17,10 +17,9 @@
 
 /**
 @sample Show and Hide Progress
-function OnStart()
-{
-	<b>app.ShowProgress( "Loading..." );
-	setTimeout( "app.HideProgress()", 3000 );</b>
+function OnStart() {
+    <b>app.ShowProgress( "Loading..." )
+    setTimeout( "app.HideProgress()", 3000 )</b>
 }
  */
 

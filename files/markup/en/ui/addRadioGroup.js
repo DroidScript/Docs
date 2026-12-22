@@ -7,7 +7,7 @@
  * $$ rdg = ui.addRadioGroup(parent, list, options, width, height) $$
  * @param {uio-Layout} parent The parent where to add the RadioGroup component.
  * @param {Array} [list] The list items array.
- * @param {String} [options] A comma separated options.\nRadio Sizes: “Small”, “Medium”\nTheme Colors: “Primary”, “Secondary”, Default\nOrientation: “Horizontal”, “Vertical”\nIcon Position: “Left”, “Right”\nContainer: “Elevated”, “Outlined”\nCorner: “Square”\nUtils: “Required”
+ * @param {String} [options] Comma separated options.\nRadio Sizes: “Small”, “Medium”\nTheme Colors: “Primary”, “Secondary”, Default\nOrientation: “Horizontal”, “Vertical”\nIcon Position: “Left”, “Right”\nContainer: “Elevated”, “Outlined”\nCorner: “Square”\nUtils: “Required”
  * @param {Number} [width] Fraction of the parent width “[0-1]”.
  * @param {Number} [height] Fraction of the parent height “[0-1]”.
  * @returns uio-RadioGroup
@@ -190,7 +190,7 @@
 
 
     /** ### setOnTouch
-     * Adds a callback function when an item is click.
+     * Adds a callback function when an item is touched.
      * $$ rdg.setOnTouch( callback ) $$
      * @param {Function} callback The callback function to be called. ---> @arg {Boolean} checked The checked state of the radio item. @arg {String} label The radio item label text. @arg {Number} index  The index of the radio item. @arg {Object} pos The position of the touch event.
      */
@@ -286,7 +286,7 @@
 
 
     /** ### setOnContextMenu
-     * Adds a callback function on right click.
+     * Adds a callback function for a long press or right click.
      * $$ rdg.setOnContextMenu( callback ) $$
      * @param {Function} callback The callback function to be called on context menu event or right click event. ---> @arg {String} label The list item label text. @arg {Number} index The index of the corresponding radio item. @arg {Object} pos The position of the touch event.
      */
@@ -322,25 +322,22 @@
 
 /**
 @sample Basic radiogroup
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize list items to show
         var items = ["Item 1", "Item 2", "Item 3"]
-
+        
         // Add a radiogroup control to the main layout
         this.rdg = ui.addRadioGroup(this.main, items)
-
+        
         // Add a callback handler when the value changes
         this.rdg.setOnChange( this.onChange )
     }
-
-    onChange(text, index)
-    {
+    
+    onChange(text, index) {
         ui.showPopup("You choose " + text)
     }
 }
@@ -349,31 +346,28 @@ class Main extends App
 
 /**
 @sample Elevated secondary radiogroup
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize list items to show
         var items = ["Item 1", "Item 2", "Item 3"]
-
+        
         // Add an elevated radiogroup control to the main layout
         this.rdg = ui.addRadioGroup(this.main, items, "Elevated,Secondary", 0.6)
-
+        
         // Set the label text of the radiogroup
         this.rdg.label = "Select one"
-
+        
         // Set the elevation depth
         this.rdg.elevation = 4
-
+        
         // Add a callback handler when the value changes
         this.rdg.setOnChange( this.onChange )
     }
-
-    onChange(text, index)
-    {
+    
+    onChange(text, index) {
         ui.showPopup("You choose " + text)
     }
 }
@@ -382,32 +376,29 @@ class Main extends App
 
 /**
 @sample Outlined and radios to the right
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize list items to show
         var items = ["Item 1", "Item 2", "Item 3"]
-
+        
         // Add an outlined radiogroup control to the main layout
         // Passing `Right` will display the radios to the right
         this.rdg = ui.addRadioGroup( this.main, items, "Outlined,Primary,Right", 0.6)
-
+        
         // Set the label text of the radiogroup
         this.rdg.label = "Select one"
-
+        
         // Set the corner radius to 12
         this.rdg.cornerRadius = 12
-
+        
         // Add a callback handler when the value changes
         this.rdg.setOnChange( this.onChange )
     }
-
-    onChange(text, index)
-    {
+    
+    onChange(text, index) {
         ui.showPopup("You choose " + text)
     }
 }

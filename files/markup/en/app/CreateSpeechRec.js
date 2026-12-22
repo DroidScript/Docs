@@ -73,8 +73,8 @@ If the SpeechRec object does not recognize anything, the **OnError** callback fu
 
 
 /** ### SetOnError ###
- * @brief Called when an error occured.
- * %cb% an error occured.
+ * @brief Called when an error occurs.
+ * %cb% an error occurs.
  * $$ spr.SetOnError(callback) $$
  * @param {fnc_json} callback {"pNames":["error"],"pTypes":["str"]}
  */
@@ -110,40 +110,35 @@ If the SpeechRec object does not recognize anything, the **OnError** callback fu
 
 /**
 @sample Example
-function OnStart()
-{
-    lay = app.CreateLayout( "linear", "VCenter,FillXY" );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    btn = app.CreateButton( "Talk To Me", 0.3, 0.1 )
+    btn.SetOnTouch( btn_OnTouch )
+    lay.AddChild( btn )
+    
+    app.AddLayout( lay )
 
-    btn = app.CreateButton( "Talk To Me", 0.3, 0.1 );
-    btn.SetOnTouch( btn_OnTouch );
-    lay.AddChild( btn );
-
-    app.AddLayout( lay );
-
-<b>	speech = app.CreateSpeechRec();
-    speech.SetOnReady( speech_OnReady );
-    speech.SetOnResult( speech_OnResult );
-    speech.SetOnError( speech_OnError );
+<b>    speech = app.CreateSpeechRec()
+    speech.SetOnReady( speech_OnReady )
+    speech.SetOnResult( speech_OnResult )
+    speech.SetOnError( speech_OnError )
 </b>}
 
-function btn_OnTouch()
-{
-    speech.Recognize();
+function btn_OnTouch() {
+    speech.Recognize()
 }
 
-function speech_OnReady()
-{
-    app.ShowPopup( "Listening...", "Short" );
+function speech_OnReady() {
+    app.ShowPopup( "Listening...", "Short" )
 }
 
-function speech_OnResult( results )
-{
-    app.ShowPopup( results[0] );
+function speech_OnResult( results ) {
+    app.ShowPopup( results[0] )
 }
 
-function speech_OnError()
-{
-    app.ShowPopup( "Please speak more clearly!" );
+function speech_OnError() {
+    app.ShowPopup( "Please speak more clearly!" )
 }
  */
 

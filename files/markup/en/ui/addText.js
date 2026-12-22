@@ -7,7 +7,7 @@
  * $$ txt = ui.addText(parent, text, options, width, height) $$
  * @param {uio-Layout} parent The layout control where to add the text control
  * @param {String} text The text to be displayed on the text control
- * @param {String} [options] A comma separated options.\nVariants: “H1”, “H2”, “H3”, “H4”, “H5”, “H6”, “body1”, “body2”, “overline”, “subtitle1”, “subtitle2”, “button”, “caption”\nLines: “Singleline”, “Multiline”\nAlignment: “Left”, “Center”, “Right”, “Justify”\nTheme Color: “Primary”, “Secondary”, “TextPrimary”, “TextSecondary”, “Error”\nFormat: “Html”, “Icon”, “Italize”, “Monospace”, “Bold”, “Underline”\nUtils: “Touchable”, “Link”, “NewTab”
+ * @param {String} [options] Comma separated options.\nVariants: “H1”, “H2”, “H3”, “H4”, “H5”, “H6”, “body1”, “body2”, “overline”, “subtitle1”, “subtitle2”, “button”, “caption”\nLines: “Singleline”, “Multiline”\nAlignment: “Left”, “Center”, “Right”, “Justify”\nTheme Color: “Primary”, “Secondary”, “TextPrimary”, “TextSecondary”, “Error”\nFormat: “Html”, “Icon”, “Italize”, “Monospace”, “Bold”, “Underline”\nUtils: “Touchable”, “Link”, “NewTab”
  * @param {Number} [width] Fraction of the parent width “[0-1]”.
  * @param {Number} [height] Fraction of the parent height “[0-1]”.
  * @returns uio-Text
@@ -176,7 +176,7 @@
 
 
     /** ### setOnTouch
-     * Adds an event handler when the text component is touch.
+     * Adds an event handler when the text component is touched.
      * $$ txt.setOnTouch( callback ) $$
      * @param {Function} callback The callback function to be called. ---> @arg {Object} pos The position of the touch event.
      */
@@ -222,24 +222,21 @@
 
 /**
 @sample Basic text control
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a full screen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         var t = "This is the sample text to be displayed."
-
+        
         // Add a text control to the main layout
         this.txt = ui.addText(this.main, t)
-
-        // You can also add a callback handler when the text control is touch
+        
+        // You can also add a callback handler when the text control is touched
         this.txt.setOnTouch( this.onTouch )
     }
-
-    onTouch()
-    {
+    
+    onTouch() {
         ui.showPopup( "You touched the text!" )
     }
 }
@@ -248,27 +245,25 @@ class Main extends App
 
 /**
 @sample Heading variants
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a full screen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         var t = "Lorem ipsum dolor sit amet, consectetur"
-
+        
         // Heading ranges from H1 to H6
-
+        
         this.h1 = ui.addText( this.main, "Heading 1", "H1" )
-
+        
         this.h2 = ui.addText( this.main, "Heading 2", "H2" )
-
+        
         this.h3 = ui.addText( this.main, "Heading 3", "H3" )
-
+        
         this.h4 = ui.addText( this.main, "Heading 4", "H4" )
-
+        
         this.h5 = ui.addText( this.main, "Heading 5", "H5" )
-
+        
         this.h6 = ui.addText( this.main, "Heading 6", "H6" )
     }
 }
@@ -277,27 +272,25 @@ class Main extends App
 
 /**
 @sample Other variants
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a full screen layout.
         this.main = ui.addLayout( "main", "Linear", "VCenter", 1, 1 )
-
+        
         var t = "Lorem ipsum dolor sit amet, consectetur"
-
+        
         this.text = ui.addText( this.main, t, "body1" )
-
+        
         this.text = ui.addText( this.main, t, "body2" )
-
+        
         this.text = ui.addText( this.main, t, "subtitle1" )
-
+        
         this.text = ui.addText( this.main, t, "subtitle2" )
-
+        
         this.text = ui.addText( this.main, t, "overline" )
-
+        
         this.text = ui.addText( this.main, t, "button" )
-
+        
         this.text = ui.addText( this.main, t, "caption" )
     }
 }
@@ -306,28 +299,26 @@ class Main extends App
 
 /**
 @sample Alignments and colors
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a full screen layout.
         this.main = ui.addLayout( "main", "Linear", "VCenter,FillXY")
         this.main.setChildMargins(0, 0.05)
-
+        
         var t = "Lorem ipsum dolor sit amet, consectetur adipiscing elit"
-            
+        
         // Default is left
         this.txt1 = ui.addText( this.main, t, "body1,Left", 0.9 )
         this.txt1.backColor = "#e0e0e0"
-
+        
         // Center and color primary
         this.txt2 = ui.addText( this.main, t, "body1,Center,Primary", 0.9 )
         this.txt2.backColor = "#e0e0e0"
-
+        
         // Right and color secondary
         this.txt3 = ui.addText( this.main, t, "body1,Right,Secondary", 0.9)
         this.txt3.backColor = "#e0e0e0"
-
+        
         // Bottom, Center with a textSecondary color
         this.txt4 = ui.addText( this.main, t, "body1,Center,Bottom,TextSecondary", 0.9, 0.1)
         this.txt4.backColor = "#e0e0e0"
@@ -338,10 +329,8 @@ class Main extends App
 
 /**
 @sample Icons
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a full screen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
         this.main.setChildMargins(0, 0.05)
@@ -349,19 +338,18 @@ class Main extends App
         // Add a settings icon
         this.txt1 = ui.addText(this.main, "settings", "Icon")
         this.txt1.setOnTouch( this.onTouch )
-
+        
         // Add a camera icon
         ui.addText(this.main, "add_a_photo", "Icon,TextSecondary")
-
+        
         // Add a heart icon
         ui.addText(this.main, "favorite", "Icon,Secondary")
-
+        
         // Add an android icon
         ui.addText(this.main, "android", "Icon,Primary")
     }
-
-    onTouch()
-    {
+    
+    onTouch() {
         ui.showPopup( "You touch the icon!" )
     }
 }
@@ -370,17 +358,15 @@ class Main extends App
 
 /**
 @sample Html formatted text
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a full screen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
         
         // Html formatted string
         var t = 'This text is formatted as html. <h3 style="color:green;">This is a heading with color.</h3>'
         t += 'You can also add <i>italize text</i> as well as <span style="background-color:yellow;">text with styles</span>.'
-
+        
         // Add text control to the main layout by passing `Html` option
         this.txt = ui.addText(this.main, t, "html")
     }
@@ -395,13 +381,13 @@ from hybrid import ui
 def OnStart():
     #  Create a full screen layout with objects vertically centered.
     main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+    
     t = "This is the sample text to be displayed."
-
+    
     #  Add a text control to the main layout
     txt = ui.addText(main, t)
-
-    #  You can also add a callback handler when the text control is touch
+    
+    #  You can also add a callback handler when the text control is touched
     txt.setOnTouch( onTouch )
 
 def onTouch():

@@ -23,15 +23,14 @@
 
 /**
 @sample Vertical
-function OnStart()
-{
-    lay = app.CreateLayout( "Linear", "FillXY,VCenter" );
-
-    txt = app.CreateText( "Hello" );
-    txt.SetTextSize( 50 );
-    lay.AddChild( txt );
-
-    <b>app.AddLayout( lay );</b>
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "FillXY,VCenter" )
+    
+    txt = app.CreateText( "Hello" )
+    txt.SetTextSize( 50 )
+    lay.AddChild( txt )
+    
+    <b>app.AddLayout( lay )</b>
 }
  */
 

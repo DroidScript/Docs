@@ -28,23 +28,19 @@
 
 /**
 @sample Default
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         this.btn = ui.addButton(this.main, "Show Date Time Picker", "Primary")
         this.btn.setOnTouch( this.btn_onTouch )
     }
-
-    btn_onTouch()
-    {
+    
+    btn_onTouch() {
         ui.showDateTimePicker( this.onDateTime )
     }
-
-    onDateTime( val )
-    {
+    
+    onDateTime( val ) {
         ui.showPopup( val )
     }
 }
@@ -53,32 +49,28 @@ class Main extends App
 
 /**
 @sample With initial values, format and custom theme
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Set the primary theme color
-        ui.setThemeColor( "#673ab7" );
-
+        ui.setThemeColor( "#673ab7" )
+        
         // Create a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
-        // Add a button to the main layout to show the datetime picker when click
+        
+        // Add a button to the main layout to show the datetime picker when touched
         this.btn = ui.addButton(this.main, "Show Date Time Picker", "Primary")
         this.btn.setOnTouch( this.btn_onTouch )
     }
-
-    btn_onTouch()
-    {
+    
+    btn_onTouch() {
         // Show the datetime picker dialog and passing initial date and time
         // date format : "YYYY-MM-DD"
         // time format : "HH:MM:SS"
         // value format: LLL
         ui.showDateTimePicker("2023-10-10", "17:00:00", "LLL", this.onDateTime )
     }
-
-    onDateTime( val )
-    {
+    
+    onDateTime( val ) {
         ui.showPopup( val )
     }
 }
@@ -87,25 +79,21 @@ class Main extends App
 
 /**
 @sample Dark mode
-class Main extends App 
-{
-    onStart()
-    {
-        ui.setTheme( "dark" );
-
+class Main extends App {
+    onStart() {
+        ui.setTheme( "dark" )
+        
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         this.btn = ui.addButton( this.main, "Show Date Time Picker", "Primary" )
         this.btn.setOnTouch( this.btn_onTouch )
     }
-
-    btn_onTouch()
-    {
+    
+    btn_onTouch() {
         ui.showDateTimePicker( this.onDateTime )
     }
-
-    onDateTime( val )
-    {
+    
+    onDateTime( val ) {
         ui.showPopup( val )
     }
 }

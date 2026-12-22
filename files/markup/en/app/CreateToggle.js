@@ -122,7 +122,7 @@ You can get the state of the toggle button at any time using the **GetChecked** 
 
 /** ### SetOnTouch ###
  * @brief Called when user touched the control
- * Called when the control has been clicked by the user.
+ * Called when the control has been touched by the user.
  * $$ tgl.SetOnTouch(callback) $$
  * @param {fnc_json} callback {"pNames":["value"],"pTypes":["bin"]}
  */
@@ -171,20 +171,18 @@ You can get the state of the toggle button at any time using the **GetChecked** 
 
 /**
 @sample Basic
-function OnStart()
-{
-    lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
-
-    <b>tgl = app.CreateToggle( "Toggle Me" );
-    tgl.SetOnTouch( ShowState );
-    lay.AddChild( tgl );</b>
-
-    app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
+    
+    <b>tgl = app.CreateToggle( "Toggle Me" )
+    tgl.SetOnTouch( ShowState )
+    lay.AddChild( tgl )</b>
+    
+    app.AddLayout( lay )
 }
 
-function ShowState( isChecked )
-{
-    app.ShowPopup( "Checked = " + isChecked, "Short" );
+function ShowState( isChecked ) {
+    app.ShowPopup( "Checked = " + isChecked, "Short" )
 }
  */
 

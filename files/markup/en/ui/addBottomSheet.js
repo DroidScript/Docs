@@ -6,7 +6,7 @@
  * @jdocs It offers supplementary content without obstructing the main interface, enhancing user experience on mobile apps. Initialize a bottom sheet dialog like this:
  * $$ var bts = ui.addBottomSheet(title, options) $$
  * @param {String} title An optional bottomsheet title.
- * @param {String} options A comma separated options. Values are:\n“Notch” to add a small notch at the top of the bottomsheet.\n“HideOnAction” to hide the bottomsheet when actions are click.\n“CloseAction” add a close action at the left.\n“MoreAction” add a more action at the right.\n“NoCancel” to disable the default closing event when the backdrop is click.
+ * @param {String} options Comma separated options. Values are:\n“Notch” to add a small notch at the top of the bottomsheet.\n“HideOnAction” to hide the bottomsheet when actions are touched.\n“CloseAction” add a close action at the left.\n“MoreAction” add a more action at the right.\n“NoCancel” to disable the default closing event when the backdrop is touched.
  * @returns uio-BottomSheet
  */
 
@@ -44,7 +44,7 @@
 
 
     /** ### setOnAction
-     * Add a callback handler when the left and right action is click when they are provided.
+     * Add a callback handler for when the left or right action is touched, if they are provided.
      * $$ bts.setOnAction(name, pos) $$
      * @param {Function} cb A callback handler when the right or left action is click. The action “name” and “action icon” will be passed to the callback respectively. ---> @arg {String} name The action name. Can be “leftAction” or “rightAction”. @arg {String} icon Material icon font for the action. 
      */
@@ -69,28 +69,25 @@
 
 /**
 @sample Basic
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
-        // Add a button to the main layout to show the actionsheet when click
+        
+        // Add a button to the main layout to show the actionsheet when touched
         this.btn = ui.addButton(this.main, "Show Bottom Sheet", "Primary")
         this.btn.setOnTouch( this.btn_onTouch )
-
-        this.bts = ui.addBottomSheet( "My title" );
-
+        
+        this.bts = ui.addBottomSheet( "My title" )
+        
         // Create a button and add it to the bottomsheet layout.
-        var btn = ui.addButton(this.bts.layout, "Button", "Secondary");
-        btn.margins = [0, "1rem", 0, "1rem"];
+        var btn = ui.addButton(this.bts.layout, "Button", "Secondary")
+        btn.margins = [0, "1rem", 0, "1rem"]
     }
-
-    btn_onTouch()
-    {
+    
+    btn_onTouch() {
         // show the bottomsheet
-        this.bts.show();
+        this.bts.show()
     }
 }
  */
@@ -98,28 +95,25 @@ class Main extends App
 
 /**
 @sample Bottomsheet with notch
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
-        // Add a button to the main layout to show the actionsheet when click
+        
+        // Add a button to the main layout to show the actionsheet when touched
         this.btn = ui.addButton(this.main, "Show Bottom Sheet", "Primary")
         this.btn.setOnTouch( this.btn_onTouch )
-
-        this.bts = ui.addBottomSheet("", "Notch");
-
+        
+        this.bts = ui.addBottomSheet("", "Notch")
+        
         // Create a button and add it to the bottomsheet layout.
-        var btn = ui.addButton(this.bts.layout, "Button", "Primary");
-        btn.margins = [0, "1rem", 0, "1rem"];
+        var btn = ui.addButton(this.bts.layout, "Button", "Primary")
+        btn.margins = [0, "1rem", 0, "1rem"]
     }
-
-    btn_onTouch()
-    {
+    
+    btn_onTouch() {
         // show the bottomsheet
-        this.bts.show();
+        this.bts.show()
     }
 }
  */
@@ -127,39 +121,36 @@ class Main extends App
 
 /**
 @sample Complete example
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
-        // Add a button to the main layout to show the actionsheet when click
+        
+        // Add a button to the main layout to show the actionsheet when touched
         this.btn = ui.addButton(this.main, "Show Bottom Sheet", "Primary")
         this.btn.setOnTouch( this.btn_onTouch )
-
+        
         // Create a bottom sheet with the given options.
-        // HideOnAction: Hide the bottomsheet on action click.
+        // HideOnAction: Hide the bottomsheet when an action is touched.
         // CloseAction and MoreAction: Add a left close action and right more action.
-        // NoCancel: Prevent the bottomsheet from closing when the more action is click.
-        this.bts = ui.addBottomSheet("", "HideOnAction,CloseAction,MoreAction,NoCancel");
+        // NoCancel: Prevent the bottomsheet from closing when the more action is touched.
+        this.bts = ui.addBottomSheet("", "HideOnAction,CloseAction,MoreAction,NoCancel")
         this.bts.title = "My details"
         this.bts.description = "This is a long description."
-        this.bts.setOnAction( this.onAction );
-
+        this.bts.setOnAction( this.onAction )
+        
         // Create a button and add it to the bottomsheet layout.
-        var btn = ui.addButton(this.bts.layout, "Button", "Primary");
-        btn.margins = [0, "1rem", 0, "1rem"];
+        var btn = ui.addButton(this.bts.layout, "Button", "Primary")
+        btn.margins = [0, "1rem", 0, "1rem"]
     }
-
-    btn_onTouch()
-    {
+    
+    btn_onTouch() {
         // show the bottomsheet
-        this.bts.show();
+        this.bts.show()
     }
-
+    
     onAction(name, icon) {
-        ui.showPopup( name );
+        ui.showPopup( name )
     }
 }
  */
@@ -228,20 +219,20 @@ def OnStart():
     
     # Create a fullscreen layout with objects vertically centered
     main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
-    # Add a button to the main layout to show the actionsheet when clicked
+    
+    # Add a button to the main layout to show the actionsheet when touched
     btn = ui.addButton(main, "Show Bottom Sheet", "Primary")
     btn.setOnTouch(btn_onTouch)
-
+    
     # Create a bottom sheet with the given options:
-    # HideOnAction: Hide the bottomsheet on action click.
+    # HideOnAction: Hide the bottomsheet when an action is touched.
     # CloseAction and MoreAction: Add a left close action and right more action.
-    # NoCancel: Prevent the bottomsheet from closing when the more action is clicked.
+    # NoCancel: Prevent the bottomsheet from closing when the more action is touched.
     bts = ui.addBottomSheet("", "HideOnAction,CloseAction,MoreAction,NoCancel")
     bts.title = "My details"
     bts.description = "This is a long description."
     bts.setOnAction(onAction)
-
+    
     # Create a button and add it to the bottomsheet layout.
     btn = ui.addButton(bts.layout, "Button", "Primary")
     btn.margins = [0, "1rem", 0, "1rem"]

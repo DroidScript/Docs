@@ -19,10 +19,9 @@
 
 /**
 @sample Example
-function OnStart()
-{
-	<b>orient = app.GetOrientation();
-	app.Alert( orient );</b>
+function OnStart() {
+    <b>orient = app.GetOrientation()
+    app.Alert( orient )</b>
 }
  */
 

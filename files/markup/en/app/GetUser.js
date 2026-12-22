@@ -19,10 +19,9 @@
 
 /**
 @sample Show App Path
-function OnStart()
-{
-    <b>var usr = app.GetUser();</b>
-    app.Alert( usr, "Active User:" );
+function OnStart() {
+    <b>var usr = app.GetUser()</b>
+    app.Alert( usr, "Active User:" )
 }
  */
 

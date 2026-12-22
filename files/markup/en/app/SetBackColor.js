@@ -17,9 +17,8 @@
 
 /**
 @sample Blue Background
-function OnStart()
-{
-    app.SetBackColor( "blue" );
+function OnStart() {
+    app.SetBackColor( "blue" )
 }
  */
 

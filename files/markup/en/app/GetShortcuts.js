@@ -19,11 +19,10 @@
 
 /**
 @sample Show Shortcuts
-function OnStart()
-{
-    var list = app.GetShortcuts();
-    if (list == null) app.Alert( "Unsupported" );
-    else app.Alert( list, "" );
+function OnStart() {
+    var list = app.GetShortcuts()
+    if (list == null) app.Alert( "Unsupported" )
+    else app.Alert( list, "" )
 }
  */
 

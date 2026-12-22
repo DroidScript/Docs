@@ -7,7 +7,7 @@
  * $$ swg = ui.addSwitchGroup(parent, list, options, width, height) $$
  * @param {uio-Layout} parent The parent layout where to add the SwitchGroup Component.
  * @param {Array} [list] The list items array whose elements can be “String” if items is text only, or “Array” of the form “[ “icon", "label” ]” if items is icon and text.
- * @param {String} [options] A comma separated options.\nIcon: “Icon”\nColor: “Primary”, “Secondary”\nContainer: “Elevated”, “Outlined”\nCorner: “Square”\nList divider: “Divider”
+ * @param {String} [options] Comma separated options.\nIcon: “Icon”\nColor: “Primary”, “Secondary”\nContainer: “Elevated”, “Outlined”\nCorner: “Square”\nList divider: “Divider”
  * @param {Number} [width] Fraction of the parent width “[0-1]”.
  * @param {Number} [height] Fraction of the parent height “[0-1]”.
  * @returns uio-SwitchGroup
@@ -175,7 +175,7 @@
 
 
     /** ### setOnTouch
-	 * Sets a callback function when the switch item is touch.
+	 * Sets a callback function when the switch item is touched.
 	 * $$ swt.setOnTouch( callback ) $$
 	 * @param {Function} callback The function to be called. ---> @arg {String} text The switch item label text. @arg {Boolean} value The checked state of the switch item. @arg {Number} index The index of the corresponding switch item. @arg {Object} pos The position of the touch event.
 	 */
@@ -205,7 +205,7 @@
 
 
     /** ### getValueByIndex
-     * Returns whether an item is check or unchecked.
+     * Returns whether an item is checked or unchecked.
      * $$ swg.getValueByIndex(index) $$
      * @param {Number} index The index of the corresponding item.
      * @returns Boolean
@@ -272,7 +272,7 @@
 
 
     /** ### setOnContextMenu
-     * Adds a callback function on right click.
+     * Adds a callback function for a long press or right click.
      * $$ swt.setOnContextMenu( callback ) $$
      * @param {Function} callback The callback function to be called on context menu event or right click event. ---> @arg {String} text The label text of the switchgroup item. @arg {Number} index The index of the corresponding switchgroup item. @arg {Object} pos The position of the touch event.
      */
@@ -308,24 +308,21 @@
 
 /**
 @sample Basic
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         var items = ["This is item 1", "This is item 2", "This is item 3"]
-
+        
         // Add a switchgroup control to the main layout.
         this.swg = ui.addSwitchGroup(this.main, items, "Secondary", 0.9)
-
-        // Add a callback handler when the switchgroup item is touch
+        
+        // Add a callback handler when the switchgroup item is touched
         this.swg.setOnTouch( this.onTouch )
     }
-
-    onTouch(item, value)
-    {
+    
+    onTouch(item, value) {
         ui.showPopup(item + " : "  + value)
     }
 }
@@ -334,32 +331,29 @@ class Main extends App
 
 /**
 @sample SwitchGroup with leading icons
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize switchgroup items with leading icon
         var items = [ 
             ["music_note", "Enable Sound"],
             ["bluetooth", "Enable Bluetooth"],
             ["wifi", "Enable Wifi"]
         ]
-
+        
         // Add a switchgroup control to the main layout.
         this.swg = ui.addSwitchGroup(this.main, items, "Secondary,Icon", 0.9)
-
+        
         // Set the label text of the switchgroup control
         this.swg.label = "Settings"
-
-        // Add a callback handler when the switchgroup item is touch
+        
+        // Add a callback handler when the switchgroup item is touched
         this.swg.setOnTouch( this.onTouch )
     }
-
-    onTouch(item, value)
-    {
+    
+    onTouch(item, value) {
         ui.showPopup(item + " : "  + value)
     }
 }
@@ -368,39 +362,36 @@ class Main extends App
 
 /**
 @sample  With custom styles
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize switchgroup items with leading icon
         var items = [ 
             ["music_note", "Enable Sound"],
             ["bluetooth", "Enable Bluetooth"],
             ["wifi", "Enable Wifi"]
         ]
-
+        
         // Adds a switchgroup control to the main layout
         this.swg = ui.addSwitchGroup(this.main, items, "Secondary,Icon", 0.9)
         this.swg.setOnTouch( this.onTouch )
-
+        
         // Set the text color to deep-purple
         this.swg.textColor = "#673ab7"
-
+        
         // Set the icon color to teal
         this.swg.iconColor = "#009688"
-
+        
         // Set the corner radius
         this.swg.cornerRadius = 4
-
+        
         // Set the background color using rgba
         this.swg.backColor = "rgba(255, 255, 100, 255)"
     }
-
-    onTouch( item, value )
-    {
+    
+    onTouch( item, value ) {
         ui.showPopup( item + " : "  + value )
     }
 }
@@ -409,27 +400,24 @@ class Main extends App
 
 /**
 @sample Elevated switchgroup with onChange callback
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize switchgroup items to be displayed
         var items = ["This is item 1", "This is item 2", "This is item 3"]
-
+        
         // Adds a switchgroup control to the main layout
         this.swg = ui.addSwitchGroup( this.main, items, "Secondary,Elevated", 0.9 )
         this.swg.label = "My label"
         this.swg.elevation = 4
-
+        
         // Add a callback handler when the value of switchgroup changes
         this.swg.setOnChange( this.onChange )
     }
-
-    onChange(items, indexes)
-    {
+    
+    onChange(items, indexes) {
         ui.showPopup( items.join(", ") )
     }
 }
@@ -438,27 +426,24 @@ class Main extends App
 
 /**
 @sample Outlined switchgroup
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize switchgroup items to be displayed
         var items = ["This is item 1", "This is item 2", "This is item 3"]
-
+        
         // Adds a switchgroup control to the main layout
         this.swg = ui.addSwitchGroup( this.main, items, "Primary,Outlined", 0.9)
         this.swg.label = "My label"
         this.swg.cornerRadius = 8
-
+        
         // Add a callback handler when the value of switchgroup changes
         this.swg.setOnChange( this.onChange )
     }
-
-    onChange(items, indexes)
-    {
+    
+    onChange(items, indexes) {
         ui.showPopup( items.join(", ") )
     }
 }

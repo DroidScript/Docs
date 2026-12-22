@@ -28,7 +28,7 @@ var diff = 1;
 function OnStart()
 {
     app.ShowPopup( "Hello from Service!" );
-
+    
     //Start a timer to do some regular work.
     setInterval( DoWork, 500 );
 }
@@ -37,7 +37,7 @@ function OnStart()
 function OnMessage( msg )
 {
     app.Debug( msg );
-
+    
     //Handle commands from main App.
     if( msg == "change" ) diff = (diff > 0 ? -1 : 1);
 }
@@ -50,52 +50,49 @@ function DoWork()
     <b>app.SendMessage( count );</b>
 }`
 
-function OnStart()
-{
+function OnStart() {
     //Create the Service.js file
     //(In regular usage create the file yourself)
-    app.WriteFile("Service.js", servicejs );
-
+    app.WriteFile("Service.js", servicejs )
+    
     //Create a layout.
-    lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
     //Create text control to display data from the service.
-    txt = app.CreateText( "", 0.4 );
-    txt.SetTextSize( 22 );
-    lay.AddChild( txt );
-
+    txt = app.CreateText( "", 0.4 )
+    txt.SetTextSize( 22 )
+    lay.AddChild( txt )
+    
     //Create an 'Send Message' button.
-    btn = app.CreateButton( "Send Message to Service", 0.6, 0.1 );
-    lay.AddChild( btn );
-    btn.SetOnTouch( function(){ svc.SendMessage("change"); } );
-
+    btn = app.CreateButton( "Send Message to Service", 0.6, 0.1 )
+    lay.AddChild( btn )
+    btn.SetOnTouch( function(){ svc.SendMessage("change"); } )
+    
     //Create a 'Stop Service' button.
-    btn = app.CreateButton( "Stop Service", 0.6, 0.1 );
-    lay.AddChild( btn );
-    btn.SetOnTouch( function(){ svc.Stop(); } );
-
+    btn = app.CreateButton( "Stop Service", 0.6, 0.1 )
+    lay.AddChild( btn )
+    btn.SetOnTouch( function(){ svc.Stop(); } )
+    
     //Add layout to app.
-    app.AddLayout( lay );
-
+    app.AddLayout( lay )
+    
     //Start/connect to our service.
-    svc = app.CreateService( "this", "this", OnServiceReady );
-    svc.SetOnMessage( OnServiceMessage );
-
+    svc = app.CreateService( "this", "this", OnServiceReady )
+    svc.SetOnMessage( OnServiceMessage )
+    
     //This will cause your service to start at boot.
     //(Set it to "none" if you need to stop it starting)
     //app.SetAutoBoot( "Service" );
 }
 
 //Called after our service has started.
-function OnServiceReady()
-{
-    app.Debug( "Service Ready" );
+function OnServiceReady() {
+    app.Debug( "Service Ready" )
 }
 
 //Called when messages comes from our service.
-function OnServiceMessage( msg )
-{
-    txt.SetText( "Count: " + msg );
+function OnServiceMessage( msg ) {
+    txt.SetText( "Count: " + msg )
 }
  */
 

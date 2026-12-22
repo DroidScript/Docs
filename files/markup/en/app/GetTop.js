@@ -17,10 +17,9 @@
 
 /**
 @sample GetTop
-function OnStart()
-{
-    var top = app.GetTop();
-    app.Alert(top, "Top");
+function OnStart() {
+    var top = app.GetTop()
+    app.Alert(top, "Top")
 }
  */
 

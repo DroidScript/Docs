@@ -33,15 +33,14 @@ See Also: @RenameFolder, @DeleteFolder, @FolderExists
 
 /**
 @sample
-function OnStart()
-{
-    app.MakeFolder("myFolder");
-    <b>app.CopyFolder("myFolder", "/sdcard/myFolder");</b>
-
-	if(app.FolderExists("/sdcard/myFolder"))
-	    app.ShowPopup("myFolder exists in /sdcard/!");
+function OnStart() {
+    app.MakeFolder("myFolder")
+    <b>app.CopyFolder("myFolder", "/sdcard/myFolder")</b>
+    
+    if(app.FolderExists("/sdcard/myFolder"))
+        app.ShowPopup("myFolder exists in /sdcard/!")
     else
-	    app.ShowPopup("myFolder does not exist in /sdcard/!");
+        app.ShowPopup("myFolder does not exist in /sdcard/!")
 }
  */
 

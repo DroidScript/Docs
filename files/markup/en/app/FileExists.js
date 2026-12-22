@@ -20,12 +20,11 @@
 
 /**
 @sample Example
-function OnStart()
-{
+function OnStart() {
     <b>if(app.FileExists("myFile.txt")) {
-        app.ShowPopup("myFile exists!");
+        app.ShowPopup("myFile exists!")
     } else {
-        app.ShowPopup("myFile does not exist!");
+        app.ShowPopup("myFile does not exist!")
     }</b>
 }
  */

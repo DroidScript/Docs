@@ -175,21 +175,19 @@ Use the **SelectItem** method to select a particular item in code.
 
 /**
 @sample Example
-function OnStart()
-{
-    lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
 
-<b>	spin = app.CreateSpinner( "Bilbo,Frodo,Gandalf", 0.4 );
-    spin.SetOnChange( ShowSelection );
-    spin.SelectItem( "Frodo" );
-    lay.AddChild( spin );
+<b>    spin = app.CreateSpinner( "Bilbo,Frodo,Gandalf", 0.4 )
+    spin.SetOnChange( ShowSelection )
+    spin.SelectItem( "Frodo" )
+    lay.AddChild( spin )
 
-</b>	app.AddLayout( lay );
+</b>    app.AddLayout( lay )
 }
 
-function ShowSelection( item )
-{
-    app.ShowPopup( "Selected = " + item );
+function ShowSelection( item ) {
+    app.ShowPopup( "Selected = " + item )
 }
  */
 

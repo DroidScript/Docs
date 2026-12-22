@@ -40,24 +40,23 @@ function OnRequest(err, s) {
 </html>
 `
 
-function OnStart()
-{
-    var lay = app.CreateLayout("linear", "FillXY,VCenter");
-
-    web = app.AddWebView(lay, 1, 0.5);
-    web.LoadHtml(html);
-
-    var btn = app.AddButton(lay, "Greet WebView");
-    btn.SetOnTouch(greetWeb);
-
-    app.AddLayout(lay);
+function OnStart() {
+    var lay = app.CreateLayout("linear", "FillXY,VCenter")
+    
+    web = app.AddWebView(lay, 1, 0.5)
+    web.LoadHtml(html)
+    
+    var btn = app.AddButton(lay, "Greet WebView")
+    btn.SetOnTouch(greetWeb)
+    
+    app.AddLayout(lay)
 }
 
 function greetApp(name) {
-    app.ShowPopup("Hello " + name + ", I'm the App");
+    app.ShowPopup("Hello " + name + ", I'm the App")
 }
 function greetWeb() {
-    web.Func("greetWeb", "App");
+    web.Func("greetWeb", "App")
 }
  */
 

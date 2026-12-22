@@ -20,10 +20,9 @@
 
 /**
 @sample Show User Language
-function OnStart()
-{
-    <b>var lang = app.GetLanguage();</b>
-    app.Alert( lang );
+function OnStart() {
+    <b>var lang = app.GetLanguage()</b>
+    app.Alert( lang )
 }
  */
 

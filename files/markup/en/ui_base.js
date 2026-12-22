@@ -184,7 +184,7 @@
 
     /** ### setOnContextMenu
      * @name setOnContextMenu
-     * Adds a callback function on right click.
+     * Adds a callback function for a long press or right click.
      * $$ cname.setOnContextMenu( callback ) $$
      * @param {Function} callback The callback function to be called on context menu event or right click event. ---> @arg {Object} event The pointer event object.
      */

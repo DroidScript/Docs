@@ -169,10 +169,8 @@
 
 /**
 @sample Button element
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
         
@@ -183,9 +181,8 @@ class Main extends App
         
         // this.btn.addEventListener("click", this.onTouch)
     }
-
-    onTouch( e )
-    {
+    
+    onTouch( e ) {
         e.stopPropagation()
         ui.showPopup( "You touched the button" )
     }

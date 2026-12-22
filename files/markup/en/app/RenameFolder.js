@@ -20,9 +20,8 @@
 
 /**
 @sample Rename
-function OnStart()
-{
-	<b>app.RenameFolder( "/sdcard/MyFolder", "/sdcard/YourFolder" );</b>
+function OnStart() {
+    <b>app.RenameFolder( "/sdcard/MyFolder", "/sdcard/YourFolder" )</b>
 }
  */
 
@@ -30,9 +29,8 @@ function OnStart()
 
 /**
 @sample Move
-function OnStart()
-{
-	<b>app.RenameFolder( "/sdcard/MyFolder", "/sdcard/DroidScript/MyFolder" );</b>
+function OnStart() {
+    <b>app.RenameFolder( "/sdcard/MyFolder", "/sdcard/DroidScript/MyFolder" )</b>
 }
  */
 

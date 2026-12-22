@@ -18,10 +18,9 @@
 
 /**
 @sample Show /sdcard/ last modifies date
-function OnStart()
-{
-    var date = app.GetFileDate("/sdcard/");
-    app.Alert( date.toLocaleString() );
+function OnStart() {
+    var date = app.GetFileDate("/sdcard/")
+    app.Alert( date.toLocaleString() )
 }
  */
 

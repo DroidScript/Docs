@@ -17,12 +17,11 @@
 // ------------- LONG DESCRIPTION -------------
 
 /** @Description
-Buttons created with the **CreateButton** method are used for interacting with the app. This is done by calling a callback function after clicking on the button. You can specify such a callback function with the **SetOnTouch** Method:
+Buttons created with the **CreateButton** method are used for interacting with the app. This is done by calling a callback function when the button is touched. You can specify such a callback function with the **SetOnTouch** Method:
 <js>
-btn.SetOnTouch( btn\_OnTouch );
+btn.SetOnTouch( btn\_OnTouch )
 
-function btn\_OnTouch()
-{
+function btn\_OnTouch() {
     // your OnTouch code goes here
 }
 </js>
@@ -174,20 +173,18 @@ You can customize the visual look in many ways by either using one of the existi
 
 /**
 @sample Default Size
-function OnStart()
-{
-    lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
 
-<b>	btn = app.CreateButton( "Press Me" );
-    btn.SetOnTouch( SayHello );
-    lay.AddChild( btn );</b>
-
-    app.AddLayout( lay );
+<b>    btn = app.CreateButton( "Press Me" )
+    btn.SetOnTouch( SayHello )
+    lay.AddChild( btn )</b>
+    
+    app.AddLayout( lay )
 }
 
-function SayHello()
-{
-    app.ShowPopup("Hello World!");
+function SayHello() {
+    app.ShowPopup("Hello World!")
 }
  */
 
@@ -195,20 +192,18 @@ function SayHello()
 
 /**
 @sample Fixed Size
-function OnStart()
-{
-    lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
 
-<b>	btn = app.CreateButton( "Press Me", 0.5, 0.2 );
-    btn.SetOnTouch( SayHello );
-    lay.AddChild( btn );</b>
-
-    app.AddLayout( lay );
+<b>    btn = app.CreateButton( "Press Me", 0.5, 0.2 )
+    btn.SetOnTouch( SayHello )
+    lay.AddChild( btn )</b>
+    
+    app.AddLayout( lay )
 }
 
-function SayHello()
-{
-    app.ShowPopup("Hello World!");
+function SayHello() {
+    app.ShowPopup("Hello World!")
 }
  */
 
@@ -216,21 +211,19 @@ function SayHello()
 
 /**
 @sample Fill Layout Width
-function OnStart()
-{
-    lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
-    lay.SetPadding( 0.02, 0.02, 0.02, 0.02 );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
+    lay.SetPadding( 0.02, 0.02, 0.02, 0.02 )
 
-<b>	btn = app.CreateButton( "Press Me", -1, -1, "FillX" );
-    btn.SetOnTouch( SayHello );
-    lay.AddChild( btn );</b>
-
-    app.AddLayout( lay );
+<b>    btn = app.CreateButton( "Press Me", -1, -1, "FillX" )
+    btn.SetOnTouch( SayHello )
+    lay.AddChild( btn )</b>
+    
+    app.AddLayout( lay )
 }
 
-function SayHello()
-{
-    app.ShowPopup("Hello World!");
+function SayHello() {
+    app.ShowPopup("Hello World!")
 }
  */
 
@@ -238,21 +231,20 @@ function SayHello()
 
 /**
 @sample Change Style
-function OnStart()
-{
-    lay = app.CreateLayout( "Linear", "Vertical,FillXY" );
-    lay.SetPadding( 0.1, 0.1, 0.1, 0 );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "Vertical,FillXY" )
+    lay.SetPadding( 0.1, 0.1, 0.1, 0 )
 
-<b>	b1 = app.CreateButton( "Normal", -1, -1, "FillX" );
-    lay.AddChild( b1 );
-
-    b2 = app.CreateButton( "Gray", -1, -1, "FillX,Gray" );
-    lay.AddChild( b2 );
-
-    b3 = app.CreateButton( "Alum", -1, -1, "FillX,Alum" );
-    lay.AddChild( b3 );</b>
-
-    app.AddLayout( lay );
+<b>    b1 = app.CreateButton( "Normal", -1, -1, "FillX" )
+    lay.AddChild( b1 )
+    
+    b2 = app.CreateButton( "Gray", -1, -1, "FillX,Gray" )
+    lay.AddChild( b2 )
+    
+    b3 = app.CreateButton( "Alum", -1, -1, "FillX,Alum" )
+    lay.AddChild( b3 )</b>
+    
+    app.AddLayout( lay )
 }
  */
 

@@ -17,10 +17,9 @@
 
 /**
 @sample Check NavBar is on the Dark Side
-function OnStart()
-{
-    <b>var navOnRight = app.IsNavBarOnRight();</b>
-    app.Alert( navOnRight, "NavBar on right" );
+function OnStart() {
+    <b>var navOnRight = app.IsNavBarOnRight()</b>
+    app.Alert( navOnRight, "NavBar on right" )
 }
  */
 

@@ -8,7 +8,7 @@
  * @jdocs Add a checkbox group using the “addCheckboxGroup” method like this:
  * @param {uio-Layout} parent The parent layout where to add the CheckboxGroup.
  * @param {Array} [list] The items to be displayed.
- * @param {String} [options] A comma separated options.\nTheme Color: “Default”, “Primary”, “Secondary”\nSizes: “Small”, “Medium”\nIcon Position: “Left”, “Right”\nContainer: “Elevated”, “Outlined”\nCorners : “Square”
+ * @param {String} [options] Comma separated options.\nTheme Color: “Default”, “Primary”, “Secondary”\nSizes: “Small”, “Medium”\nIcon Position: “Left”, “Right”\nContainer: “Elevated”, “Outlined”\nCorners : “Square”
  * @param {Number} [width] Fraction of the parent width “[0-1]”.
  * @param {Number} [height] Fraction of the parent height “[0-1]”.
  * @returns uio-CheckboxGroup
@@ -176,7 +176,7 @@
 
 
 	/** ### setOnTouch
-	 * Sets a callback function when the checkbox item is touch.
+	 * Sets a callback function when the checkbox item is touched.
 	 * $$ ckb.setOnTouch( callback ) $$
 	 * @param {Function} callback The function to be called. ---> @arg {Boolean} value The checked state of the checkbox item. @arg {String} text The checkbox label text. @arg {Number} index The index of the corresponding checkbox. @arg {Object} pos The position of the touch event.
 	 */
@@ -341,7 +341,7 @@
 
 
 	/** ### setOnContextMenu
-     * Adds a callback function on right click.
+     * Adds a callback function for a long press or right click.
      * $$ ckb.setOnContextMenu( callback ) $$
      * @param {Function} callback The callback function to be called on context menu event or right click event. ---> @arg {String} label The checkbox item label text. @arg {Number} index The index of the corresponding item. @arg {Object} pos The position of the touch event.
      */
@@ -377,29 +377,26 @@
 
 /**
 @sample Basic
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize checkbox items
         this.items = [
             "Checkbox item 1",
             "Checkbox item 2",
             "Checkbox item 3"
         ]
-
+        
         // Add a checkbox group to the main layout.
         this.ckg = ui.addCheckboxGroup(this.main, this.items)
-
+        
         // Add a callback handler for `onTouch` event
         this.ckg.setOnTouch( this.onTouch )
     }
-
-    onTouch(value, item, index)
-    {
+    
+    onTouch(value, item, index) {
         ui.showPopup( `Value of ${ item } is ${ value }` )
     }
 }
@@ -408,36 +405,33 @@ class Main extends App
 
 /**
 @sample Colors
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
         this.main.childSpacing = "evenly"
-
+        
         // Initialize the checkbox items
         var list = [
             "Checkbox item 1",
             "Checkbox item 2",
             "Checkbox item 3"
         ]
-
+        
         // Add a default CheckboxGroup to the main layout
         this.ckg1 = ui.addCheckboxGroup(this.main, list)
         this.ckg1.setOnTouch( this.onTouch )
-
+        
         // Add a primary CheckboxGroup to the main layout
         this.ckg2 = ui.addCheckboxGroup(this.main, list, "Primary")
         this.ckg2.setOnTouch( this.onTouch )
-
+        
         // Add a secondary CheckboxGroup to the main layout
         this.ckg3 = ui.addCheckboxGroup(this.main, list, "Secondary")
         this.ckg3.setOnTouch( this.onTouch )
     }
-
-    onTouch(value, item, index)
-    {
+    
+    onTouch(value, item, index) {
         ui.showPopup( `Value of ${ item } is ${ value }` )
     }
 }
@@ -446,35 +440,32 @@ class Main extends App
 
 /**
 @sample Elevated
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize the checkbox list items
         var list = [
             "Checkbox item 1",
             "Checkbox item 2",
             "Checkbox item 3"
         ]
-
+        
         // Add an elevated checkbox group to the main layout.
         this.ckg = ui.addCheckboxGroup( this.main, list, "Elevated,Secondary", 0.6)
-
+        
         // Set the label of the CheckboxGroup
         this.ckg.label = "Select as many as you can"
-
+        
         // Set the elevation of the CheckboxGroup container
         this.ckg.elevation = 4
-
+        
         // Add a callback handler for `onTouch` event
         this.ckg.setOnTouch( this.onTouch )
     }
-
-    onTouch(value, item, index)
-    {
+    
+    onTouch(value, item, index) {
         ui.showPopup( `Value of ${ item } is ${ value }` )
     }
 }
@@ -483,33 +474,30 @@ class Main extends App
 
 /** 
 @sample Outlined
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with objects vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Initialize the checkbox items
         var list = [
             "Checkbox item 1",
             "Checkbox item 2",
             "Checkbox item 3"
         ]
-
+        
         // Add an outlined checkbox group to the main layout.
         this.ckg = ui.addCheckboxGroup( this.main, list, "Outlined,Secondary", 0.9 )
         this.ckg.setOnTouch( this.onTouch )
-
+        
         // Set the label of the CheckboxGroup items
         this.ckg.label = "Select as many as you can"
-
+        
         // Set the cornerRadius to `20`
         this.ckg.cornerRadius = 20
     }
-
-    onTouch(value, item, index)
-    {
+    
+    onTouch(value, item, index) {
         ui.showPopup( `Value of ${ item } is ${ value }` )
     }
 }

@@ -6,7 +6,7 @@
  * $$ ui.addDivider(parent, options, width, height) $$
  * @param {uio-Layout} parent The layout where to add the divider.
  * @param {Number} [width=1] Fraction of the parent width. Default is 1.
- * @param {String} [options] A comma separated options.\n“Inset” to add some padding.
+ * @param {String} [options] Comma separated options.\n“Inset” to add some padding.
  * @returns uio-Divider
  */
 
@@ -165,26 +165,24 @@
 
 /**
 @sample Basic
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Create a fullscreen layout with objects vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter,FillXY")
-
+        
         // Add text control to the main layout
         var text = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolores voluptatibus deleniti, eum nulla rerum dignissimos nihil, quidem facere repellendus necessitatibus incidunt non quasi doloremque delectus repellat pariatur dolorum. Omnis, vero."
         ui.addText(this.main, text, "Justify", 0.8)
-
+        
         // Add divider control to the main layout
         this.div = ui.addDivider(this.main, 0.8)
-
+        
         // Add more text control to the main layout
         ui.addText(this.main, text, "Justify", 0.8)
         
         // Add an inset divider to the main layout
         this.div = ui.addDivider(this.main, 0.8, "inset")
-
+        
         ui.addText(this.main, text, "Justify", 0.8)
     }
 }

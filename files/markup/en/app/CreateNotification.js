@@ -114,19 +114,17 @@ If you use more than one notification, **app.GetNotifyId** can be used to check 
 
 /**
 @sample Notification
-function OnStart()
-{
-    app.ShowPopup( "Sending notification" );
-    <b>notify = app.CreateNotification();
-    notify.SetMessage( "Ticker", "Title", "Text" );
-    notify.Notify( "testID" );
-    setTimeout( cancel, 5000 );</b>
+function OnStart() {
+    app.ShowPopup( "Sending notification" )
+    <b>notify = app.CreateNotification()
+    notify.SetMessage( "Ticker", "Title", "Text" )
+    notify.Notify( "testID" )
+    setTimeout( cancel, 5000 )</b>
 }
 
-function cancel()
-{
-    notify.Cancel( "testID" );
-    app.ShowPopup( "Notification cancelled" );
+function cancel() {
+    notify.Cancel( "testID" )
+    app.ShowPopup( "Notification cancelled" )
 }
  */
 

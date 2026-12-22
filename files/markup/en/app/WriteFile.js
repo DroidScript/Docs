@@ -22,13 +22,12 @@
 
 /**
 @sample Append file and get line count
-function OnStart()
-{
-    <b>app.WriteFile( "myFile.txt", "Hello World from Write\n", "Append" );</b>
-
-    var txt = app.ReadFile("myFile.txt");
-    var length = txt.split("\n").length;
-    app.ShowPopup("myFile contains " + length + " lines");
+function OnStart() {
+    <b>app.WriteFile( "myFile.txt", "Hello World from Write\n", "Append" )</b>
+    
+    var txt = app.ReadFile("myFile.txt")
+    var length = txt.split("\n").length
+    app.ShowPopup("myFile contains " + length + " lines")
 }
  */
 

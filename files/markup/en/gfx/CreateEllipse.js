@@ -59,17 +59,15 @@
 
 /**
 @sample
-cfg.Game;
+cfg.Game
 
-function OnLoad()
-{
-    <b>ellipse = gfx.CreateEllipse( 0.7, 0.4*gfx.aspect, 0xcccc00, 10, 0xbb00ff );</b>
+function OnLoad() {
+    <b>ellipse = gfx.CreateEllipse( 0.7, 0.4*gfx.aspect, 0xcccc00, 10, 0xbb00ff )</b>
 }
 
-function OnReady()
-{
-    gfx.AddGraphic( ellipse, 0.1, 0.2 );
-    gfx.Play();
+function OnReady() {
+    gfx.AddGraphic( ellipse, 0.1, 0.2 )
+    gfx.Play()
 }
  */
 

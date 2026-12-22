@@ -32,30 +32,28 @@ var html = `
 </script>
 
 <body style="text-align: center;">
-    <input type="button" onclick="btn_OnTouch()" value="Click me!"></button>
+    <input type="button" onclick="btn_OnTouch()" value="Touch me!"></button>
 </body>
-</html>`;
+</html>`
 
-var source = "app";
+var source = "app"
 
-function OnStart()
-{
-    lay = app.CreateLayout( "linear", "fillxy,vcenter" );
-
-    web = app.CreateWebView( .5, .2 );
-    web.LoadHtml( html );
-    lay.AddChild( web );
-
-    btn = app.CreateButton("call myFunction", .4, .1);
-    btn.SetOnTouch(btn_OnTouch);
-    lay.AddChild(btn);
-
-    app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "fillxy,vcenter" )
+    
+    web = app.CreateWebView( .5, .2 )
+    web.LoadHtml( html )
+    lay.AddChild( web )
+    
+    btn = app.CreateButton("call myFunction", .4, .1)
+    btn.SetOnTouch(btn_OnTouch)
+    lay.AddChild(btn)
+    
+    app.AddLayout( lay )
 }
 
-function btn_OnTouch()
-{
-    app.Execute( "app.Alert( 'source: " + source + "\\ntarget: ' + source );" );
+function btn_OnTouch() {
+    app.Execute( "app.Alert( 'source: " + source + "\\ntarget: ' + source );" )
 }
  */
 
@@ -78,7 +76,7 @@ html = """
 </script>
 
 <body style="text-align: center;">
-    <input type="button" onclick="btn_OnTouch()" value="Click me!"></button>
+    <input type="button" onclick="btn_OnTouch()" value="Touch me!"></button>
 </body>
 </html>
 """
@@ -87,15 +85,15 @@ source = "app";
 
 def OnStart():
     lay = app.CreateLayout( "linear", "fillxy,vcenter" )
-
+    
     web = app.CreateWebView( .5, .2 )
     web.LoadHtml( html )
     lay.AddChild( web )
-
+    
     btn = app.CreateButton("call myFunction", .4, .1)
     btn.SetOnTouch(btn_OnTouch)
     lay.AddChild(btn)
-
+    
     app.AddLayout( lay )
 
 def btn_OnTouch():

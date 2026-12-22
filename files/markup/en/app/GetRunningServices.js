@@ -28,30 +28,28 @@ See Also: @GetRunningApps, @GetInstalledApps
 
 /**
 @sample Show Running Services
-function OnStart()
-{
-    app.ShowProgress();
-
-    var lay = app.CreateLayout( "linear", "fillxy,vcenter" );
-
-    lst = app.CreateList( "", .9, .9 );
-    lst.SetTextSize1( 15 );
-    lay.AddChild( lst );
-
-    <b>var list = app.GetRunningServices();
-
-    for( var i in list )
-    {
-        var a = list[i];
+function OnStart() {
+    app.ShowProgress()
+    
+    var lay = app.CreateLayout( "linear", "fillxy,vcenter" )
+    
+    lst = app.CreateList( "", .9, .9 )
+    lst.SetTextSize1( 15 )
+    lay.AddChild( lst )
+    
+    <b>var list = app.GetRunningServices()
+    
+    for( var i in list ) {
+        var a = list[i]
         var body =
             "user: " + a.user +
-            "\npid: " + a.pid;
-        lst.AddItem( a.name, body );
+            "\npid: " + a.pid
+        lst.AddItem( a.name, body )
     }</b>
-
-    app.AddLayout( lay );
-
-    app.HideProgress();
+    
+    app.AddLayout( lay )
+    
+    app.HideProgress()
 }
  */
 

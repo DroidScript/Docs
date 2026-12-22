@@ -41,22 +41,19 @@
 
 /**
 @sample Scroll
-cfg.Game;
+cfg.Game
 
-function OnLoad()
-{
-    sky = gfx.CreateBackground( "/Sys/Img/Sky.jpg", "stretch" );
+function OnLoad() {
+    sky = gfx.CreateBackground( "/Sys/Img/Sky.jpg", "stretch" )
 }
 
-function OnReady()
-{
-    gfx.AddBackground( sky );
-	gfx.Play();
+function OnReady() {
+    gfx.AddBackground( sky )
+    gfx.Play()
 }
 
-function OnAnimate(t,dt)
-{
-    <b>sky.Scroll(-dt/1000, 0);</b>
+function OnAnimate(t,dt) {
+    <b>sky.Scroll(-dt/1000, 0)</b>
 }
  */
 

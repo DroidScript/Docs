@@ -8,7 +8,7 @@
  * @jdocs Add a button group into your app using the “addButtonGroup” method like this:
  * @param {uio-Layout} parent The parent layout where to add the ButtonGroup
  * @param {Array} [list] The item to be displayed on the buttn group.
- * @param {String} [options] A comma separated options.\nVariant: “Contained”, “Outlined”, “Text”, “Default”\nTheme Color: “Primary”, “Secondary”, “Default”\nSizes: “Small”, “Medium”, “Large”\nOrientation: “Horizontal”, “Vertical”\nToggleable: “Toggle”, “Radio”\nUtils: “Icon”, “NoElevation”, “Link”, NewTab, KeepCase
+ * @param {String} [options] Comma separated options.\nVariant: “Contained”, “Outlined”, “Text”, “Default”\nTheme Color: “Primary”, “Secondary”, “Default”\nSizes: “Small”, “Medium”, “Large”\nOrientation: “Horizontal”, “Vertical”\nToggleable: “Toggle”, “Radio”\nUtils: “Icon”, “NoElevation”, “Link”, NewTab, KeepCase
  * @param {Number} [width] Fraction of the parent width “[0-1]”
  * @param {Number} [height] Fraction of the parent height “[0-1]”
  * @returns uio-ButtonGroup
@@ -18,7 +18,7 @@
 /**
  * A toggleable buttongroup can accept additional “Radio” option to have atmost one toggled button item. If buttongroup is toggleable, please refer to the “setOnTouch” callback for the correct order of arguments.
  * 
- * The “Link" option renders the buttons as anchor tag that will open a link provided in “urls” setter property. The "NewTab” option will allow the link to be open in a new tab window.
+ * The “Link" option renders the buttons as an anchor tag that opens a link provided in “urls” setter property. The "NewTab” option opens the link  in a new tab.
  */
 
 
@@ -181,14 +181,14 @@
 
 
     /** ### setOnTouch
-     * Adds a callback handler when a button item is touch. If the button is “toggleable” the arguments pass into the callback function is “text, index, active, pos” respectively, where “active” is the active state of the button item.
+     * Adds a callback handler when a button item is touched. If the button is “toggleable” the arguments passed to the callback function are “text, index, active, pos” respectively, where “active” is the active state of the button item.
      * $$ btg.setOnTouch( callback ) $$
      * @param {Function} callback The callback function to be called. ---> @arg {String} text The button text. @arg {Number} index The index of the corresponding button item. @arg {Boolean} active The active state of the button item if button is “toggleable”. @arg {Object} pos The position of the touch event.
      */
 
 
     /** ### setOnContextMenu
-     * Adds a callback function on right click.
+     * Adds a callback function for a long press or right click.
      * $$ btg.setOnContextMenu( callback ) $$
      * @param {Function} callback The callback function to be called on context menu event or right click event. ---> @arg {String} text Button text. @arg {Number} index The index of the corresponding button. @arg {Object} pos The position of the touch event.
      */
@@ -336,25 +336,22 @@
 
 /**
 @sample Basic ButtonGroup
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with object vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
-
+        
         // Initialize button items
         var buttons = ["Button 1", "Button 2", "Button 3"]
-
+        
         // Add a ButtonGroup control to the main layout
         this.btg = ui.addButtonGroup(this.main, buttons, "", 0.9)
-
+        
         // Add a callback handler for `onTouch` event
         this.btg.setOnTouch( this.onTouch )
     }
-
-    onTouch(text, index)
-    {
+    
+    onTouch(text, index) {
         // Display the touched button text
         ui.showPopup( text )
     }
@@ -364,31 +361,28 @@ class Main extends App
 
 /**
 @sample ButtonGroup variants
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with object vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
         this.main.setChildMargins(0, 0.05, 0, 0.05)
-
+        
         var buttons = ["Button 1", "Button 2", "Button 3"]
-
+        
         // Add a contained ButtonGroup to the main layout
         this.btg1 = ui.addButtonGroup(this.main, buttons, "Contained,Primary", 0.9)
         this.btg1.setOnTouch( this.onTouch )
-
+        
         // Add an outlined ButtonGroup to the main layout
         this.btg2 = ui.addButtonGroup(this.main, buttons, "Outlined,Primary", 0.9)
         this.btg2.setOnTouch( this.onTouch )
-
+        
         // Add a text ButtonGroup to the main layout
         this.btg3 = ui.addButtonGroup(this.main, buttons, "Text,Primary", 0.9)
         this.btg3.setOnTouch( this.onTouch )
     }
-
-    onTouch(text, index)
-    {
+    
+    onTouch(text, index) {
         // Display the touched button text
         ui.showPopup( text )
     }
@@ -398,32 +392,29 @@ class Main extends App
 
 /**
 @sample ButtonGroup colors
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with object vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
         this.main.setChildMargins(0, 0.05, 0, 0.05)
-
+        
         // Initialize button items
         var buttons = ["Button 1", "Button 2", "Button 3"]
-
+        
         // Add defualt ButtonGroup to the main layout
         this.btg1 = ui.addButtonGroup(this.main, buttons, "Default", 0.9)
         this.btg1.setOnTouch( this.onTouch )
-
+        
         // Add primary ButtonGroup to the main layout
         this.btg2 = ui.addButtonGroup(this.main, buttons, "Primary", 0.9)
         this.btg2.setOnTouch( this.onTouch )
-
+        
         // Add secondary ButtonGroup to the main layout
         this.btg3 = ui.addButtonGroup(this.main, buttons, "Secondary", 0.9)
         this.btg3.setOnTouch( this.onTouch )
     }
-
-    onTouch(text, index)
-    {
+    
+    onTouch(text, index) {
         // Display the touched button text
         ui.showPopup( text )
     }
@@ -433,32 +424,29 @@ class Main extends App
 
 /**
 @sample ButtonGroup sizes
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with object vertically centered
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
         this.main.setChildMargins(0, 0.05, 0, 0.05)
-
+        
         // Initialize button items
         var buttons = ["Button 1", "Button 2", "Button 3"]
-
+        
         // Add small size ButtonGroup to the main layout
         this.btg1 = ui.addButtonGroup(this.main, buttons, "Contained,Primary,Small", 0.9)
         this.btg1.setOnTouch( this.onTouch )
-
+        
         // Add medium/default size ButtonGroup to the main layout
         this.btg2 = ui.addButtonGroup(this.main, buttons, "Contained,Primary,Medium", 0.9)
         this.btg2.setOnTouch( this.onTouch )
-
+        
         // Add large size ButtonGroup to the main layout
         this.btg3 = ui.addButtonGroup(this.main, buttons, "Contained,Primary,Large", 0.9)
         this.btg3.setOnTouch( this.onTouch )
     }
-
-    onTouch(text, index)
-    {
+    
+    onTouch(text, index) {
         // Display the touched button text
         ui.showPopup( text )
     }
@@ -468,32 +456,29 @@ class Main extends App
 
 /**
 @sample ButtonGroup icons
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a fullscreen layout with object vertically centered.
         this.main = ui.addLayout("main", "Linear", "VCenter", 1, 1)
         this.main.setChildMargins(0, 0.05, 0, 0.05)
-
+        
         // Initialize button items
         var buttons = ["delete", "shopping_cart", "dashboard"]
-
+        
         // Add small and primary contained ButtonGroup icons to the main layout
         this.btg1 = ui.addButtonGroup(this.main, buttons, "Contained,Primary,Small,Icon")
         this.btg1.setOnTouch( this.onTouch )
-
+        
         // Add a medium and secondary outlined ButtonGroup icons to the main layout
         this.btg2 = ui.addButtonGroup(this.main, buttons, "Outlined,Secondary,Medium,Icon")
         this.btg2.setOnTouch( this.onTouch )
-
+        
         // Add a large and default text ButtonGroup icons to the main layout
         this.btg3 = ui.addButtonGroup(this.main, buttons, "Text,Large,Icon")
         this.btg3.setOnTouch( this.onTouch )
     }
-
-    onTouch(text, index)
-    {
+    
+    onTouch(text, index) {
         // Display the touched button text
         ui.showPopup( text )
     }

@@ -246,7 +246,7 @@ If you need to, you can use the **Execute** method to execute JavaScript code wi
 
 /** ### SetErrorPage ###
  * @brief Define error page
- * Define a url loaded when an error occured.
+ * Define a url loaded when an error occurs.
  * $$ web.SetErrorPage(url) $$
  * @param {str_url} url
  */
@@ -273,7 +273,7 @@ If you need to, you can use the **Execute** method to execute JavaScript code wi
 
 /** ### SetOnBlob ###
  * @brief Handle objectUrls/blobs
- * %cb% recieved an objectUrls/blobs
+ * %cb% an object URL or blob is received
  * $$ web.SetOnBlob(callback) $$
  * @param {fnc_json} callback {"pNames":["objectUrls"],"pTypes":["str"]}
  */
@@ -296,8 +296,8 @@ If you need to, you can use the **Execute** method to execute JavaScript code wi
 
 
 /** ### SetOnError ###
- * @brief Called when an error occured
- * %cb% an error occured.
+ * @brief Called when an error occurs
+ * %cb% an error occurs.
  * $$ web.SetOnError(callback) $$
  * @param {fnc_json} callback {"pNames":["error"],"pTypes":["str"]}
  */
@@ -323,7 +323,7 @@ If you need to, you can use the **Execute** method to execute JavaScript code wi
 
 /** ### SetOnUrl ###
  * @brief Called when link clicked
- * %cb% the user clicked a link.
+ * %cb% the user touches a link.
  * $$ web.SetOnUrl(callback) $$
  * @param {fnc_json} callback {"pNames":["url"],"pTypes":["str_url"]}
  */
@@ -362,7 +362,7 @@ If you need to, you can use the **Execute** method to execute JavaScript code wi
 
 /** ### SetUseBrowser ###
  * @brief Define which URLs open in browser
- * Gives control over which URLs open a browser when clicked by the user.
+ * Gives control over which URLs open a browser when touched by the user.
  * $$ web.SetUseBrowser(urlFilter) $$
  * @param {str} urlFilter
  */
@@ -420,22 +420,20 @@ If you need to, you can use the **Execute** method to execute JavaScript code wi
 
 /**
 @sample Remote
-function OnStart()
-{
-    lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-     <b>web = app.CreateWebView( 1, 1, "Progress" );
-     web.SetOnProgress( web_OnProgess );
-     lay.AddChild( web );</b>
-
-     app.AddLayout( lay );
-
-     web.LoadUrl( "http:///www.google.com" );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+     
+     <b>web = app.CreateWebView( 1, 1, "Progress" )
+     web.SetOnProgress( web_OnProgess )
+     lay.AddChild( web )</b>
+     
+     app.AddLayout( lay )
+     
+     web.LoadUrl( "http:///www.google.com" )
 }
 
-function web_OnProgess( progress )
-{
-     app.Debug( "progress = " + progress );
+function web_OnProgess( progress ) {
+     app.Debug( "progress = " + progress )
 }
  */
 
@@ -443,17 +441,16 @@ function web_OnProgess( progress )
 
 /**
 @sample Local File
-function OnStart()
-{
-    lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-     <b>web = app.CreateWebView( 0.8, 0.8 );
-     web.SetBackColor( "#00000000" );
-     lay.AddChild( web );</b>
-
-     app.AddLayout( lay );
-
-     web.LoadUrl( "file:///Sys/Html/Page.htm" );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+     
+     <b>web = app.CreateWebView( 0.8, 0.8 )
+     web.SetBackColor( "#00000000" )
+     lay.AddChild( web )</b>
+     
+     app.AddLayout( lay )
+     
+     web.LoadUrl( "file:///Sys/Html/Page.htm" )
 }
  */
 
@@ -461,23 +458,22 @@ function OnStart()
 
 /**
 @sample Direct Html
-function OnStart()
-{
-    lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-    <b>web = app.CreateWebView( 0.8, 0.8 );
-    web.SetBackColor( "#00000000" );
-    lay.AddChild( web );</b>
-
-    app.AddLayout( lay );
-
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    <b>web = app.CreateWebView( 0.8, 0.8 )
+    web.SetBackColor( "#00000000" )
+    lay.AddChild( web )</b>
+    
+    app.AddLayout( lay )
+    
     html = "<html><body><center>" +
         "    <img src='Img/Droid2.png'>" +
         "    <div style='color:white; font-size:30;'>" +
         "    Hello World!</div><br>" +
-        "</center></body></html>";
-
-    web.LoadHtml( html, "file:///Sys/" );
+        "</center></body></html>"
+    
+    web.LoadHtml( html, "file:///Sys/" )
 }
  */
 

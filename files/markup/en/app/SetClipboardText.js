@@ -19,9 +19,8 @@
 
 /**
 @sample Example
-function OnStart()
-{
-	<b>app.SetClipboardText( "Sample Text" );</b>
+function OnStart() {
+    <b>app.SetClipboardText( "Sample Text" )</b>
 }
  */
 

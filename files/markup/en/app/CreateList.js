@@ -479,26 +479,23 @@ Or create lists with Gradient backgrounds like this:<sample Gradient Background>
 
 /**
 @sample Simple
-function OnStart()
-{
-	lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
-
-	<b>lst = app.CreateList( "Fred,Bill,Jim", 0.8, 0.4 );
-	lst.SetOnTouch( lst_OnTouch );
-	lst.SetOnLongTouch( lst_OnLongTouch );
-	lay.AddChild( lst );</b>
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
+    
+    <b>lst = app.CreateList( "Fred,Bill,Jim", 0.8, 0.4 )
+    lst.SetOnTouch( lst_OnTouch )
+    lst.SetOnLongTouch( lst_OnLongTouch )
+    lay.AddChild( lst )</b>
+    
+    app.AddLayout( lay )
 }
 
-function lst_OnTouch( title, body, icon, index )
-{
-	app.ShowPopup( "Item = " + title + ", Index = " + index, "Short" );
+function lst_OnTouch( title, body, icon, index ) {
+    app.ShowPopup( "Item = " + title + ", Index = " + index, "Short" )
 }
 
-function lst_OnLongTouch( title, body, icon, index )
-{
-	app.ShowPopup( "Long Touch Item = " + title + ", Index = " + index, "Short" );
+function lst_OnLongTouch( title, body, icon, index ) {
+    app.ShowPopup( "Long Touch Item = " + title + ", Index = " + index, "Short" )
 }
  */
 
@@ -506,22 +503,20 @@ function lst_OnLongTouch( title, body, icon, index )
 
 /**
 @sample Gray on White
-function OnStart()
-{
-	lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
-
-	<b>lst = app.CreateList( "Fred,Bill,Jim", 0.8, 0.4  );
-	lst.SetTextColor( "#ff666666" );
-	lst.SetBackColor( "#ffffffff" );
-	lst.SetOnTouch( lst_OnTouch );
-	lay.AddChild( lst );</b>
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
+    
+    <b>lst = app.CreateList( "Fred,Bill,Jim", 0.8, 0.4  )
+    lst.SetTextColor( "#ff666666" )
+    lst.SetBackColor( "#ffffffff" )
+    lst.SetOnTouch( lst_OnTouch )
+    lay.AddChild( lst )</b>
+    
+    app.AddLayout( lay )
 }
 
-function lst_OnTouch( title, body, type, index )
-{
-	app.ShowPopup( "Touched Item = " + title );
+function lst_OnTouch( title, body, type, index ) {
+    app.ShowPopup( "Touched Item = " + title )
 }
  */
 
@@ -529,21 +524,19 @@ function lst_OnTouch( title, body, type, index )
 
 /**
 @sample Title + Icon
-function OnStart()
-{
-	lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
-
-	<b>var data = "Folder:folder,Audio:audio,Photo:photo,Video:video";
-	lst = app.CreateList( data, 0.8, 0.4 );
-	lst.SetOnTouch( lst_OnTouch );
-	lay.AddChild( lst );</b>
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
+    
+    <b>var data = "Folder:folder,Audio:audio,Photo:photo,Video:video"
+    lst = app.CreateList( data, 0.8, 0.4 )
+    lst.SetOnTouch( lst_OnTouch )
+    lay.AddChild( lst )</b>
+    
+    app.AddLayout( lay )
 }
 
-function lst_OnTouch( title, body, type, index )
-{
-	app.ShowPopup( "Touched Item = " + title );
+function lst_OnTouch( title, body, type, index ) {
+    app.ShowPopup( "Touched Item = " + title )
 }
  */
 
@@ -551,22 +544,20 @@ function lst_OnTouch( title, body, type, index )
 
 /**
 @sample Title + Body
-function OnStart()
-{
-	lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
-
-	<b>var data = "The Hobbit:Author^c^ J.R.R. Tolkien:null";
-	data += ",Watership Down:Author^c^ Richard Adams:null";
-	lst = app.CreateList( data, 0.8, 0.4 );
-	lst.SetOnTouch( lst_OnTouch );
-	lay.AddChild( lst );</b>
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
+    
+    <b>var data = "The Hobbit:Author^c^ J.R.R. Tolkien:null"
+    data += ",Watership Down:Author^c^ Richard Adams:null"
+    lst = app.CreateList( data, 0.8, 0.4 )
+    lst.SetOnTouch( lst_OnTouch )
+    lay.AddChild( lst )</b>
+    
+    app.AddLayout( lay )
 }
 
-function lst_OnTouch( title, body, type, index )
-{
-	app.ShowPopup( "Touched Item = " + title );
+function lst_OnTouch( title, body, type, index ) {
+    app.ShowPopup( "Touched Item = " + title )
 }
  */
 
@@ -574,23 +565,21 @@ function lst_OnTouch( title, body, type, index )
 
 /**
 @sample Orange Buttons
-function OnStart()
-{
-	lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
-
-	<b>var data = "Button 1,Button 2,Button 3,Button 4";
-	lst = app.CreateList( data, 0.8, 0.8, "OrangeButton" );
-	lst.SetBackColor( "#ffffff" );
-	lst.SetPadding( 0.1, 0.1, 0.1, 0.1 );
-	lst.SetOnTouch( lst_OnTouch );
-	lay.AddChild( lst );</b>
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
+    
+    <b>var data = "Button 1,Button 2,Button 3,Button 4"
+    lst = app.CreateList( data, 0.8, 0.8, "OrangeButton" )
+    lst.SetBackColor( "#ffffff" )
+    lst.SetPadding( 0.1, 0.1, 0.1, 0.1 )
+    lst.SetOnTouch( lst_OnTouch )
+    lay.AddChild( lst )</b>
+    
+    app.AddLayout( lay )
 }
 
-function lst_OnTouch( title, body, type, index )
-{
-	app.ShowPopup( "Touched Item = " + title );
+function lst_OnTouch( title, body, type, index ) {
+    app.ShowPopup( "Touched Item = " + title )
 }
  */
 
@@ -598,29 +587,26 @@ function lst_OnTouch( title, body, type, index )
 
 /**
 @sample Gradient Background
-function OnStart()
-{
-	lay = app.CreateLayout( "Linear", "VCenter,FillXY" );
-
-	<b>var data = "";
-	for( var i = 1; i <= 30; i++ )
-	{
-		if( i > 1 ) data += ",";
-		data += "Item " + i + ":Details for item " + i + ":null";
-	}
-	lst = app.CreateList( data, 1, 1, "WhiteGrad" );
-	lst.SetTextColor1( "#ff555558");
-	lst.SetTextColor2( "#ff555558" );
-	lst.SetTextMargins( 0.04, 0, 0, 0 );
-	lst.SetOnTouch( lst_OnTouch );
-	lay.AddChild( lst );</b>
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "Linear", "VCenter,FillXY" )
+    
+    <b>var data = ""
+    for( var i = 1; i <= 30; i++ ) {
+        if( i > 1 ) data += ","
+        data += "Item " + i + ":Details for item " + i + ":null"
+    }
+    lst = app.CreateList( data, 1, 1, "WhiteGrad" )
+    lst.SetTextColor1( "#ff555558")
+    lst.SetTextColor2( "#ff555558" )
+    lst.SetTextMargins( 0.04, 0, 0, 0 )
+    lst.SetOnTouch( lst_OnTouch )
+    lay.AddChild( lst )</b>
+    
+    app.AddLayout( lay )
 }
 
-function lst_OnTouch( title, body, type, index )
-{
-	app.ShowPopup( "Touched Item = " + title );
+function lst_OnTouch( title, body, type, index ) {
+    app.ShowPopup( "Touched Item = " + title )
 }
  */
 

@@ -20,9 +20,8 @@
 
 /**
 @sample Send SMS
-function OnStart()
-{
-    app.SendSMS( "Hello World!", "0123456789" );
+function OnStart() {
+    app.SendSMS( "Hello World!", "0123456789" )
 }
  */
 

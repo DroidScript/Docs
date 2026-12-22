@@ -17,16 +17,14 @@
 
 /**
 @sample Check Screen On
-function OnStart()
-{
+function OnStart() {
     app.ShowPopup( "You may now disable your screen." )
-    setTimeout( checkScreenOn, 5000 );
+    setTimeout( checkScreenOn, 5000 )
 }
 
-function checkScreenOn()
-{
-    <b>screenOn = app.IsScreenOn();</b>
-    app.ShowPopup( screenOn, "Screen On:" );
+function checkScreenOn() {
+    <b>screenOn = app.IsScreenOn()</b>
+    app.ShowPopup( screenOn, "Screen On:" )
 }
  */
 

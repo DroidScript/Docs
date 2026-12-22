@@ -31,9 +31,8 @@ See Also: @Error, @ShowTextDialog, @CreateYesNoDialog.
 
 /**
 @sample No Title
-function OnStart()
-{
-	<b>app.Alert( "Hello World!" );</b>
+function OnStart() {
+    <b>app.Alert( "Hello World!" )</b>
 }
  */
 
@@ -41,9 +40,8 @@ function OnStart()
 
 /**
 @sample Yellow Title
-function OnStart()
-{
-	<b>app.Alert( "This is an alert box", "Hello Yellow World!", "", -100 );</b>
+function OnStart() {
+    <b>app.Alert( "This is an alert box", "Hello Yellow World!", "", -100 )</b>
 }
  */
 

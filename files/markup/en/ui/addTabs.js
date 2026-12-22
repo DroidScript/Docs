@@ -7,7 +7,7 @@
  * $$ tab = ui.addTabs(parent, list, options, width, height) $$
  * @param {uio-Layout} parent The parent layout where to add the Tabs Component.
  * @param {Array} [list] An array of tab names.
- * @param {String} [options] A comma separated options.\nSwipe: “Swipeable”\nTheme Colors: “Primary”, “Secondary”, “Inherit”, “Transparent”, “Default”\nVariant: “Standard”, “Scrollable”, “FullWidth”\nLayout: “Linear”, “Absolute”\nUtils: “Icon”, “Center”, “Paper”, “KeepCase”
+ * @param {String} [options] Comma separated options.\nSwipe: “Swipeable”\nTheme Colors: “Primary”, “Secondary”, “Inherit”, “Transparent”, “Default”\nVariant: “Standard”, “Scrollable”, “FullWidth”\nLayout: “Linear”, “Absolute”\nUtils: “Icon”, “Center”, “Paper”, “KeepCase”
  * @param {Number} [width] Fraction of the parent width “[0-1]”
  * @param {Number} [height] Fraction of the parent height “[0-1]”
  * @returns uio-Tabs
@@ -192,7 +192,7 @@
 
 
     /** ### setOnTouch
-     * Add a callback function when a tab item i click.
+     * Add a callback function when a tab item is touched.
      * $$ tab.setOnTouch( callback ) $$
      * @param {Function} callback The callback function. ---> @arg {String} name The tab name text. @arg {Number} index The tab item index. @arg {Object} pos The event position object.
      */
@@ -328,7 +328,7 @@
 
 
 	/** ### setOnContextMenu
-     * Adds a callback function on right click.
+     * Adds a callback function for a long press or right click.
      * $$ tab.setOnContextMenu( callback ) $$
      * @param {Function} callback The callback function to be called on context menu event or right click event. ---> @arg {String} text The text of the tab item. @arg {Number} index The index of the corresponding tab item. @arg {Object} pos The position of the touch event.
      */
@@ -381,41 +381,38 @@
 
 /**
 @sample Basic
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered
         this.main = ui.addLayout( "main", "Linear", "FillXY,VCenter")
         this.main.backColor = "#e0e0e0"
-
+        
         // Initialize tab names array
         var tabs = ["Tab 1", "Tab 2", "Tab 3"]
-
+        
         // Adds a tab component to the main layout.
         this.tabs = ui.addTabs(this.main, tabs, "", 0.8, 0.8)
-
+        
         // Handle tab changes
         this.tabs.setOnChange( this.onChange )
-
+        
         // get the first tab and add a button control
         this.tab1 = this.tabs.getLayout(0)
         this.tab1.options = "VCenter"
         this.btn = ui.addButton(this.tab1, "Button", "Secondary", 0.5)
-
+        
         // get the second tab and add a text control.
         this.tab2 = this.tabs.getLayout(1)
         this.tab2.options = "VCenter"
         this.txt = ui.addText(this.tab2, "Lorem ipsum dolor set amit", "Center", 1)
-
+        
         // get the third tab and add a checkbox control
         this.tab3 = this.tabs.getLayout(2)
         this.tab3.options = "VCenter"
         this.ckb = ui.addCheckbox(this.tab3, "Check me", "Secondary")
     }
-
-    onChange(tab, index)
-    {
+    
+    onChange(tab, index) {
         ui.showPopup( tab + " : Index " + index)
     }
 }
@@ -424,45 +421,42 @@ class Main extends App
 
 /**
 @sample  With Icon
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered
         this.main = ui.addLayout( "main", "Linear", "FillXY,VCenter")
         this.main.backColor = "#e0e0e0"
-
+        
         // Initialize tabs array with leading icons
         var tabs = [
             ["favorite", "Favorites"],
             ["bluetooth", "Bluetooth"],
             ["wifi", "Connection"]
         ]
-
+        
         // Adds a tab component to the main layout and passing the `icon` option
         this.tabs = ui.addTabs(this.main, tabs, "Icon", 0.8, 0.8)
-
+        
         // Handle tab changes
         this.tabs.setOnChange( this.onChange )
-
+        
         // get the first tab and add a button control
         this.tab1 = this.tabs.getLayout(0)
         this.tab1.options = "VCenter"
         this.btn = ui.addButton(this.tab1, "Button", "Secondary", 0.5)
-
+        
         // get the second tab and add a text control.
         this.tab2 = this.tabs.getLayout(1)
         this.tab2.options = "VCenter"
         this.txt = ui.addText(this.tab2, "Lorem ipsum dolor set amit", "Center", 1)
-
+        
         // get the third tab and add a checkbox control
         this.tab3 = this.tabs.getLayout(2)
         this.tab3.options = "VCenter"
         this.ckb = ui.addCheckbox(this.tab3, "Check me", "Secondary")
     }
-
-    onChange(tab, index)
-    {
+    
+    onChange(tab, index) {
         ui.showPopup( tab + " : Index " + index)
     }
 }
@@ -471,24 +465,22 @@ class Main extends App
 
 /**
 @sample Swipeable tabs
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered
         this.main = ui.addLayout( "main", "Linear", "FillXY,VCenter")
         this.main.backColor = "#e0e0e0"
-
+        
         // Initialize tabs names array
         var tabs = ["Tab 1", "Tab 2", "Tab 3"]
-
+        
         // Adds a tab component to the main layout and passing the `swipeable` option
         // to enable swiping gesture
         this.tabs = ui.addTabs( this.main, tabs, "Swipeable", 0.8, 0.8)
-
+        
         // Handle tab changes
         this.tabs.setOnChange( this.onChange )
-
+        
         // get the first tab and add a text control
         this.tab1 = this.tabs.getLayout(0)
         this.tab1.options = "VCenter"
@@ -498,14 +490,13 @@ class Main extends App
         // get the second tab and add a button control.
         this.tab2 = this.tabs.getLayout(1)
         this.tab2.backColor = "green"
-
+        
         // get the third tab and add a checkbox control
         this.tab3 = this.tabs.getLayout(2)
         this.tab3.backColor = "blue"
     }
-
-    onChange(tab, index)
-    {
+    
+    onChange(tab, index) {
         ui.showPopup( tab + " : Index " + index)
     }
 }
@@ -514,30 +505,28 @@ class Main extends App
 
 /**
 @sample Open tabs programmatically
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Set the primary and secondary theme colors
         ui.setThemeColor("#673ab7", "#ffc107")
-
+        
         // Creates a layout with objects verticaly centered
         this.main = ui.addLayout("main", "Linear", "FillXY,VCenter")
         this.main.backColor = "#e0e0e0"
-
+        
         // Initialize tabs names array with leading icons
         var tabs = [
             ["favorite", "Favorites"],
             ["bluetooth", "Bluetooth"],
             ["wifi", "Connection"]
         ]
-
+        
         // Adds a tab component to the main layout
         this.tabs = ui.addTabs(this.main, tabs, "Icon,Center,Primary", 0.8, 0.8)
-
+        
         // Handle tab changes
         this.tabs.setOnChange( this.onChange )
-
+        
         // get the first tab and add a button control
         // to open the second tab by its index
         this.tab1 = this.tabs.getLayout(0)
@@ -546,7 +535,7 @@ class Main extends App
         this.btn1.setOnTouch(() => {
             this.tabs.showTabByIndex( 1 )
         })
-
+        
         // get the second tab and add a button control
         // to open the last tab by its index
         this.tab2 = this.tabs.getLayout(1)
@@ -555,7 +544,7 @@ class Main extends App
         this.btn2.setOnTouch(() => {
             this.tabs.showTabByIndex( 2 )
         })
-
+        
         // get the third tab and add a button control 
         // to open the first tab by its tab name
         this.tab3 = this.tabs.getLayout(2)
@@ -565,9 +554,8 @@ class Main extends App
             this.tabs.showTab( "Favorites" )
         })
     }
-
-    onChange(tab, index)
-    {
+    
+    onChange(tab, index) {
         ui.showPopup( tab + " : Index " + index)
     }
 }
@@ -576,46 +564,43 @@ class Main extends App
 
 /**
 @sample Icon only
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Set the primary and secondary theme colors
         ui.setTheme( "dark" )
-
+        
         // Creates a layout with objects verticaly centered
         this.main = ui.addLayout("main", "Linear", "FillXY,VCenter")
-
+        
         // Initialize tabs array with icons only
-        var tabs = ["favorite", "person", "wifi"];
-
+        var tabs = ["favorite", "person", "wifi"]
+        
         // Adds a tab component to the main layout
         this.tabs = ui.addTabs(this.main, tabs, "Icon", 1, 1)
-
+        
         // Set the tab height to 40px
-        this.tabs.tabHeight = 40;
-
+        this.tabs.tabHeight = 40
+        
         // Handle tab changes
         this.tabs.setOnChange( this.onChange )
-
+        
         // get the first tab and add a button control
         this.tab1 = this.tabs.getLayout(0)
         this.tab1.options = "VCenter"
         this.btn = ui.addButton(this.tab1, "Button", "Secondary", 0.5)
-
+        
         // get the second tab and add a text control.
         this.tab2 = this.tabs.getLayout(1)
         this.tab2.options = "VCenter"
         this.txt = ui.addText(this.tab2, "Lorem ipsum dolor set amit", "Center", 1)
-
+        
         // get the third tab and add a checkbox control
         this.tab3 = this.tabs.getLayout(2)
         this.tab3.options = "VCenter"
         this.ckb = ui.addCheckbox(this.tab3, "Check me", "Secondary")
     }
-
-    onChange(tab, index)
-    {
+    
+    onChange(tab, index) {
         ui.showPopup(tab + " : Index " + index, "Bottom")
     }
 }
@@ -624,20 +609,18 @@ class Main extends App
 
 /**
 @sample Custom colors and sizes
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Creates a layout with objects verticaly centered
         this.main = ui.addLayout("main", "Linear", "FillXY,VCenter")
-
+        
         // Initialize tabs array with leading icons
         var tabs = [
             ["favorite", "Favorites"],
             ["bluetooth", "Bluetooth"],
             ["wifi", "Connection"]
         ]
-
+        
         // Adds a tab component to the main layout
         // add some styling to the backColor, textColor, iconColor, iconSize and indicator
         this.tabs = ui.addTabs(this.main, tabs, "Icon", 0.8, 0.8)
@@ -809,46 +792,43 @@ def onChange(tab, index):
 
 /**
 @sample Icon only
-class Main extends App
-{
-    onStart()
-    {
+class Main extends App {
+    onStart() {
         // Set the primary and secondary theme colors
         ui.setTheme( "dark" )
-
+        
         // Creates a layout with objects verticaly centered
         this.main = ui.addLayout("main", "Linear", "FillXY,VCenter")
-
+        
         // Initialize tabs array with icons only
-        var tabs = ["favorite", "person", "wifi"];
-
+        var tabs = ["favorite", "person", "wifi"]
+        
         // Adds a tab component to the main layout
         this.tabs = ui.addTabs(this.main, tabs, "Icon", 1, 1)
-
+        
         // Set the tab height to 40px
-        this.tabs.tabHeight = 40;
-
+        this.tabs.tabHeight = 40
+        
         // Handle tab changes
         this.tabs.setOnChange( this.onChange )
-
+        
         // get the first tab and add a button control
         this.tab1 = this.tabs.getLayout(0)
         this.tab1.options = "VCenter"
         this.btn = ui.addButton(this.tab1, "Button", "Secondary", 0.5)
-
+        
         // get the second tab and add a text control.
         this.tab2 = this.tabs.getLayout(1)
         this.tab2.options = "VCenter"
         this.txt = ui.addText(this.tab2, "Lorem ipsum dolor set amit", "Center", 1)
-
+        
         // get the third tab and add a checkbox control
         this.tab3 = this.tabs.getLayout(2)
         this.tab3.options = "VCenter"
         this.ckb = ui.addCheckbox(this.tab3, "Check me", "Secondary")
     }
-
-    onChange(tab, index)
-    {
+    
+    onChange(tab, index) {
         ui.showPopup(tab + " : Index " + index, "Bottom")
     }
 }

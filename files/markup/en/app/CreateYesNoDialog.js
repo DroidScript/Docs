@@ -75,16 +75,14 @@
 
 /**
 @sample Basic
-function OnStart()
-{
-    ynd = app.CreateYesNoDialog( "Choose an answer" );
-    ynd.SetOnTouch( Ynd_OnTouch );
-    ynd.Show();
+function OnStart() {
+    ynd = app.CreateYesNoDialog( "Choose an answer" )
+    ynd.SetOnTouch( Ynd_OnTouch )
+    ynd.Show()
 }
 
-function Ynd_OnTouch( result )
-{
-    app.Alert( result, "Result" );
+function Ynd_OnTouch( result ) {
+    app.Alert( result, "Result" )
 }
  */
 

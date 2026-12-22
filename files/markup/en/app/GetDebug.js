@@ -31,11 +31,10 @@ See Also: @Debug, @SetDebug, @IsDebugging
 
 /**
 @sample
-function OnStart()
-{
-	app.SetDebug("adb");
-	var switches = app.GetDebug();
-	app.Alert(switches);
+function OnStart() {
+    app.SetDebug("adb")
+    var switches = app.GetDebug()
+    app.Alert(switches)
 }
  */
 

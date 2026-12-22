@@ -32,12 +32,11 @@ See Also: @WalkFolder, @IsFolder, @CreateList
 
 /**
 @sample List home directory
-function OnStart()
-{
-	<b>var list = app.ListFolder( "/sdcard/" );</b>
-
-	ldg = app.CreateListDialog( "/sdcard/*", list );
-	ldg.Show();
+function OnStart() {
+    <b>var list = app.ListFolder( "/sdcard/" )</b>
+    
+    ldg = app.CreateListDialog( "/sdcard/*", list )
+    ldg.Show()
 }
  */
 
@@ -45,12 +44,11 @@ function OnStart()
 
 /**
 @sample List .jpg assets
-function OnStart()
-{
-	<b>var list = app.ListFolder( "/Sys/Img", ".jpg" );</b>
-
-	ldg = app.CreateListDialog( "/Sys/Img/*.jpg", list );
-	ldg.Show();
+function OnStart() {
+    <b>var list = app.ListFolder( "/Sys/Img", ".jpg" )</b>
+    
+    ldg = app.CreateListDialog( "/Sys/Img/*.jpg", list )
+    ldg.Show()
 }
  */
 

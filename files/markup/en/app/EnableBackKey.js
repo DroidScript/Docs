@@ -24,21 +24,18 @@ You can use this method to create a custom _BACK_ command that allows you to nav
 
 /**
 @sample Example
-function OnStart()
-{
-	<b>app.EnableBackKey( false );</b>
+function OnStart() {
+    <b>app.EnableBackKey( false )</b>
 }
 
-function OnBack()
-{
-	var yesNo = app.CreateYesNoDialog( "Exit App?" );
-	yesNo.SetOnTouch( yesNo_OnTouch );
-	yesNo.Show();
+function OnBack() {
+    var yesNo = app.CreateYesNoDialog( "Exit App?" )
+    yesNo.SetOnTouch( yesNo_OnTouch )
+    yesNo.Show()
 }
 
-function yesNo_OnTouch( result )
-{
-	if( result=="Yes" ) app.Exit();
+function yesNo_OnTouch( result ) {
+    if( result=="Yes" ) app.Exit()
 }
  */
 

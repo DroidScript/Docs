@@ -29,34 +29,32 @@ var langJson = `
             "es":"Selecciona tu idioma preferido en el menú 'Configuración'"
         }
     }
-}`;
+}`
 
-function OnStart()
-{
-    app.WriteFile( "lang.json", langJson );
-    app.SetAppLanguage( "English" );
-
-    lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-    spinLang = app.CreateSpinner( "English,Español", 0.4 );
-    spinLang.SetOnChange( spinLang_OnChange );
-    lay.AddChild( spinLang );
-
-    app.AddLayout( lay );
+function OnStart() {
+    app.WriteFile( "lang.json", langJson )
+    app.SetAppLanguage( "English" )
     
-    info();
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    spinLang = app.CreateSpinner( "English,Español", 0.4 )
+    spinLang.SetOnChange( spinLang_OnChange )
+    lay.AddChild( spinLang )
+    
+    app.AddLayout( lay )
+    
+    info()
 }
 
-function spinLang_OnChange()
-{
-    language = spinLang.GetText();
-    app.SetAppLanguage( language );
-
-    info();
+function spinLang_OnChange() {
+    language = spinLang.GetText()
+    app.SetAppLanguage( language )
+    
+    info()
 }
 
 function info() {
-    app.ShowPopup(T( "SelectLang" ));
+    app.ShowPopup(T( "SelectLang" ))
 }
  */
 

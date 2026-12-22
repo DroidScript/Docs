@@ -18,17 +18,15 @@
 
 /**
 @sample Square
-cfg.Game;
+cfg.Game
 
-function OnLoad()
-{
+function OnLoad() {
     square = gfx.CreateRectangle( 0.4, 0.4*gfx.aspect, 0x2255ff )
 }
 
-function OnReady()
-{
-    gfx.AddGraphic( square, 0.3, 0.2 );
-    gfx.Play();
+function OnReady() {
+    gfx.AddGraphic( square, 0.3, 0.2 )
+    gfx.Play()
 }
  */
 

@@ -18,10 +18,9 @@
 
 /**
 @sample Check for external storage
-function OnStart()
-{
-    <b>var hasExtStorage = app.HasExternalStorage();</b>
-    app.Alert( hasExtStorage, "Has External Storage:" );
+function OnStart() {
+    <b>var hasExtStorage = app.HasExternalStorage()</b>
+    app.Alert( hasExtStorage, "Has External Storage:" )
 }
  */
 

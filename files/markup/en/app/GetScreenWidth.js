@@ -20,10 +20,9 @@
 
 /**
 @sample Show Screen Width
-function OnStart()
-{
-    <b>var width = app.GetScreenWidth();</b>
-    app.Alert( width );
+function OnStart() {
+    <b>var width = app.GetScreenWidth()</b>
+    app.Alert( width )
 }
  */
 

@@ -17,10 +17,9 @@
 
 /**
 @sample Show app name
-function OnStart()
-{
-    <b>var name = app.GetAppName();</b>
-    app.Alert( name );
+function OnStart() {
+    <b>var name = app.GetAppName()</b>
+    app.Alert( name )
 }
  */
 

@@ -3,7 +3,7 @@
 
 /** # SaveNumber #
  * @brief Save a number value across multiple starts
- * Save a number value to remember varibale values between multiple app starts and updates.
+ * Save a number value to remember variable values between multiple app starts and updates.
  *
  * See also: @LoadNumber.
  * $$ app.SaveNumber(name, value, file?) $$
@@ -20,54 +20,52 @@
 
 
 /**
-@sample Click Counter
-var clicks = 0, file = "demofile";
+@sample Touch Counter
+var touches = 0, file = "demofile"
 
-function OnStart()
-{
-    lay = app.CreateLayout( "linear", "VCenter,FillXY" );
-
-    clicks = app.LoadNumber( "clicks", 0, file );
-
-    btn = app.CreateButton( "Click Me", 0.5, 0.1 );
-	btn.SetOnTouch( btn_OnTouch );
-	lay.AddChild( btn );
-
-	app.AddLayout( lay );
+function OnStart() {
+    lay = app.CreateLayout( "linear", "VCenter,FillXY" )
+    
+    touches = app.LoadNumber( "touches", 0, file )
+    
+    btn = app.CreateButton( "Touch Me", 0.5, 0.1 )
+    btn.SetOnTouch( btn_OnTouch )
+    lay.AddChild( btn )
+    
+    app.AddLayout( lay )
 }
 
-function btn_OnTouch()
-{
-	<b>app.SaveNumber( "clicks", ++clicks, file );</b>
-	app.ShowPopup( "Clicks: " + clicks );
+function btn_OnTouch() {
+    <b>app.SaveNumber( "touches", ++touches, file )</b>
+    app.ShowPopup( "Touches: " + touches )
 }
  */
 
 
 
 /**
-@sample Python Click Counter
+@sample Python Touch Counter
 from native import app
 
-clicks = 0
+touches = 0
 file = "demofile"
 
 def OnStart():
-    global clicks
+    global touches
     lay = app.CreateLayout( "linear", "VCenter,FillXY" )
-
-    clicks = app.LoadNumber("clicks", 0, file)
-
-    btn = app.CreateButton("Click Me", 0.5, 0.1)
+    
+    touches = app.LoadNumber("touches", 0, file)
+    
+    btn = app.CreateButton("Touch Me", 0.5, 0.1)
     btn.SetOnTouch(btn_OnTouch)
     lay.AddChild(btn)
-
+    
     app.AddLayout(lay)
 
 def btn_OnTouch():
-    global clicks
-
-    clicks += 1
-    <b>app.SaveNumber("clicks", clicks, file)</b>
-    app.ShowPopup("Clicks: " + str(clicks))
+    global touches
+    
+    touches += 1
+    <b>app.SaveNumber("touches", touches, file)</b>
+    app.ShowPopup("Touches: " + str(touches))
  */

@@ -20,11 +20,10 @@
 
 /**
 @sample Demonstration
-function OnStart()
-{
-    <b>app.CreateDebug();</b>
-
-	app.Debug("Hello World!");
+function OnStart() {
+    <b>app.CreateDebug()</b>
+    
+    app.Debug("Hello World!")
 }
  */
 

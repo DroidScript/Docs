@@ -59,17 +59,15 @@
 
 /**
 @sample
-cfg.Game;
+cfg.Game
 
-function OnLoad()
-{
-    <b>rect = gfx.CreateRectangle( 0.4, 0.4, 0x00ffff, 6, 0xee3355 );</b>
+function OnLoad() {
+    <b>rect = gfx.CreateRectangle( 0.4, 0.4, 0x00ffff, 6, 0xee3355 )</b>
 }
 
-function OnReady()
-{
-    gfx.AddGraphic( rect, 0.3, 0.2 );
-    gfx.Play();
+function OnReady() {
+    gfx.AddGraphic( rect, 0.3, 0.2 )
+    gfx.Play()
 }
  */
 
