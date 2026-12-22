@@ -5,6 +5,7 @@
   - [Table of Contents](#table-of-contents)
   - [The Official DroidScript Documentation](#the-official-droidscript-documentation)
   - [Structure](#structure)
+  - [Building the docs for the app](#building-the-docs-for-the-app)
   - [For Contributors:](#for-contributors)
     - [Fork the DroidScript Repository](#fork-the-droidscript-repository)
     - [Make Changes](#make-changes)
@@ -28,6 +29,17 @@ More DS tools [here](https://github.com/SymDSTools)
 - **files:** docs source files and generation scripts
 
 The docs sources are written in a custom [markup format](files/markup/README.md). For legacy reasons those markup files will be converted into an intermediate [JSON Format](files/json/README.md) which will then be converted to the HTML docs you all know and love.
+
+## Building the docs for the app
+
+The app ships these docs as `english-lang.zip`. To build it, run this in the `files` directory:
+
+```bash
+npm ci
+npm run app
+```
+
+This generates the HTML and writes `out/english-lang.zip`. Copy it into the app's `assets/sdcard/Plugins` folder. Never edit the HTML or the zip directly: change the files in `files/markup` or `files/docs-base` and build again, or the next build will undo your change.
 
 ## For Contributors:
 

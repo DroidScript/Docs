@@ -14,6 +14,7 @@
         "json": "node jsdoc-parser.js",
         "markup": "node markup-generator.js",
         "generate": "npm run json && npm run docs",
+        "app": "npm run generate && node makeApp.js",
         "generateDocs": "npm run json && npm run docs && npm run updatePages",
         "updateVersion": "npm run update && npm run updatePages"
     },
